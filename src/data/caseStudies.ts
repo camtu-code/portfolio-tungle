@@ -25,6 +25,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     date: '2026-11-20',
     tags: ['DevOps', 'Oracle Cloud VPS', 'MariaDB', 'Nginx', 'systemd'],
     searchKeywords: [
+      's2g study together architecture',
+      'admin s2g study',
       'oracle arm 24gb vps mariadb',
       'nextjs mariadb production ubuntu 24.04',
       'database consolidation migration',

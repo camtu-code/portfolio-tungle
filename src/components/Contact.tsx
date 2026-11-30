@@ -199,10 +199,9 @@ export default function Contact() {
                 />
                 <input 
                   type="text" 
-                  name="inviteCode"
-                  placeholder="Mã mời (Invite Code) *" 
-                  required
-                  className="w-full px-4 py-2 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-100 transition-colors font-mono"
+                  name="role"
+                  placeholder="Vai trò (VD: Học sinh THPT, SV, Teammate)" 
+                  className="w-full px-4 py-2 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-100 transition-colors"
                 />
               </div>
 
@@ -214,7 +213,7 @@ export default function Contact() {
                   className="w-full px-4 py-2 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-md text-sm text-zinc-700 dark:text-zinc-200 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-100 transition-colors"
                 >
                   <option value="" disabled>Chọn sản phẩm / ngữ cảnh *</option>
-                  <option value="S2G Study (s2g.io.vn)">S2G Study (s2g.io.vn)</option>
+                  <option value="S2G Study Together (s2g.io.vn)">S2G Study Together (s2g.io.vn)</option>
                   <option value="Life of Study (focus.sunstudy.app)">Life of Study (focus.sunstudy.app)</option>
                   <option value="CogniAssess (cna.io.vn)">CogniAssess (cna.io.vn)</option>
                   <option value="Carevia AI (VinUni P-033)">Carevia AI (VinUni P-033)</option>
@@ -223,18 +222,11 @@ export default function Contact() {
                 </select>
                 <input 
                   type="text" 
-                  name="role"
-                  placeholder="Vai trò (VD: Học sinh THPT, SV, Teammate)" 
+                  name="company"
+                  placeholder="Trường / Team / Số giờ học (VD: 65h trên S2G, Team P-033)" 
                   className="w-full px-4 py-2 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-100 transition-colors"
                 />
               </div>
-
-              <input 
-                type="text" 
-                name="company"
-                placeholder="Trường / Team / Số giờ học (VD: 65h trên S2G, Team P-033)" 
-                className="w-full px-4 py-2 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-100 transition-colors"
-              />
               <textarea 
                 name="message"
                 placeholder="Chia sẻ trải nghiệm thực tế của bạn (tối thiểu 20 ký tự) *" 

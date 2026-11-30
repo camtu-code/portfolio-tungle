@@ -8,7 +8,7 @@ const GROWTH_STATS = [
     sub: '9.2x clean registered users in ~4 months',
   },
   {
-    label: 'Activation Rate (S2G)',
+    label: 'Activation Rate (S2G Study Together)',
     value: '67.4%',
     sub: '723 / 1,073 completed ≥1 study session',
   },
@@ -41,7 +41,7 @@ const JOURNEY_STEPS = [
     period: '2026–01/2027 · Scale & VinUni AI',
     title: '9.2x Community Growth & VinUni AI Program',
     description:
-      'S2G grew from 116 clean users in August 2026 to 1,073 by November, pushing me to consolidate 95 tables onto local MariaDB on a 24 GB Oracle ARM VPS. Simultaneously joined VinUni Applied AI Program (11/2026–01/2027) in a 4-engineer team for Carevia (P-033), adopting PR reviews, 107+ pytest checks, and CI/CD.',
+      'S2G Study Together (s2g.io.vn) grew from 116 clean users in August 2026 to 1,073 by November, pushing me to consolidate 95 tables onto local MariaDB on a 24 GB Oracle ARM VPS. Simultaneously joined VinUni Applied AI Program (11/2026–01/2027) in a 4-engineer team for Carevia (P-033), adopting PR reviews, 107+ pytest checks, and CI/CD.',
   },
 ];
 

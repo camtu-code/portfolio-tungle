@@ -88,10 +88,10 @@ export const COGNIASSESS: FeaturedProjectData = {
 
 export const S2G: FeaturedProjectData = {
   id: 's2g-sunstudy',
-  name: 'S2G (StudyStream)',
-  category: 'Study Community & Real-Time Focus Rooms',
-  role: 'Fullstack Developer & Product Owner',
-  summary: 'A virtual study community built around shared focus rooms, subject timers, daily goals and social accountability. Migrated and consolidated onto a dedicated 4 OCPU / 24 GB Oracle ARM VPS with local MariaDB to support high-concurrency real-time sessions and data consolidation.',
+  name: 'S2G Study Together (StudyStream)',
+  category: 'Virtual Study Together Community & Real-Time Focus Rooms (s2g.io.vn)',
+  role: 'Admin, Founder & Lead Fullstack Engineer',
+  summary: 'A virtual study community (Study Together) built around shared focus rooms, subject timers, daily goals and social accountability with 1,000+ active learners across Vietnam. Migrated and consolidated onto a dedicated 4 OCPU / 24 GB Oracle ARM VPS with local MariaDB to support high-concurrency real-time sessions and data consolidation.',
   metricsTitle: 'Production metrics (s2g_unified MariaDB on 24GB VPS)',
   metrics: [
     { label: 'Registered accounts · QA excluded', value: `${number(s2g.registeredAccounts)}+` },
@@ -110,11 +110,11 @@ export const S2G: FeaturedProjectData = {
   ],
   inDevelopment: 'Testing workspace tools with mistake notebooks and exam roadmaps, server-anchored shared timers/music, host-approved Pass Live rooms and independent competitive ranking on the VPS environment.',
   links: [
-    { label: 's2g.io.vn', href: 'https://s2g.io.vn' },
+    { label: 's2g.io.vn (S2G Study Together)', href: 'https://s2g.io.vn' },
     { label: 'sunstudy.app', href: 'https://sunstudy.app' },
   ],
-  experienceDescription: `Develop and operate S2G on a dedicated 24GB VPS with ${number(s2g.registeredAccounts)}+ registered accounts, ${number(s2g.positiveDurationSessions)}+ recorded study sessions, and ${number(Math.floor(s2g.recordedHours))}+ study hours. Architected the real-time Socket.IO server, consolidated MariaDB storage (95 tables), and automated competition seasons.`,
-  resumeDescription: `S2G: ${number(s2g.registeredAccounts)}+ registered accounts, ${number(s2g.positiveDurationSessions)}+ study sessions, ${number(Math.floor(s2g.recordedHours))}+ recorded hours, 775+ active study users and 31 active teams on a 24GB VPS with local MariaDB. Built Next.js client, dedicated Socket.IO server, 60s buffer flushes, and community gamification.`,
+  experienceDescription: `Develop and operate S2G Study Together as Admin & Founder on a dedicated 24GB VPS with ${number(s2g.registeredAccounts)}+ registered accounts, ${number(s2g.positiveDurationSessions)}+ recorded study sessions, and ${number(Math.floor(s2g.recordedHours))}+ study hours. Architected the real-time Socket.IO server, consolidated MariaDB storage (95 tables), and automated competition seasons.`,
+  resumeDescription: `Admin & Founder S2G Study Together: ${number(s2g.registeredAccounts)}+ registered accounts, ${number(s2g.positiveDurationSessions)}+ study sessions, ${number(Math.floor(s2g.recordedHours))}+ recorded hours, 775+ active study users and 31 active teams on a 24GB VPS with local MariaDB. Built Next.js client, dedicated Socket.IO server, 60s buffer flushes, and community gamification.`,
 };
 
 export const CAREVIA: FeaturedProjectData = {

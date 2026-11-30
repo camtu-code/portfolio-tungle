@@ -11,13 +11,24 @@ export default function Hero() {
       <div className="absolute -top-16 -left-16 w-72 h-72 bg-emerald-500/10 dark:bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-1/2 -right-16 w-80 h-80 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Available badge */}
-      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-medium tracking-wide">
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-        </span>
-        <span>Available for Fullstack & AI Engineering roles</span>
+      {/* Available badge & S2G badge */}
+      <div className="flex flex-wrap items-center gap-2 relative z-10">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-medium tracking-wide">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span>Available for Fullstack &amp; AI Engineering roles</span>
+        </div>
+        <a 
+          href="https://s2g.io.vn" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300 text-xs font-medium tracking-wide hover:bg-blue-500/15 transition-colors"
+        >
+          <Sparkles size={12} className="text-blue-500" />
+          <span>Admin &amp; Creator of S2G Study Together (s2g.io.vn)</span>
+        </a>
       </div>
 
       <div className="flex flex-col gap-4 relative z-10">
@@ -29,8 +40,8 @@ export default function Hero() {
         </h1>
         <p className="text-lg md:text-xl text-zinc-500 dark:text-zinc-400 max-w-2xl leading-relaxed">
           I design, engineer, and operate resilient digital products with real users. 
-          Specialized in high-concurrency real-time WebSocket systems, AI microservices, 
-          and production cloud architectures.
+          Admin &amp; Creator of <strong className="font-semibold text-zinc-900 dark:text-zinc-100">S2G Study Together</strong> (1,000+ active learners). 
+          Specialized in high-concurrency real-time WebSocket systems, AI microservices, and production cloud architectures.
         </p>
       </div>
 

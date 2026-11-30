@@ -17,23 +17,32 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://tungledev.id.vn"),
   title: {
-    default: "Lê Thanh Tùng (Tung Le) | Fullstack Software Engineer & AI Builder",
-    template: "%s | Lê Thanh Tùng",
+    default: "Lê Thanh Tùng (TungLeDev) | Admin S2G Study Together · Fullstack & AI Engineer",
+    template: "%s | Lê Thanh Tùng (TungLeDev)",
   },
   description:
-    "Portfolio của Lê Thanh Tùng (TungLeDev) - Kỹ sư phần mềm Fullstack & AI tại Hà Nội. Tác giả & vận hành S2G Study (1.000+ users), Carevia AI Y tế (VinUni AI Cohort 5), CogniAssess & Prelynx.",
+    "Portfolio & Hồ sơ kỹ sư của Lê Thanh Tùng (TungLeDev) - Admin & Tác giả sáng lập nền tảng S2G Study Together (s2g.io.vn) với 1.000+ thành viên. Kỹ sư phần mềm Fullstack & AI tại Hà Nội (VinUni AI Cohort 5, CogniAssess).",
   keywords: [
     "Lê Thanh Tùng",
     "Le Thanh Tung",
     "Tung Le",
     "TungLeDev",
     "tungledev.id.vn",
+    "S2G",
+    "S2G Study",
+    "S2G Study Together",
+    "Admin S2G",
+    "Admin S2G Study Together",
+    "Tác giả S2G",
+    "Founder S2G",
+    "s2g.io.vn",
+    "S2G StudyStream",
+    "Phòng học trực tuyến S2G",
+    "Study Together Vietnam",
+    "Lê Thanh Tùng S2G",
     "Lập trình viên Fullstack",
     "Fullstack Software Engineer",
     "AI Engineer Vietnam",
-    "S2G Study",
-    "StudyStream",
-    "s2g.io.vn",
     "Carevia",
     "VinUni AI Thực Chiến",
     "CogniAssess",
@@ -60,24 +69,24 @@ export const metadata: Metadata = {
     gender: "male",
     locale: "vi_VN",
     url: "https://tungledev.id.vn",
-    title: "Lê Thanh Tùng (Tung Le) | Fullstack Software Engineer & AI Builder",
+    title: "Lê Thanh Tùng (TungLeDev) | Admin S2G Study Together · Fullstack & AI Engineer",
     description:
-      "Khám phá portfolio và các sản phẩm công nghệ thực tế phục vụ 1.000+ người dùng của Lê Thanh Tùng: S2G StudyStream, Carevia AI VinUni, CogniAssess.",
-    siteName: "TungLeDev Portfolio",
+      "Khám phá portfolio và các sản phẩm công nghệ thực tế phục vụ 1.000+ người dùng của Lê Thanh Tùng: Admin S2G Study Together (s2g.io.vn), Carevia AI VinUni Cohort 5, CogniAssess.",
+    siteName: "TungLeDev - Admin S2G Study Together",
     images: [
       {
         url: "/logo.png",
         width: 1405,
         height: 378,
-        alt: "Lê Thanh Tùng - Fullstack Software Engineer",
+        alt: "Lê Thanh Tùng (TungLeDev) - Admin S2G Study Together & Fullstack Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lê Thanh Tùng (Tung Le) | Fullstack Software Engineer & AI Builder",
+    title: "Lê Thanh Tùng (TungLeDev) | Admin S2G Study Together · Fullstack & AI Engineer",
     description:
-      "Portfolio của Lê Thanh Tùng - Kỹ sư phần mềm Fullstack & AI. Vận hành S2G Study (1.000+ users), Carevia AI VinUni.",
+      "Portfolio của Lê Thanh Tùng (TungLeDev) - Admin S2G Study Together (1.000+ users), Kỹ sư Fullstack & AI VinUni Cohort 5.",
     images: ["/logo.png"],
     creator: "@tungledev",
   },
@@ -121,11 +130,12 @@ export default function RootLayout({
                   "@type": "Person",
                   "@id": "https://tungledev.id.vn/#person",
                   "name": "Lê Thanh Tùng",
-                  "alternateName": ["Tung Le", "TungLeDev"],
-                  "jobTitle": "Fullstack Software Engineer & AI Builder",
+                  "alternateName": ["Tung Le", "TungLeDev", "Admin S2G", "Admin S2G Study Together", "Tác giả S2G"],
+                  "jobTitle": "Admin & Founder S2G Study Together · Fullstack Software Engineer & AI Builder",
                   "url": "https://tungledev.id.vn",
                   "image": "https://tungledev.id.vn/logo.png",
                   "sameAs": [
+                    "https://s2g.io.vn",
                     "https://github.com/camtu-code",
                     "https://github.com/griin-03/P-033"
                   ],
@@ -137,7 +147,7 @@ export default function RootLayout({
                   "alumniOf": [
                     {
                       "@type": "EducationalOrganization",
-                      "name": "Đại học Giao thông Vận tải"
+                      "name": "Đại học Giao thông Vận tải (UTC)"
                     },
                     {
                       "@type": "EducationalOrganization",
@@ -145,6 +155,8 @@ export default function RootLayout({
                     }
                   ],
                   "knowsAbout": [
+                    "S2G Study Together",
+                    "Phòng học trực tuyến S2G",
                     "Fullstack Development",
                     "Next.js",
                     "React",
@@ -158,11 +170,24 @@ export default function RootLayout({
                   ]
                 },
                 {
+                  "@type": "WebApplication",
+                  "@id": "https://s2g.io.vn/#webapp",
+                  "name": "S2G Study Together",
+                  "alternateName": ["S2G Study", "S2G StudyStream", "S2G"],
+                  "applicationCategory": "EducationalApplication",
+                  "operatingSystem": "All",
+                  "url": "https://s2g.io.vn",
+                  "author": { "@id": "https://tungledev.id.vn/#person" },
+                  "creator": { "@id": "https://tungledev.id.vn/#person" },
+                  "maintainer": { "@id": "https://tungledev.id.vn/#person" },
+                  "description": "Nền tảng phòng học ảo Study Together kết nối học sinh, sinh viên tự học trực tuyến với hơn 1.000 thành viên."
+                },
+                {
                   "@type": "WebSite",
                   "@id": "https://tungledev.id.vn/#website",
                   "url": "https://tungledev.id.vn",
-                  "name": "TungLeDev - Portfolio Lê Thanh Tùng",
-                  "description": "Portfolio của Lê Thanh Tùng, lập trình viên Fullstack & AI tại Hà Nội.",
+                  "name": "TungLeDev - Admin S2G Study Together & Portfolio Lê Thanh Tùng",
+                  "description": "Portfolio & Blog của Lê Thanh Tùng (TungLeDev), Admin S2G Study Together, lập trình viên Fullstack & AI tại Hà Nội.",
                   "publisher": { "@id": "https://tungledev.id.vn/#person" },
                   "inLanguage": "vi-VN"
                 }

@@ -4,20 +4,10 @@ import { prisma } from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { auth } from '@/auth';
 
-const VALID_INVITE_CODE = (process.env.TESTIMONIAL_INVITE_CODE || 'TUNGLE-2026').trim().toUpperCase();
-
 export async function submitTestimonial(formData: FormData) {
   const honeypot = (formData.get('website') as string) || '';
   if (honeypot.trim() !== '') {
     return { success: false, error: 'Spam detected.' };
-  }
-
-  const inviteCode = ((formData.get('inviteCode') as string) || '').trim().toUpperCase();
-  if (!inviteCode || inviteCode !== VALID_INVITE_CODE) {
-    return {
-      success: false,
-      error: 'Mã mời không hợp lệ. Vui lòng dùng mã Tùng gửi riêng (hoặc liên hệ qua Send Message).',
-    };
   }
 
   const name = ((formData.get('name') as string) || '').trim();
