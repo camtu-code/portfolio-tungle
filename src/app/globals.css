@@ -18,6 +18,13 @@
     --muted-foreground: #a1a1aa; /* zinc-400 */
   }
 
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+
   body {
     @apply bg-[var(--background)] text-[var(--foreground)] antialiased transition-colors duration-300;
   }

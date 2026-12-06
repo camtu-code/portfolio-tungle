@@ -235,7 +235,7 @@ export default function RootLayout({
             </div>
           </header>
 
-          <main className="w-full max-w-[1440px] mx-auto px-6 md:px-12 pt-24 md:pt-28 pb-32 sm:pb-24 flex flex-col gap-24 relative">
+          <main className="w-full max-w-[1440px] mx-auto px-6 md:px-12 pt-24 md:pt-28 pb-32 sm:pb-24 flex flex-col gap-24 relative overflow-x-clip">
             {children}
           </main>
         </SmoothScroll>

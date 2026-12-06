@@ -8,9 +8,11 @@ import DownloadResumeBtn from './DownloadResumeBtn';
 export default function Hero() {
   return (
     <section className="flex flex-col items-start gap-8 relative">
-      {/* Decorative ambient background blur */}
-      <div className="absolute -top-16 -left-16 w-72 h-72 bg-emerald-500/10 dark:bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 -right-16 w-80 h-80 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
+      {/* Decorative ambient background blur (strictly clipped to prevent horizontal overflow) */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden -z-10">
+        <div className="absolute -top-12 -left-12 w-72 h-72 bg-emerald-500/10 dark:bg-emerald-500/15 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 -right-12 w-80 h-80 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl" />
+      </div>
 
       {/* Profile Identity Row (Full portrait with slight rounded corners + availability & location) */}
       <div className="flex flex-wrap items-center gap-5 relative z-10">
