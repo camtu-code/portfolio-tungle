@@ -209,7 +209,7 @@ export default function MobileNav() {
                               alt="Le Thanh Tung"
                               width={64}
                               height={64}
-                              className="w-full h-full object-cover object-[50%_20%] scale-115"
+                              className="w-full h-full object-cover object-[50%_38%]"
                             />
                           </div>
                           <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">Le Thanh Tung</span>

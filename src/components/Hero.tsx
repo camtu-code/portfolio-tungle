@@ -22,7 +22,7 @@ export default function Hero() {
               width={144}
               height={144}
               priority
-              className="w-full h-full object-cover object-[50%_20%] scale-115"
+              className="w-full h-full object-cover object-[50%_38%]"
             />
           </div>
           <span
