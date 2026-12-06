@@ -12,22 +12,22 @@ export default function Hero() {
       <div className="absolute -top-16 -left-16 w-72 h-72 bg-emerald-500/10 dark:bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-1/2 -right-16 w-80 h-80 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Profile Identity Row (Circular cropped portrait + availability & location) */}
-      <div className="flex flex-wrap items-center gap-4 relative z-10">
+      {/* Profile Identity Row (Crisp 4:5 portrait + availability & location) */}
+      <div className="flex flex-wrap items-center gap-5 relative z-10">
         <div className="relative shrink-0">
-          <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full overflow-hidden ring-2 ring-zinc-200 dark:ring-zinc-800 ring-offset-2 ring-offset-white dark:ring-offset-zinc-950 bg-zinc-100 shadow-sm">
+          <div className="w-20 h-24 sm:w-24 sm:h-[116px] rounded-md overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white shadow-sm">
             <Image
               src="/anh1.jpg"
               alt="Le Thanh Tung - Full-Stack AI Engineer"
-              width={144}
-              height={144}
+              width={192}
+              height={232}
               priority
               className="w-full h-full object-cover object-[50%_38%]"
             />
           </div>
           <span
             title="Available for AI Engineering roles"
-            className="absolute bottom-0.5 right-0.5 flex h-3.5 w-3.5"
+            className="absolute -bottom-1 -right-1 flex h-3.5 w-3.5"
           >
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 ring-2 ring-white dark:ring-zinc-950"></span>
