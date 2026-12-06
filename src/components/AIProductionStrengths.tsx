@@ -1,21 +1,21 @@
 import React from 'react';
-import { Bot, ShieldCheck, Activity, Server } from 'lucide-react';
+import { GitBranch, Shield, Terminal, Server } from 'lucide-react';
 
 const STRENGTHS = [
   {
-    icon: Bot,
+    icon: GitBranch,
     title: 'Production Agentic AI & Orchestration',
     description:
       'Tool-calling Agent V2, <150ms Fast-Path routing for frequent queries, multi-turn context retention (88/90), and BM25/FTS5 grounded RAG.',
   },
   {
-    icon: ShieldCheck,
+    icon: Shield,
     title: 'Safety Guardrails & Zero-Hallucination',
     description:
       '100% pass (50/50 cases, 150/150 runs) on medical safety guardrails (emergency detection, PII masking, red-team blocking) plus Dual-Oracle deterministic math and zero-latency prompt-injection shields.',
   },
   {
-    icon: Activity,
+    icon: Terminal,
     title: 'Reliability Engineering & Evaluation',
     description:
       'Multi-provider LLM fallback (OpenAI gpt-6-luna → Mistral Small → Gemini 3 Flash → Cohere), 1,780+ pytest tests, RAGAS evaluation, and 0/212 production errors over 14 days (~37.5₫/turn).',
@@ -51,10 +51,8 @@ export default function AIProductionStrengths() {
               key={item.title}
               className="flex flex-col gap-2.5 rounded-md border border-zinc-200/80 dark:border-zinc-800/80 bg-white/50 dark:bg-zinc-900/30 p-5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
             >
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                  <Icon size={18} />
-                </div>
+              <div className="flex items-center gap-2">
+                <Icon size={15} className="text-zinc-500 dark:text-zinc-400 shrink-0" />
                 <h3 className="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
                   {item.title}
                 </h3>

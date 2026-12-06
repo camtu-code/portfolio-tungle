@@ -11,7 +11,7 @@ import {
   Layers,
   BookOpen,
   Code2,
-  Compass,
+  FileText,
   Briefcase,
   Mail,
   FileDown,
@@ -36,7 +36,7 @@ const DRAWER_GROUPS = [
   {
     title: 'BACKGROUND',
     items: [
-      { label: 'Philosophy', href: '#philosophy', icon: Compass },
+      { label: 'Philosophy', href: '#philosophy', icon: FileText },
       { label: 'Experience & Education', href: '#experience', icon: Briefcase },
       { label: 'Get In Touch', href: '#contact', icon: Mail },
     ],

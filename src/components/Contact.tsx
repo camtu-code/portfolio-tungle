@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { Mail, MapPin, Send, MessageSquareHeart, Phone, ExternalLink } from 'lucide-react';
+import { Mail, MapPin, Send, MessageSquare, Phone, ExternalLink } from 'lucide-react';
 import { submitContactMessage } from '@/app/actions';
 import { submitTestimonial } from '@/app/actions/testimonial';
 
@@ -103,7 +103,7 @@ export default function Contact() {
           </div>
           <div className="flex flex-col gap-2 text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-sm">
             <p>Feel free to reach out if you want to build something together, have a question, or just want to connect.</p>
-            <p className="mt-2 text-zinc-400 dark:text-zinc-500 italic">💬 If you find my portfolio impressive, feel free to leave a testimonial!</p>
+            <p className="mt-2 text-zinc-400 dark:text-zinc-500">If we have collaborated or you have used my products, feel free to leave a short review.</p>
           </div>
         </div>
 
@@ -118,7 +118,7 @@ export default function Contact() {
                   : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
               }`}
             >
-              <MessageSquareHeart size={14} /> Leave Testimonial
+              <MessageSquare size={14} /> Leave Testimonial
             </button>
             <button
               onClick={() => setTab('contact')}
@@ -254,7 +254,7 @@ export default function Contact() {
                   disabled={guestStatus === 'loading'}
                   className="px-6 py-2.5 bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-900 text-sm font-medium rounded-md hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors flex items-center gap-2 disabled:opacity-50"
                 >
-                  <MessageSquareHeart size={16} /> {guestStatus === 'loading' ? 'Submitting...' : 'Submit Testimonial'}
+                  <MessageSquare size={15} /> {guestStatus === 'loading' ? 'Submitting...' : 'Submit Testimonial'}
                 </button>
                 {guestStatus === 'success' && <span className="text-sm text-green-600 dark:text-green-500 font-medium">Đã gửi! Chờ admin duyệt hiển thị.</span>}
                 {guestStatus === 'error' && <span className="text-sm text-red-600 dark:text-red-500 font-medium">{guestError || 'Error submitting.'}</span>}

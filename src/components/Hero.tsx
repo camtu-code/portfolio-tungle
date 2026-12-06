@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { ArrowRight, Mail, Sparkles, MapPin } from 'lucide-react';
+import { ArrowRight, Mail, ArrowUpRight, MapPin } from 'lucide-react';
 import DownloadResumeBtn from './DownloadResumeBtn';
 
 export default function Hero() {
@@ -56,8 +56,8 @@ export default function Hero() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300 text-xs font-medium hover:bg-blue-500/15 transition-colors"
             >
-              <Sparkles size={12} className="text-blue-500" />
               <span>Admin &amp; Creator of S2G (1,147+ users)</span>
+              <ArrowUpRight size={12} className="text-blue-500" />
             </a>
           </div>
         </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Sparkles, ChevronRight, X, CheckCircle2 } from 'lucide-react';
+import { ChevronRight, X, CheckCircle2 } from 'lucide-react';
 import { CASE_STUDIES, type CaseStudy } from '@/data/caseStudies';
 
 export default function CaseStudiesSection() {
@@ -29,11 +29,10 @@ export default function CaseStudiesSection() {
   return (
     <section id="case-studies" className="flex flex-col gap-8 scroll-mt-24">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="flex flex-col gap-2">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 text-xs font-medium w-fit">
-            <Sparkles size={13} className="text-indigo-500" />
-            <span>Engineering Insights &amp; Case Studies</span>
-          </div>
+        <div className="flex flex-col gap-1.5">
+          <span className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+            Engineering Insights &amp; Case Studies
+          </span>
           <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
             Technical Deep Dives &amp; Architecture Trade-offs
           </h2>

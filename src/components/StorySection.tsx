@@ -1,5 +1,4 @@
 import React from 'react';
-import { TrendingUp, Compass } from 'lucide-react';
 
 const GROWTH_STATS = [
   {
@@ -48,11 +47,10 @@ const JOURNEY_STEPS = [
 export default function StorySection() {
   return (
     <section id="story" className="flex flex-col gap-8 scroll-mt-24">
-      <div className="flex flex-col gap-2">
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs font-medium w-fit">
-          <Compass size={13} className="text-emerald-500" />
-          <span>About &amp; Growth Story</span>
-        </div>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+          About &amp; Growth Story
+        </span>
         <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
           From IT Student to Shipping &amp; Operating Live Products
         </h2>
@@ -84,11 +82,10 @@ export default function StorySection() {
       {/* Growth & Retention Proof Strip */}
       <div className="flex flex-col gap-3 rounded-md border border-zinc-200/80 bg-zinc-50/70 p-6 dark:border-zinc-800/80 dark:bg-zinc-900/40">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-          <span className="inline-flex items-center gap-1.5 font-medium uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
-            <TrendingUp size={14} className="text-emerald-500" />
+          <span className="font-mono font-medium uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
             Measured Growth &amp; Retention (S2G Production)
           </span>
-          <span>MariaDB Audit · <time dateTime="2026-11-25">25 Nov 2026</time></span>
+          <span>MariaDB Audit · <time dateTime="2026-12-06">6 Dec 2026</time></span>
         </div>
 
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
