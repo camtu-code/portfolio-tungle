@@ -12,17 +12,17 @@ export default function Hero() {
       <div className="absolute -top-16 -left-16 w-72 h-72 bg-emerald-500/10 dark:bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-1/2 -right-16 w-80 h-80 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Profile Identity Row (Crisp 4:5 portrait + availability & location) */}
+      {/* Profile Identity Row (Full portrait with slight rounded corners + availability & location) */}
       <div className="flex flex-wrap items-center gap-5 relative z-10">
         <div className="relative shrink-0">
-          <div className="w-20 h-24 sm:w-24 sm:h-[116px] rounded-md overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white shadow-sm">
+          <div className="w-20 sm:w-24 rounded-md overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 shadow-sm">
             <Image
               src="/anh1.jpg"
               alt="Le Thanh Tung - Full-Stack AI Engineer"
               width={192}
-              height={232}
+              height={288}
               priority
-              className="w-full h-full object-cover object-[50%_38%]"
+              className="block w-full h-auto brightness-[0.94] contrast-[1.03] sepia-[0.09] saturate-[1.06]"
             />
           </div>
           <span

@@ -203,13 +203,13 @@ export default function MobileNav() {
                     <div className="rounded-md border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3 flex flex-col gap-2">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <div className="w-9 h-11 rounded-md overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white shrink-0">
+                          <div className="w-9 rounded-md overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 shrink-0">
                             <Image
                               src="/anh1.jpg"
                               alt="Le Thanh Tung"
                               width={72}
-                              height={88}
-                              className="w-full h-full object-cover object-[50%_38%]"
+                              height={108}
+                              className="block w-full h-auto brightness-[0.94] contrast-[1.03] sepia-[0.09] saturate-[1.06]"
                             />
                           </div>
                           <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">Le Thanh Tung</span>
