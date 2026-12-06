@@ -3,24 +3,24 @@ import { TrendingUp, Compass } from 'lucide-react';
 
 const GROWTH_STATS = [
   {
-    label: 'User Growth (Aug → Nov 2026)',
-    value: '116 → 1,073',
-    sub: '9.2x clean registered users in ~4 months',
+    label: 'User Growth (Aug → Dec 2026)',
+    value: '116 → 1,147',
+    sub: '9.9x clean registered users across 4+ months',
   },
   {
     label: 'Activation Rate (S2G Study Together)',
-    value: '67.4%',
-    sub: '723 / 1,073 completed ≥1 study session',
+    value: '67.1%',
+    sub: '770 / 1,147 completed ≥1 study session',
   },
   {
     label: 'Multi-Day Returning Learners',
-    value: '486 users',
-    sub: '279 learners active on ≥7 distinct days',
+    value: '515 users',
+    sub: '302 learners active on ≥7 distinct days',
   },
   {
-    label: 'Monthly Study Hours (Aug → Oct)',
-    value: '783 → 13,046h',
-    sub: '16.7x growth; avg session 64.6 → 81.6 min',
+    label: 'Monthly Study Hours (Aug → Nov)',
+    value: '766 → 15,982h',
+    sub: '20.8x growth; avg session 63.9 → 81.5 min',
   },
 ];
 
@@ -35,13 +35,13 @@ const JOURNEY_STEPS = [
     period: '2024–2025 · Shipping & Iterating',
     title: 'Learning Operations the Hard Way',
     description:
-      'Built CogniAssess (105 non-demo accounts, 1,075 questions), OnlyGift.online, and Life of Study (364 active Discord members, 2,501+ voice hours). Real users exposed real bottlenecks—like cutting 35 sequential Supabase reads down to 3 queries and moving webcam proctoring to Python/OpenCV on VPS.',
+      'Built CogniAssess (105 non-demo accounts, 1,200 questions, Light RAG + AI guardrails), OnlyGift.online, and Life of Study (364 active Discord members, 2,501+ voice hours). Real users exposed real bottlenecks—like cutting 35 sequential Supabase reads down to 3 queries and moving webcam proctoring to Python/OpenCV on VPS.',
   },
   {
     period: '2026–01/2027 · Scale & VinUni AI',
-    title: '9.2x Community Growth & VinUni AI Program',
+    title: '9.9x Community Growth & VinUni AI Gate 3',
     description:
-      'S2G Study Together (s2g.io.vn) grew from 116 clean users in August 2026 to 1,073 by November, pushing me to consolidate 95 tables onto local MariaDB on a 24 GB Oracle ARM VPS. Simultaneously joined VinUni Applied AI Program (11/2026–01/2027) in a 4-engineer team for Carevia (P-033), adopting PR reviews, 107+ pytest checks, and CI/CD.',
+      'S2G Study Together (s2g.io.vn) grew from 116 clean users in August 2026 to 1,147 by December (37,793+ recorded hours), pushing me to consolidate 98 tables onto local MariaDB on a 24 GB Oracle ARM VPS. Simultaneously led backend/infra in a 4-engineer team for Carevia (VinUni AI P-033), shipping Gate 3 Production Ready with 1,780+ pytest tests, 50/50 safety guardrails, and real-user pilot.',
   },
 ];
 

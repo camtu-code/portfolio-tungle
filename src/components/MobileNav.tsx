@@ -195,7 +195,7 @@ export default function MobileNav() {
                   {/* Bottom Profile / Quick Stats Card (inspired by S2G drawer footer) */}
                   <div className="p-3 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col gap-2.5 bg-zinc-50/80 dark:bg-zinc-900/50">
                     <div className="flex items-center justify-between px-3 py-2 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs">
-                      <span className="font-semibold text-zinc-900 dark:text-zinc-100">1,073+ Users</span>
+                      <span className="font-semibold text-zinc-900 dark:text-zinc-100">1,147+ Users</span>
                       <span className="text-zinc-300 dark:text-zinc-700">|</span>
                       <span className="font-semibold text-emerald-600 dark:text-emerald-400">6 Live Apps</span>
                     </div>

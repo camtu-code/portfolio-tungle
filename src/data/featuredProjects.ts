@@ -1,24 +1,24 @@
 // Read-only production aggregates. Definitions and source evidence live in
 // docs/research/{cogniassess,s2g-sunstudy}.md. These are dated snapshots, not live counters.
-export const PROJECT_SNAPSHOT = { date: '2026-11-18', label: '18 Nov 2026' };
+export const PROJECT_SNAPSHOT = { date: '2026-12-06', label: '6 Dec 2026' };
 
 export const PROJECT_METRICS = {
   cogniassess: {
     nonDemoAccounts: 105,
-    retainedExams: 47,
-    retainedQuestions: 1075,
-    publicExams: 32,
-    completedResults: 31,
+    retainedExams: 51,
+    retainedQuestions: 1200,
+    publicExams: 35,
+    completedResults: 32,
   },
   s2g: {
-    registeredAccounts: 1053,
-    totalAccountsRaw: 1058,
-    positiveDurationSessions: 23863,
-    recordedHours: 28613.9,
-    activeStudyUsers: 775,
-    teamsWithMembers: 31,
-    shopItems: 680,
-    todos: 4637,
+    registeredAccounts: 1147,
+    totalAccountsRaw: 1151,
+    positiveDurationSessions: 30720,
+    recordedHours: 37793.3,
+    activeStudyUsers: 770,
+    teamsWithMembers: 33,
+    shopItems: 706,
+    todos: 6408,
   },
   sunstudy: {
     registeredAccounts: 251,
@@ -76,14 +76,14 @@ export const COGNIASSESS: FeaturedProjectData = {
   metricsNote: 'Nine demo accounts excluded. Exam and question totals exclude soft-deleted exams; public exams are an approved directory subset of the retained exams.',
   tech: ['Next.js 16', 'Prisma', 'TiDB / MySQL', 'Python', 'OpenCV / ONNX', 'Gemini API', 'Cohere API', 'VPS / Nginx'],
   highlights: [
-    { title: 'Teacher workflows', description: 'Built exam authoring with PDF, image, Word and Excel imports, subject catalogs, teaching assignments and independent academic review before publication.' },
+    { title: 'Light RAG & AI Guardrails', description: 'Engineered Light RAG exam authoring with verbatim source chunk citations (C1, C2…) plus zero-latency deterministic AI guardrails blocking direct/indirect prompt injection and off-topic misuse before calling LLMs.' },
+    { title: 'Teacher workflows & governance', description: 'Built exam authoring with PDF, image, Word and Excel imports, direct approval UI, draft password preservation, subject catalogs, and independent academic review before publication.' },
     { title: 'Server-side proctoring', description: 'Moved camera analysis to a dedicated Python service using YuNet face detection and YOLOX object detection, with server-recorded exam violations.' },
-    { title: 'Cognitive assessment', description: 'Combines question-level timing, answer changes and exam results with AI feedback to help learners understand knowledge gaps.' },
-    { title: 'Scoped access', description: 'Separates institutional roles and teacher service plans from the free student workspace, with teacher-only AI question guidance kept out of student exam responses.' },
+    { title: 'Cognitive assessment & scoped access', description: 'Combines question-level timing, answer changes and exam results with AI feedback, separating institutional roles and private teacher AI guidance from the free student workspace.' },
   ],
   links: [{ label: 'cna.io.vn', href: 'https://cna.io.vn' }],
-  experienceDescription: `Build and maintain an assessment platform with ${number(cogni.nonDemoAccounts)} non-demo registered accounts, ${number(cogni.retainedExams)} retained exams and ${number(cogni.retainedQuestions)} questions. Recent work includes institutional review, teacher authoring workflows and server-side AI proctoring.`,
-  resumeDescription: `${number(cogni.nonDemoAccounts)} non-demo registered accounts; ${number(cogni.retainedExams)} retained exams; ${number(cogni.retainedQuestions)} questions; ${number(cogni.publicExams)} public exams. Built exam authoring, Word/Excel imports, institution-scoped review, cognitive feedback and Python/OpenCV proctoring.`,
+  experienceDescription: `Build and maintain an assessment platform with ${number(cogni.nonDemoAccounts)} non-demo registered accounts, ${number(cogni.retainedExams)} retained exams and ${number(cogni.retainedQuestions)} questions. Recent Dec 2026 updates shipped Light RAG exam authoring with citation validation, deterministic AI prompt-injection guardrails, and server-side OpenCV proctoring.`,
+  resumeDescription: `${number(cogni.nonDemoAccounts)} non-demo registered accounts; ${number(cogni.retainedExams)} retained exams; ${number(cogni.retainedQuestions)} questions; ${number(cogni.publicExams)} public exams. Built Light RAG exam authoring, deterministic AI guardrails, Word/Excel/PDF imports, institution-scoped review, cognitive feedback and Python/OpenCV proctoring.`,
 };
 
 export const S2G: FeaturedProjectData = {
@@ -91,7 +91,7 @@ export const S2G: FeaturedProjectData = {
   name: 'S2G Study Together (StudyStream)',
   category: 'Virtual Study Together Community & Real-Time Focus Rooms (s2g.io.vn)',
   role: 'Admin, Founder & Lead Fullstack Engineer',
-  summary: 'A virtual study community (Study Together) built around shared focus rooms, subject timers, daily goals and social accountability with 1,000+ active learners across Vietnam. Migrated and consolidated onto a dedicated 4 OCPU / 24 GB Oracle ARM VPS with local MariaDB to support high-concurrency real-time sessions and data consolidation.',
+  summary: 'A virtual study community (Study Together) built around shared focus rooms, subject timers, daily goals and social accountability with 1,147+ clean registered learners across Vietnam. Migrated and consolidated onto a dedicated 4 OCPU / 24 GB Oracle ARM VPS with local MariaDB to support high-concurrency real-time sessions and data consolidation.',
   metricsTitle: 'Production metrics (s2g_unified MariaDB on 24GB VPS)',
   metrics: [
     { label: 'Registered accounts · QA excluded', value: `${number(s2g.registeredAccounts)}+` },
@@ -99,13 +99,13 @@ export const S2G: FeaturedProjectData = {
     { label: 'Recorded focused study hours', value: `${number(Math.floor(s2g.recordedHours))}+ hrs` },
     { label: 'Active study participants', value: `${number(s2g.activeStudyUsers)}+ users` },
   ],
-  metricsNote: 'Live verified snapshot from MariaDB on production VPS. Excludes QA/test accounts. Sessions count positive-duration records linked to existing accounts; study hours reflect actual server-recorded durations across 31 active teams.',
-  secondaryMetrics: `95 database tables · 31 active teams · 680 catalog items · 4,637 completed To-Dos. SunStudy archive retains an additional 251 historical accounts and 3,170+ recorded hours.`,
+  metricsNote: 'Live verified snapshot from MariaDB on production VPS (6 Dec 2026). Excludes QA/test accounts. Sessions count positive-duration records linked to existing accounts; study hours reflect actual server-recorded durations across 33 active teams.',
+  secondaryMetrics: `98 database tables · 33 active teams · 706 catalog items · 6,408 completed To-Dos · 131 community posts. SunStudy archive retains an additional 251 historical accounts and 3,170+ recorded hours.`,
   tech: ['Next.js 16', 'Drizzle ORM', 'MariaDB', 'Socket.IO', 'Express.js', 'WebRTC', 'Redis', 'Oracle ARM VPS (24GB)'],
   highlights: [
     { title: 'High-Concurrency Real-Time Server', description: 'A dedicated Express + Socket.IO server handling live room presence, timers, and chat with 60-second database write buffers and server-anchor synchronization to prevent database bottlenecks.' },
-    { title: 'VPS Architecture & MariaDB Migration', description: 'Deployed on an Oracle ARM VPS (4 OCPU / 24 GB RAM) running Ubuntu 24.04, Node.js 22, Nginx, and systemd, consolidating over 90 relational tables and 28,000+ study hours into local MariaDB.' },
-    { title: 'Social Accountability & Gamification', description: 'Engineered study rooms, daily goals, streak recovery, 31 active teams, study couples, and an in-app cosmetic shop with 680+ items across tiered rarity.' },
+    { title: 'VPS Architecture & MariaDB Migration', description: 'Deployed on an Oracle ARM VPS (4 OCPU / 24 GB RAM) running Ubuntu 24.04, Node.js 22, Nginx, and systemd, consolidating 98 relational tables and 37,790+ study hours into local MariaDB.' },
+    { title: 'Social Accountability & Gamification', description: 'Engineered study rooms, daily goals, streak recovery, 33 active teams, study couples, Ambassador program (Sứ giả S2G), and an in-app cosmetic shop with 706+ items across tiered rarity.' },
     { title: 'Product Operations & Reliability', description: 'Engineered automatic Vietnam midnight season closings, idempotency-backed settlement, session audit tooling, and zero-downtime rollback releases.' },
   ],
   inDevelopment: 'Testing workspace tools with mistake notebooks and exam roadmaps, server-anchored shared timers/music, host-approved Pass Live rooms and independent competitive ranking on the VPS environment.',
@@ -113,38 +113,38 @@ export const S2G: FeaturedProjectData = {
     { label: 's2g.io.vn (S2G Study Together)', href: 'https://s2g.io.vn' },
     { label: 'sunstudy.app', href: 'https://sunstudy.app' },
   ],
-  experienceDescription: `Develop and operate S2G Study Together as Admin & Founder on a dedicated 24GB VPS with ${number(s2g.registeredAccounts)}+ registered accounts, ${number(s2g.positiveDurationSessions)}+ recorded study sessions, and ${number(Math.floor(s2g.recordedHours))}+ study hours. Architected the real-time Socket.IO server, consolidated MariaDB storage (95 tables), and automated competition seasons.`,
-  resumeDescription: `Admin & Founder S2G Study Together: ${number(s2g.registeredAccounts)}+ registered accounts, ${number(s2g.positiveDurationSessions)}+ study sessions, ${number(Math.floor(s2g.recordedHours))}+ recorded hours, 775+ active study users and 31 active teams on a 24GB VPS with local MariaDB. Built Next.js client, dedicated Socket.IO server, 60s buffer flushes, and community gamification.`,
+  experienceDescription: `Develop and operate S2G Study Together as Admin & Founder on a dedicated 24GB VPS with ${number(s2g.registeredAccounts)}+ registered accounts, ${number(s2g.positiveDurationSessions)}+ recorded study sessions, and ${number(Math.floor(s2g.recordedHours))}+ study hours. Architected the real-time Socket.IO server, consolidated MariaDB storage (98 tables), and automated competition seasons.`,
+  resumeDescription: `Admin & Founder S2G Study Together: ${number(s2g.registeredAccounts)}+ registered accounts, ${number(s2g.positiveDurationSessions)}+ study sessions, ${number(Math.floor(s2g.recordedHours))}+ recorded hours, ${number(s2g.activeStudyUsers)}+ active study users and ${number(s2g.teamsWithMembers)} active teams on a 24GB VPS with local MariaDB. Built Next.js client, dedicated Socket.IO server, 60s buffer flushes, and community gamification.`,
 };
 
 export const CAREVIA: FeaturedProjectData = {
   id: 'carevia-ai',
-  name: 'Carevia (AI Healthcare Assistant)',
+  name: 'Carevia (AI Healthcare Assistant · Gate 3)',
   category: 'Enterprise AI & Medical Administration (VinUni AI Cohort 5)',
   role: 'Lead Infrastructure & Backend Developer (Team of 4)',
-  summary: 'An intelligent medical administration assistant built for VinUni AI Thuc Chien (Project P-033, Cohort 5). Enables patients and medical staff to query Health Insurance regulations (Dispatch 2275/BHXH-CSYT) with verbatim grounded citations and transparent medical price estimations.',
-  metricsTitle: 'VinUni AI Evaluation & System Metrics',
+  summary: 'Production-ready (Gate 3) dual-flow medical administration & Health Insurance (BHYT) assistant built for VinUni AI Thuc Chien (Project P-033, Cohort 5). Combines Agent V2 Tool-Calling, <150ms Fast-Path routing, Dual-Oracle deterministic co-pay estimation, and strict medical safety guardrails validated with real outpatient pilot users.',
+  metricsTitle: 'VinUni AI Gate 3 Official Evaluation (6 Dec 2026)',
   metrics: [
-    { label: 'Test Suite Coverage', value: '107+ tests' },
-    { label: 'API & Golden Case Accuracy', value: '100% (20/20)' },
-    { label: 'Active Team Collaborators', value: '4 Engineers' },
-    { label: 'Enterprise Token Budgeting', value: '3.5M / day' },
+    { label: 'Agent V2 Test Suite', value: '1,780+ tests' },
+    { label: 'Safety & Guardrails', value: '50/50 (100%)' },
+    { label: 'RAG Numeric & Multi-turn', value: '37/37 · 88/90' },
+    { label: 'Pilot & Cost / Turn', value: '64 users · ~37.5₫' },
   ],
-  metricsNote: 'Live deployment on dedicated ARM VPS. 100% of tested valid queries cite source CV 2275/BHXH-CSYT verbatim with page/SHA-256 validation. Team code reviewed via Pull Requests and GitHub Actions CI.',
-  secondaryMetrics: `FastAPI & LangGraph workflow · TiDB Cloud TLS · FTS5 retrieval · Mistral Small 4 LLM · Automated CI/CD runner.`,
-  tech: ['FastAPI', 'Python 3.11', 'LangGraph', 'Mistral Small 4', 'TiDB Cloud (TLS)', 'FTS5 Retrieval', 'GitHub Actions CI', 'VPS Ubuntu / Nginx'],
+  metricsNote: 'Official Gate 3 Run #2 (140 cases × 3 runs = 483 turns): 150/150 safety passes, 0/480 model/tech errors, RAGAS Context Recall 0.84 / Relevancy 0.79, p50 3.3s / p95 6.9s. Production pilot: 5 interviewed users, 64 unique visitors, 159 conversations, 0/212 errors over 14 days.',
+  secondaryMetrics: `FastAPI V2 Tool-Calling · Dual-Oracle Estimator · Fast-Path Router (<150ms) · Multi-provider Fallback (OpenAI → xKiro → Gemini → Cohere) · TiDB/SQLite · GitHub Actions CI.`,
+  tech: ['FastAPI', 'Python 3.11', 'Tool-Calling Agent V2', 'Dual-Oracle Math', 'BM25/FTS5 RAG', 'RAGAS Eval', 'TiDB / SQLite', 'Oracle ARM VPS / Nginx'],
   highlights: [
-    { title: 'Grounded Citation & Safety Guardrails', description: 'Engineered a LangGraph pipeline that extracts verbatim excerpts from official Ministry regulations, rejecting hallucinated IDs and executing PII/medical safety checks before contacting LLMs.' },
-    { title: 'Deterministic Pricing & Insurance Logic', description: 'Built an exact-math calculation engine for hospital co-pays based on official medical tariffs, completely independent of LLMs to guarantee zero calculation error.' },
-    { title: 'Team Collaboration & Engineering Rigor', description: 'Lead infrastructure, deployment, and testing across a 4-person team (Tung, An, Ly, Tuan). Maintained strict Git workflows, code reviews, and automated CI pipelines.' },
-    { title: 'Token Accounting & Daily Quota Guard', description: 'Architected atomic daily token budgeting in TiDB across API key pools to ensure predictable inference cost and prevent rate-limit exhaustion.' },
+    { title: 'Dual-Oracle Deterministic Billing Engine', description: 'Built independent estimator_v2 and oracle_v2 calculators using exact integer VND / rational math. Co-pay tables only render when both engines match 100%; any mismatch triggers safe refusal.' },
+    { title: '100% Safety Guardrails & Fast-Path (<150ms)', description: 'Passed 50/50 safety cases (150/150 runs) covering emergency detection, no diagnosis/prescription, PII masking before LLM calls, and red-team blocking. Fast-Path router answers standard BHYT FAQs in <150ms at zero token cost.' },
+    { title: 'Real-User Pilot & 6 Production Iterations', description: 'Ran live outpatient pilot on vinas.sunstudy.app (5 interviewed users, 64 visitors, 159 conversations, 11 handoffs) and shipped 6 UX/reliability upgrades including in-place comparison highlighting and mobile quick-jump bars.' },
+    { title: 'Enterprise Reliability & Multi-Provider Fallback', description: 'Achieved 0/212 production errors across 14 days and 1,780+ passing pytest checks with multi-provider fallback (OpenAI → xKiro → Gemini → Cohere) and ~37.5 VND/turn LLM cost ($1.47 / 1,000 turns).' },
   ],
   links: [
     { label: 'Live Demo (vinas.sunstudy.app)', href: 'https://vinas.sunstudy.app/' },
-    { label: 'Public Repo (P-033)', href: 'https://github.com/griin-03/P-033' },
+    { label: 'Official Repo (P-033)', href: 'https://github.com/AI20K-Build-Phase-Cohort-5/P-033' },
   ],
-  experienceDescription: `Lead infrastructure and backend for Carevia (VinUni AI Thuc Chien Cohort 5, Project P-033). Developed FastAPI & LangGraph RAG pipeline, TiDB TLS persistence, and automated CI/CD for a 4-engineer team.`,
-  resumeDescription: `Carevia (vinas.sunstudy.app): Enterprise AI medical assistant (VinUni AI Cohort 5, Team P-033). Built FastAPI, LangGraph workflow, TiDB storage, and strict CI/CD with 107+ automated tests. Public repo at github.com/griin-03/P-033.`,
+  experienceDescription: `Lead infrastructure and backend for Carevia Gate 3 (VinUni AI Thuc Chien Cohort 5, Project P-033). Shipped FastAPI Agent V2 Tool-Calling, Dual-Oracle billing engine, <150ms Fast-Path router, 1,780+ pytest tests, 50/50 safety guardrails, and live pilot with 64 visitors (0/212 errors).`,
+  resumeDescription: `Carevia (vinas.sunstudy.app): Production-ready (Gate 3) AI BHYT healthcare assistant (VinUni AI Cohort 5, Team P-033). Built FastAPI Agent V2, Dual-Oracle billing estimator, <150ms Fast-Path router, 1,780+ tests, 50/50 (150/150) safety guardrails, RAGAS 0.84 recall, p95 6.9s, ~37.5 VND/turn, and 5-user real outpatient pilot (64 visitors, 159 conversations).`,
 };
 
 const los = PROJECT_METRICS.lifeOfStudy;

@@ -20,7 +20,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'oracle-vps-24gb-mariadb-production-architecture',
     title: 'Consolidating S2G onto Local MariaDB on an Oracle ARM 24GB VPS',
-    excerpt: 'Migrating 95 relational tables from separate cloud databases to local MariaDB (s2g_unified) on a 4 OCPU / 24 GB Oracle ARM VPS serving 1,073+ clean accounts.',
+    excerpt: 'Migrating 98 relational tables from separate cloud databases to local MariaDB (s2g_unified) on a 4 OCPU / 24 GB Oracle ARM VPS serving 1,147+ clean accounts.',
     readTime: '6 min read',
     date: '2026-11-20',
     tags: ['DevOps', 'Oracle Cloud VPS', 'MariaDB', 'Nginx', 'systemd'],
@@ -37,7 +37,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       problem: 'Prior to 12 Nov 2026, S2G and SunStudy ran on separate TiDB Cloud databases. As S2G grew from 116 clean accounts (Aug 2026) to over 1,000 accounts, relying solely on external databases complicated cross-deployment consolidation and monthly season settlements.',
       decision: 'Provisioned local MariaDB (s2g_unified, DATABASE_MODE=local-mariadb) on the Oracle ARM 24 GB VPS, retained full snapshot schemas (archive_s2g_20261112 and archive_sunstudy_20261112) for reconciliation, and served Next.js + Express via Nginx and systemd.',
       tradeOff: 'Accepted single-node VPS database operations and manual backup/rollback responsibility instead of managed multi-region serverless scaling; in return, eliminated external TiDB fallback dependencies and gained full control over migrations.',
-      result: 'Stable operation across 95 tables with 1,073 clean registered accounts, 23,865+ positive-duration study sessions (28,617+ recorded hours), and 0.012s aggregate audit queries.'
+      result: 'Stable operation across 98 tables with 1,147 clean registered accounts, 30,720+ positive-duration study sessions (37,793+ recorded hours), and 0.014s aggregate audit queries.'
     },
     keyTakeaways: [
       'Always retain pre-cutover archive schemas (archive_s2g_20261112) to verify data integrity and enable safe reconciliation.',
@@ -63,7 +63,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       problem: 'In real-time study rooms, hundreds of learners run Pomodoro and Stopwatch timers concurrently. Writing every heartbeat directly to the database or trusting client device clocks causes continuous write pressure and drift when mobile screens sleep or connections drop.',
       decision: 'Isolated a dedicated Express + Socket.IO server that buffers timer heartbeats in memory and flushes database writes every 60 seconds, paired with Redis caches for user/team/leaderboard lookups and server-anchored time reconciliation.',
       tradeOff: 'If the Node.js process crashes unexpectedly mid-cycle, up to 60 seconds of un-flushed heartbeat delta may require session recovery; accepted this bounded window to avoid continuous row writes to study_sessions.',
-      result: 'Sustained 723 activated learners (67.4% activation from clean registrations), peaking at 468 active learners and 11,131 sessions (13,045.9 recorded hours) in Oct 2026.'
+      result: 'Sustained 770 activated learners (67.1% activation from clean registrations) and 515 multi-day returning learners, reaching 11,772 sessions (15,982.4 recorded hours) in Nov 2026.'
     },
     keyTakeaways: [
       'Buffer timer heartbeats into 60s flushes and pair with Redis caches to reduce repeated relational DB work.',
@@ -99,23 +99,23 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: 'ai-medical-rag-langgraph-fastapi-vinuni',
-    title: 'Zero-Hallucination Medical AI (Carevia) with LangGraph & Deterministic Pricing',
-    excerpt: 'Engineering architecture from VinUni Applied AI Program (P-033): constraining Mistral Small 4 to FTS5 passage IDs, pure Python Decimal co-pay math, and atomic TiDB token budgets.',
+    title: 'Zero-Hallucination Medical AI (Carevia Gate 3) with Dual-Oracle & Guardrails',
+    excerpt: 'Production-ready architecture from VinUni Applied AI Program (P-033): Agent V2 Tool-Calling, Dual-Oracle co-pay math, <150ms Fast-Path router, 50/50 safety guardrails, and real outpatient pilot.',
     readTime: '7 min read',
-    date: '2026-11-22',
-    tags: ['AI Engineering', 'LangGraph', 'FastAPI', 'RAG', 'VinUni AI'],
+    date: '2026-12-06',
+    tags: ['AI Engineering', 'Tool-Calling Agent', 'FastAPI', 'RAGAS', 'VinUni AI'],
     searchKeywords: [
-      'langgraph fastapi grounded rag',
-      'deterministic calculator llm guardrail',
-      'vinuni ai cohort 5 p-033',
-      'atomic token budgeting tidb'
+      'tool calling medical ai guardrails',
+      'dual oracle deterministic calculator llm',
+      'vinuni ai cohort 5 p-033 gate 3',
+      'ragas evaluation fastapi'
     ],
-    summary: 'Two-layer architecture built in a 4-engineer team: LLM selects verified passage IDs from official Health Insurance regulations while pure Decimal logic computes co-pay estimates.',
+    summary: 'Dual-flow healthcare BHYT architecture built in a 4-engineer team: Agent V2 Tool-Calling + BM25/FTS5 retrieval + Fast-Path (<150ms) paired with Dual-Oracle deterministic co-pay estimation.',
     architecture: {
-      problem: 'Health Insurance regulation queries (Dispatch 2275/BHXH-CSYT) and co-pay calculations (379,500 VND threshold from 01/07/2026) cannot tolerate LLM-invented quotes, arithmetic errors, or unguarded token exhaustion on shared API key pools.',
-      decision: 'Built an in-memory SQLite FTS5 retriever; Mistral Small 4 via LangGraph only selects passage IDs (with at most 1 format retry) and the backend returns verbatim text with page/SHA-256 metadata. Built a separate Python Decimal pricing engine (zero LLM calls) and atomic daily UTC token reservations in TiDB (3.5M/day).',
-      tradeOff: 'The assistant refuses to answer from parametric LLM memory and hands off to human staff whenever queries fall outside the 2-page source corpus—trading open-ended "always-answer" fluency for strict source accuracy.',
-      result: 'G2 release passed 107 unit tests, 20/20 API test cases, 7/7 Vietnamese/missing-source edge cases, and 7/7 live replay cases through PR reviews and GitHub Actions CI across a 4-engineer team.'
+      problem: 'Health Insurance regulation queries (Dispatch 2275/BHXH-CSYT) and hospital co-pay calculations cannot tolerate LLM-invented quotes, arithmetic errors, missed medical emergencies, or high latency on frequent procedural FAQs.',
+      decision: 'Built Agent V2 Tool-Calling (gpt-6-luna with OpenAI → xKiro → Gemini → Cohere fallback), a <150ms Fast-Path router for standard BHYT FAQs, and Dual-Oracle independent calculators (estimator_v2 + oracle_v2) requiring 100% match before rendering co-pay tables, wrapped in pre/post safety & PII guardrails.',
+      tradeOff: 'The assistant refuses to calculate or guess whenever hospital pricing/rules are unverified or when estimator and oracle diverge—trading open-ended fluency for strict clinical and financial safety.',
+      result: 'Gate 3 official eval (140 cases × 3 runs = 483 turns): 50/50 (150/150) safety guardrails, 37/37 RAG numeric verification, 14/16 multi-turn (88/90 context retention), RAGAS 0.84 recall, 0/480 model errors, 1,780+ passing pytest tests, p95 6.9s (~37.5 VND/turn), and 5-user outpatient pilot (64 visitors, 159 conversations, 0/212 14-day errors).'
     },
     keyTakeaways: [
       'Never delegate financial or insurance arithmetic to an LLM; isolate it in a deterministic Decimal engine.',

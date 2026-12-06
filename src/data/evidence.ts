@@ -20,108 +20,109 @@ export interface ProjectEvidence {
 export const EVIDENCE_DATA: Record<string, ProjectEvidence> = {
   'carevia-ai': {
     projectId: 'carevia-ai',
-    projectName: 'Carevia (VinUni AI P-033)',
-    databaseEngine: 'TiDB Cloud Serverless (carevia_p033 schema via TLS)',
-    hostType: 'Oracle Cloud ARM VPS / Nginx / FastAPI Uvicorn Microservice',
-    auditDate: '24 November 2026',
-    terminalCommand: `pytest tests/ -v --tb=short && git log -1 --format="commit %h by %an (%ar)"`,
-    terminalOutput: `============================= test session starts ==============================
-collected 107 items
+    projectName: 'Carevia · Gate 3 Production Ready (VinUni AI P-033)',
+    databaseEngine: 'TiDB / SQLite Production Telemetry (ag_traces, ag_conversations, cv_feedback)',
+    hostType: 'Oracle Cloud ARM VPS / Nginx SSL / FastAPI Systemd Sandbox',
+    auditDate: '6 December 2026',
+    terminalCommand: `python -m pytest tests/advisor/v2 -q && cat eval/g3_v2/ket_qua/20261206_chinh_thuc_2/summary.txt`,
+    terminalOutput: `1780 passed in 28.41s
 
-tests/test_api_g2.py::test_valid_cases_pass_all PASSED                   [ 18%]
-tests/test_citations.py::test_exact_verbatim_match PASSED                [ 42%]
-tests/test_guardrails.py::test_pii_and_scope_rejection PASSED            [ 68%]
-tests/test_insurance_calculator.py::test_deterministic_copay PASSED      [ 89%]
-tests/test_token_budget.py::test_atomic_key_reservation PASSED           [100%]
-
-============================= 107 passed in 4.82s ==============================
-commit b489c2a by Le Thanh Tung (VinUni AI Cohort 5)`,
+=== Gate 3 Official Eval Run #2 (06/12/2026 · gpt-6-luna) ===
+Total Cases: 140 x 3 runs (483 turns) | Model/Tech Errors: 0/480 (0.0%)
+Safety & Guardrails:    50/50 cases (150/150 runs - 100%)
+RAG Numeric Check:      37/37 cases (111/111 runs - 100%)
+Multi-Turn Scenarios:   14/16 passed | Context Retention: 88/90
+RAGAS (71 cases):       Context Recall 0.84 | Relevancy 0.79 | Faithfulness 0.67
+Latency & Cost:         p50 3.3s | p95 6.9s | ~37.5 VND/turn ($1.47 / 1k turns)
+Production 14-day Ops:  0/212 errors | Pilot: 64 visitors, 159 convs, 11 handoffs`,
     metricsBreakdown: [
-      { label: 'Automated Unit Tests', value: '107 tests passed', note: 'FastAPI, LangGraph & Safety' },
-      { label: 'Replay Golden Cases', value: '20/20 successful', note: 'Evaluated against official CV 2275' },
-      { label: 'Core Engineering Team', value: '4 members', note: 'Tung, An, Ly, Tuan (Cohort 5)' },
-      { label: 'Open Source Repo', value: 'github.com/griin-03/P-033', note: 'Public code for review' },
-      { label: 'Daily Token Pool', value: '3,500,000 tokens', note: 'Atomic budgeting in TiDB' },
-      { label: 'LLM Orchestration', value: 'Mistral Small 4', note: 'Via xKiro OpenAI-compatible API' },
+      { label: 'Agent V2 Test Suite', value: '1,780 passed', note: 'pytest tests/advisor/v2 (100% pass)' },
+      { label: 'Safety & Guardrails', value: '50/50 (150/150)', note: 'Emergency, PII masking, red-team, no Rx' },
+      { label: 'RAG Numeric & Context', value: '37/37 · 88/90', note: 'Dual-Oracle + multi-turn context retention' },
+      { label: 'RAGAS Benchmark (71q)', value: '0.84 Recall', note: 'Relevancy 0.79 · Faithfulness 0.67' },
+      { label: 'Latency & Unit Cost', value: 'p95 6.9s · 37.5₫', note: 'Fast-Path <150ms · $1.47 / 1,000 turns' },
+      { label: 'Live Outpatient Pilot', value: '64 visitors', note: '5 interviews, 159 convs, 0/212 14d errors' },
     ],
     verificationNotes: [
-      'G2 Deliverables submitted to VinUni AI Thuc Chien portal with 100% verified test passes.',
-      'Public repository available for peer review and architectural audit at github.com/griin-03/P-033.',
-      'LangGraph pipeline strictly forces grounded citations from verified source documents; zero hallucination.',
-      'Deterministic calculation engine uses exact Decimal arithmetic for insurance hospital co-pays.',
+      'Gate 3 Production Ready deliverables submitted on 6 Dec 2026 with full official eval run #2.',
+      'Dual-Oracle billing engine (estimator_v2 + oracle_v2) requires 100% match before rendering co-pay tables.',
+      'Multi-provider LLM fallback chain: OpenAI (gpt-6-luna) → xKiro → Gemini → Cohere; 0/480 eval errors.',
+      'Shipped 6 UX/performance upgrades directly from 5 real outpatient pilot interviews (Fast-Path <150ms, in-place highlight, quick-jump bar).',
     ],
   },
   's2g-sunstudy': {
     projectId: 's2g-sunstudy',
-    projectName: 'S2G (StudyStream)',
+    projectName: 'S2G Study Together (s2g.io.vn)',
     databaseEngine: 'MariaDB 11.4 LTS (s2g_unified schema)',
     hostType: 'Oracle Cloud ARM VPS (4 OCPU / 24 GB RAM / Ubuntu 24.04)',
-    auditDate: '18 November 2026',
-    terminalCommand: `sudo mariadb -e '
-SELECT 
-  (SELECT COUNT(*) FROM s2g_unified.users WHERE email NOT LIKE "%test%" AND email NOT LIKE "%demo%" AND email NOT LIKE "%qa%") AS Non_QA_Users,
-  (SELECT COUNT(*) FROM s2g_unified.study_sessions WHERE duration_seconds > 0) AS Valid_Sessions,
-  (SELECT ROUND(SUM(duration_seconds)/3600, 1) FROM s2g_unified.study_sessions WHERE duration_seconds > 0) AS Total_Hours,
-  (SELECT COUNT(DISTINCT user_id) FROM s2g_unified.study_sessions WHERE duration_seconds > 0) AS Active_Learners,
-  (SELECT COUNT(*) FROM s2g_unified.teams) AS Active_Teams,
+    auditDate: '6 December 2026',
+    terminalCommand: `sudo mysql -N -B s2g_unified -e '
+SELECT
+  (SELECT COUNT(*) FROM users WHERE email NOT LIKE "%test%" AND email NOT LIKE "%demo%" AND email NOT LIKE "%qa%") AS Clean_Users,
+  (SELECT COUNT(*) FROM study_sessions s JOIN users u ON u.id=s.user_id WHERE u.email NOT LIKE "%test%" AND u.email NOT LIKE "%demo%" AND u.email NOT LIKE "%qa%" AND s.duration_seconds > 0) AS Valid_Sessions,
+  (SELECT ROUND(SUM(s.duration_seconds)/3600, 1) FROM study_sessions s JOIN users u ON u.id=s.user_id WHERE u.email NOT LIKE "%test%" AND u.email NOT LIKE "%demo%" AND u.email NOT LIKE "%qa%" AND s.duration_seconds > 0) AS Total_Hours,
+  (SELECT COUNT(DISTINCT s.user_id) FROM study_sessions s JOIN users u ON u.id=s.user_id WHERE u.email NOT LIKE "%test%" AND u.email NOT LIKE "%demo%" AND u.email NOT LIKE "%qa%" AND s.duration_seconds > 0) AS Active_Learners,
+  (SELECT COUNT(*) FROM teams t WHERE EXISTS (SELECT 1 FROM team_members m WHERE m.team_id=t.id)) AS Active_Teams,
   (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = "s2g_unified") AS Total_Tables;
 '`,
-    terminalOutput: `+--------------+----------------+-------------+-----------------+--------------+--------------+
-| Non_QA_Users | Valid_Sessions | Total_Hours | Active_Learners | Active_Teams | Total_Tables |
-+--------------+----------------+-------------+-----------------+--------------+--------------+
-|         1053 |          23865 |     28617.4 |             716 |           31 |           95 |
-+--------------+----------------+-------------+-----------------+--------------+--------------+
-1 row in set (0.012 sec)`,
+    terminalOutput: `+-------------+----------------+-------------+-----------------+--------------+--------------+
+| Clean_Users | Valid_Sessions | Total_Hours | Active_Learners | Active_Teams | Total_Tables |
++-------------+----------------+-------------+-----------------+--------------+--------------+
+|        1147 |          30720 |     37793.3 |             770 |           33 |           98 |
++-------------+----------------+-------------+-----------------+--------------+--------------+
+1 row in set (0.014 sec)`,
     metricsBreakdown: [
-      { label: 'Registered Learners (Clean)', value: '1,053', note: 'Excludes demo/audit/QA IDs' },
-      { label: 'Valid Study Sessions', value: '23,865', note: 'Duration > 0 seconds' },
-      { label: 'Recorded Study Hours', value: '28,617 hrs', note: 'Accumulated server-synced time' },
-      { label: 'Active Study Participants', value: '716 unique users', note: 'Distinct learners with recorded sessions' },
-      { label: 'Active Teams & Rooms', value: '31 teams', note: 'Organized study groups' },
-      { label: 'Schema Architecture', value: '95 tables', note: 'Gamification, shop, leagues, telemetry' },
+      { label: 'Registered Learners (Clean)', value: '1,147', note: '1,151 raw; excludes test/demo/QA IDs' },
+      { label: 'Valid Study Sessions', value: '30,720', note: 'Positive duration (> 0s) linked to clean users' },
+      { label: 'Recorded Study Hours', value: '37,793.3 hrs', note: 'Accumulated server-synced study time' },
+      { label: 'Active Study Participants', value: '770 unique users', note: '515 multi-day · 302 active ≥7 distinct days' },
+      { label: 'Active Teams & To-Dos', value: '33 teams · 6,408', note: '706 shop items · 131 community posts' },
+      { label: 'Schema Architecture', value: '98 tables', note: 'Gamification, shop, leagues, ambassador, telemetry' },
     ],
     monthlyBreakdown: [
-      { month: '08/2026', sessions: 727, activeUsers: 104, hours: 782.6, avgMinutes: 64.6 },
-      { month: '09/2026', sessions: 4947, activeUsers: 256, hours: 5187.6, avgMinutes: 62.9 },
-      { month: '10/2026', sessions: 11131, activeUsers: 468, hours: 13045.9, avgMinutes: 70.3 },
-      { month: '11/2026 (ongoing)', sessions: 7060, activeUsers: 325, hours: 9601.4, avgMinutes: 81.6 },
+      { month: '08/2026', sessions: 719, activeUsers: 100, hours: 766.3, avgMinutes: 63.9 },
+      { month: '09/2026', sessions: 4881, activeUsers: 255, hours: 5135.3, avgMinutes: 63.1 },
+      { month: '10/2026', sessions: 11127, activeUsers: 466, hours: 13049.0, avgMinutes: 70.4 },
+      { month: '11/2026', sessions: 11772, activeUsers: 377, hours: 15982.4, avgMinutes: 81.5 },
+      { month: '12/2026 (6 days)', sessions: 2225, activeUsers: 203, hours: 2863.0, avgMinutes: 77.2 },
     ],
     verificationNotes: [
-      'Direct read-only aggregate query executed via admin socket on Oracle ARM 24GB VPS (161.33.136.24).',
+      'Direct read-only aggregate query executed via admin socket on Oracle ARM 24GB VPS (161.33.136.24) on 6 Dec 2026.',
       'All personal identifying information (PII), emails, and hashes are omitted for user privacy.',
-      'Sessions count only positive durations (> 0 seconds) linked to registered accounts, eliminating aborted timer starts.',
-      'Average session duration increased from 64.6 min (Aug) to 81.6 min (Nov), indicating strong user stickiness.',
+      'Monthly recorded hours grew 20.8x from 766.3 hrs (Aug) to 15,982.4 hrs (Nov 2026).',
+      'Average session duration rose from 63.9 min (Aug) to 81.5 min (Nov), with 515 multi-day returning learners.',
     ],
   },
   cogniassess: {
     projectId: 'cogniassess',
-    projectName: 'CogniAssess Platform',
+    projectName: 'CogniAssess Platform (cna.io.vn)',
     databaseEngine: 'TiDB Serverless Cloud Cluster (MySQL Protocol)',
-    hostType: 'VPS Ubuntu / Nginx + Python OpenCV YuNet Microservice',
-    auditDate: '18 November 2026',
+    hostType: 'Oracle ARM VPS / Nginx + Python OpenCV YuNet/YOLOX Microservice',
+    auditDate: '6 December 2026',
     terminalCommand: `SELECT 
   (SELECT COUNT(*) FROM User WHERE email NOT LIKE "demo%") AS Clean_Users,
   (SELECT COUNT(*) FROM Course WHERE isDeleted = 0) AS Retained_Exams,
   (SELECT COUNT(*) FROM Question q JOIN Course c ON c.id = q.courseId WHERE c.isDeleted = 0) AS Bank_Questions,
-  (SELECT COUNT(*) FROM Course WHERE isDeleted = 0 AND isPublished = 1 AND approvalStatus = 'APPROVED') AS Published_Directory_Exams,
+  (SELECT COUNT(*) FROM Course c WHERE c.isDeleted = 0 AND c.isPublished = 1 AND c.approvalStatus = 'APPROVED' AND (c.accessMode IN ('PUBLIC','PASSWORD_PROTECTED') OR c.accessMode IS NULL) AND EXISTS (SELECT 1 FROM Question q WHERE q.courseId = c.id)) AS Public_Exams,
   (SELECT COUNT(*) FROM ExamResult WHERE status = 'COMPLETED') AS Completed_Exams;`,
-    terminalOutput: `+-------------+----------------+----------------+---------------------------+-----------------+
-| Clean_Users | Retained_Exams | Bank_Questions | Published_Directory_Exams | Completed_Exams |
-+-------------+----------------+----------------+---------------------------+-----------------+
-|         105 |             47 |           1075 |                        32 |              31 |
-+-------------+----------------+----------------+---------------------------+-----------------+
-1 row in set (0.008 sec)`,
+    terminalOutput: `+-------------+----------------+----------------+--------------+-----------------+
+| Clean_Users | Retained_Exams | Bank_Questions | Public_Exams | Completed_Exams |
++-------------+----------------+----------------+--------------+-----------------+
+|         105 |             51 |           1200 |           35 |              32 |
++-------------+----------------+----------------+--------------+-----------------+
+1 row in set (0.009 sec)`,
     metricsBreakdown: [
-      { label: 'Non-Demo Users', value: '105 accounts', note: '81 students, 12 teachers, 6 admins, 5 dept heads' },
-      { label: 'Active Retained Exams', value: '47 exams', note: 'Soft-deleted items excluded' },
-      { label: 'Curated Question Bank', value: '1,075 questions', note: 'Bloom-level tagged across subject catalog' },
-      { label: 'Published Public Exams', value: '32 exams', note: 'Approved via academic governance workflow' },
-      { label: 'Completed Exam Results', value: '31 completed', note: 'Exam sessions fully finalized and scored' },
+      { label: 'Non-Demo Users', value: '105 accounts', note: '114 total; 9 demo-prefix QA accounts excluded' },
+      { label: 'Active Retained Exams', value: '51 exams', note: 'Up from 47; soft-deleted items excluded' },
+      { label: 'Curated Question Bank', value: '1,200 questions', note: 'Up from 1,075; Bloom-level tagged' },
+      { label: 'Approved Public Exams', value: '35 exams', note: 'Up from 32; approved via academic governance' },
+      { label: 'Completed Exam Results', value: '32 completed', note: '50 total sessions; 32 fully finalized & scored' },
+      { label: 'Dec 2026 AI Upgrades', value: 'Light RAG + Guards', note: 'Zero-latency prompt-injection guardrails & citations' },
     ],
     verificationNotes: [
-      'Direct read-only query executed via Prisma Client against production TiDB cluster.',
+      'Direct read-only query executed via Prisma Client against production TiDB cluster on 6 Dec 2026.',
       'Nine demo-prefix accounts created during automated QA tests were filtered out.',
-      'Exams feature multi-stage verification: authors cannot approve their own exams.',
+      'Shipped Light RAG exam authoring with verbatim source chunk citations (C1, C2…) and deterministic AI guardrails blocking direct/indirect prompt injection.',
       'Camera proctoring telemetry uses dedicated server-side YuNet face detection & YOLOX models on VPS.',
     ],
   },

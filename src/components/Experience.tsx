@@ -1,12 +1,12 @@
 import React from 'react';
-import { COGNIASSESS, S2G, LIFE_OF_STUDY, PROJECT_SNAPSHOT } from '@/data/featuredProjects';
+import { COGNIASSESS, S2G, LIFE_OF_STUDY, CAREVIA, PROJECT_SNAPSHOT } from '@/data/featuredProjects';
 
 const TIMELINE = [
   {
     year: '2026 - Present',
     title: 'Lead Infrastructure & Backend Developer',
-    company: 'Carevia · VinUni AI Thực Chiến (P-033)',
-    description: 'Lead backend and infrastructure for an enterprise AI medical assistant in a 4-engineer team. Built FastAPI & LangGraph RAG pipeline, TiDB TLS persistence, and automated CI/CD with 107+ tests. Public repo at github.com/griin-03/P-033.'
+    company: 'Carevia · VinUni AI Thực Chiến (P-033 · Gate 3)',
+    description: CAREVIA.experienceDescription
   },
   {
     year: '2025 - Present',
