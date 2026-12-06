@@ -27,10 +27,11 @@ export default function Home() {
       </div>
 
       <footer className="mt-24 pt-8 border-t-2 border-zinc-300 dark:border-zinc-700 text-sm text-zinc-500 dark:text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p>© {new Date().getFullYear()} Tung Le. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Le Thanh Tung. Based in Hanoi, Vietnam.</p>
         <div className="flex gap-4">
-          <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">GitHub</a>
-          <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">LinkedIn</a>
+          <a href="https://github.com/camtu-code" target="_blank" rel="noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">GitHub</a>
+          <a href="https://github.com/AI20K-Build-Phase-Cohort-5/P-033" target="_blank" rel="noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Carevia P-033</a>
+          <a href="https://s2g.io.vn" target="_blank" rel="noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">S2G Study</a>
         </div>
       </footer>
     </>

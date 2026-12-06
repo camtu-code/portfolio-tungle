@@ -137,7 +137,7 @@ export default function RootLayout({
                   "sameAs": [
                     "https://s2g.io.vn",
                     "https://github.com/camtu-code",
-                    "https://github.com/griin-03/P-033"
+                    "https://github.com/AI20K-Build-Phase-Cohort-5/P-033"
                   ],
                   "address": {
                     "@type": "PostalAddress",

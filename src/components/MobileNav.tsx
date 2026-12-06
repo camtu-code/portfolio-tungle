@@ -201,14 +201,25 @@ export default function MobileNav() {
                     </div>
 
                     <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3 flex flex-col gap-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">Le Thanh Tung</span>
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <div className="w-8 h-8 rounded-full overflow-hidden ring-1 ring-zinc-200 dark:ring-zinc-800 bg-zinc-100 shrink-0">
+                            <Image
+                              src="/anh1.jpg"
+                              alt="Le Thanh Tung"
+                              width={64}
+                              height={64}
+                              className="w-full h-full object-cover object-[50%_20%] scale-115"
+                            />
+                          </div>
+                          <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">Le Thanh Tung</span>
+                        </div>
                         <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
                           OPEN TO WORK
                         </span>
                       </div>
                       <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                        Fullstack &amp; Applied AI Engineer · Hanoi
+                        Full-Stack AI Engineer · Hanoi (Onsite/Hybrid)
                       </p>
                       <a
                         href="/api/resume"
