@@ -30,7 +30,7 @@ export default function CaseStudiesSection() {
     <section id="case-studies" className="flex flex-col gap-8 scroll-mt-24">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 text-xs font-medium w-fit">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 text-xs font-medium w-fit">
             <Sparkles size={13} className="text-indigo-500" />
             <span>Engineering Insights &amp; Case Studies</span>
           </div>
@@ -48,12 +48,12 @@ export default function CaseStudiesSection() {
           <div
             key={item.slug}
             onClick={() => setSelectedCase(item)}
-            className="group cursor-pointer rounded-2xl border border-zinc-200/80 bg-white/50 dark:border-zinc-800/80 dark:bg-zinc-900/30 p-6 flex flex-col justify-between gap-5 transition-all duration-300 hover:border-zinc-300 hover:shadow-xl hover:shadow-zinc-900/5 dark:hover:border-zinc-700 dark:hover:shadow-zinc-950/40 hover:-translate-y-1"
+            className="group cursor-pointer rounded-md border border-zinc-200/80 bg-white/50 dark:border-zinc-800/80 dark:bg-zinc-900/30 p-6 flex flex-col justify-between gap-5 transition-all duration-300 hover:border-zinc-300 hover:shadow-lg hover:shadow-zinc-900/5 dark:hover:border-zinc-700 dark:hover:shadow-zinc-950/40 hover:-translate-y-0.5"
           >
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
                 <span className="font-mono">{item.date}</span>
-                <span className="px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">{item.readTime}</span>
+                <span className="px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">{item.readTime}</span>
               </div>
               <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug">
                 {item.title}
@@ -91,14 +91,14 @@ export default function CaseStudiesSection() {
         >
           <div
             data-lenis-prevent="true"
-            className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto overscroll-contain rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100"
+            className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto overscroll-contain rounded-lg border border-zinc-200 bg-white p-6 sm:p-8 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100"
             onClick={(e) => e.stopPropagation()}
             onWheel={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between border-b border-zinc-200 pb-4 dark:border-zinc-800">
               <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-medium">
+                  <span className="px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-medium">
                     {selectedCase.readTime}
                   </span>
                   <span className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">{selectedCase.date}</span>
@@ -110,7 +110,7 @@ export default function CaseStudiesSection() {
               <button
                 type="button"
                 onClick={() => setSelectedCase(null)}
-                className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 transition-colors"
+                className="rounded-md p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 transition-colors"
                 aria-label="Close"
               >
                 <X size={20} />
@@ -118,14 +118,14 @@ export default function CaseStudiesSection() {
             </div>
 
             <div className="mt-6 flex flex-col gap-6 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-              <div className="rounded-xl bg-zinc-50 p-4 border border-zinc-200 dark:bg-zinc-900/60 dark:border-zinc-800">
+              <div className="rounded-md bg-zinc-50 p-4 border border-zinc-200 dark:bg-zinc-900/60 dark:border-zinc-800">
                 <div className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">Summary</div>
                 <p className="text-zinc-800 dark:text-zinc-200 font-medium">{selectedCase.summary}</p>
               </div>
 
               {/* Architecture 4-step breakdown: Problem -> Decision -> Trade-off -> Result */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div className="p-4 rounded-xl border border-rose-500/20 bg-rose-50/30 dark:bg-rose-950/20">
+                <div className="p-4 rounded-md border border-rose-500/20 bg-rose-50/30 dark:bg-rose-950/20">
                   <div className="font-semibold text-rose-700 dark:text-rose-400 text-xs mb-1.5 flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-rose-500"></span>
                     1. Root Cause (Problem)
@@ -133,7 +133,7 @@ export default function CaseStudiesSection() {
                   <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">{selectedCase.architecture.problem}</p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-indigo-500/20 bg-indigo-50/30 dark:bg-indigo-950/20">
+                <div className="p-4 rounded-md border border-indigo-500/20 bg-indigo-50/30 dark:bg-indigo-950/20">
                   <div className="font-semibold text-indigo-700 dark:text-indigo-400 text-xs mb-1.5 flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-indigo-500"></span>
                     2. Technical Decision
@@ -141,7 +141,7 @@ export default function CaseStudiesSection() {
                   <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">{selectedCase.architecture.decision}</p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-amber-500/20 bg-amber-50/30 dark:bg-amber-950/20">
+                <div className="p-4 rounded-md border border-amber-500/20 bg-amber-50/30 dark:bg-amber-950/20">
                   <div className="font-semibold text-amber-700 dark:text-amber-400 text-xs mb-1.5 flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-amber-500"></span>
                     3. Engineering Trade-off
@@ -149,7 +149,7 @@ export default function CaseStudiesSection() {
                   <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">{selectedCase.architecture.tradeOff}</p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-emerald-500/20 bg-emerald-50/30 dark:bg-emerald-950/20">
+                <div className="p-4 rounded-md border border-emerald-500/20 bg-emerald-50/30 dark:bg-emerald-950/20">
                   <div className="font-semibold text-emerald-700 dark:text-emerald-400 text-xs mb-1.5 flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
                     4. Measured Result

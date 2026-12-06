@@ -49,7 +49,7 @@ export default function StorySection() {
   return (
     <section id="story" className="flex flex-col gap-8 scroll-mt-24">
       <div className="flex flex-col gap-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs font-medium w-fit">
+        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs font-medium w-fit">
           <Compass size={13} className="text-emerald-500" />
           <span>About &amp; Growth Story</span>
         </div>
@@ -66,7 +66,7 @@ export default function StorySection() {
         {JOURNEY_STEPS.map((step) => (
           <div
             key={step.period}
-            className="flex flex-col gap-3 rounded-2xl border border-zinc-200/80 bg-white/40 p-6 dark:border-zinc-800/80 dark:bg-zinc-900/30"
+            className="flex flex-col gap-3 rounded-md border border-zinc-200/80 bg-white/40 p-6 dark:border-zinc-800/80 dark:bg-zinc-900/30"
           >
             <span className="text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400">
               {step.period}
@@ -82,7 +82,7 @@ export default function StorySection() {
       </div>
 
       {/* Growth & Retention Proof Strip */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200/80 bg-zinc-50/70 p-6 dark:border-zinc-800/80 dark:bg-zinc-900/40">
+      <div className="flex flex-col gap-3 rounded-md border border-zinc-200/80 bg-zinc-50/70 p-6 dark:border-zinc-800/80 dark:bg-zinc-900/40">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
           <span className="inline-flex items-center gap-1.5 font-medium uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
             <TrendingUp size={14} className="text-emerald-500" />
@@ -93,7 +93,7 @@ export default function StorySection() {
 
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
           {GROWTH_STATS.map((stat) => (
-            <div key={stat.label} className="flex flex-col gap-1 rounded-xl border border-zinc-200/70 bg-white/70 p-4 dark:border-zinc-800 dark:bg-zinc-950/50">
+            <div key={stat.label} className="flex flex-col gap-1 rounded-md border border-zinc-200/70 bg-white/70 p-4 dark:border-zinc-800 dark:bg-zinc-950/50">
               <dt className="text-xs text-zinc-500 dark:text-zinc-400">{stat.label}</dt>
               <dd className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 tabular-nums">
                 {stat.value}

@@ -40,7 +40,7 @@ export default function EvidenceModal({ projectId, projectName }: EvidenceModalP
       <button
         onClick={() => setIsOpen(true)}
         type="button"
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 transition-all cursor-pointer shadow-sm hover:shadow"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 transition-all cursor-pointer shadow-sm hover:shadow"
         title="View audited database metrics and SQL verification"
       >
         <ShieldCheck size={14} className="text-emerald-600 dark:text-emerald-400" />
@@ -57,7 +57,7 @@ export default function EvidenceModal({ projectId, projectName }: EvidenceModalP
         >
           <div
             data-lenis-prevent="true"
-            className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto overscroll-contain rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100"
+            className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto overscroll-contain rounded-lg border border-zinc-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100"
             onClick={(e) => e.stopPropagation()}
             onWheel={(e) => e.stopPropagation()}
           >
@@ -65,7 +65,7 @@ export default function EvidenceModal({ projectId, projectName }: EvidenceModalP
             <div className="flex items-start justify-between border-b border-zinc-200 pb-4 dark:border-zinc-800">
               <div className="flex flex-col gap-1">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                  <span className="flex h-6 w-6 items-center justify-center rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
                     <ShieldCheck size={16} />
                   </span>
                   <h3 className="text-lg font-semibold tracking-tight">Production Database Audit & Evidence</h3>
@@ -77,7 +77,7 @@ export default function EvidenceModal({ projectId, projectName }: EvidenceModalP
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="rounded-lg p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 transition-colors"
+                className="rounded-md p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 transition-colors"
                 aria-label="Close modal"
               >
                 <X size={18} />
@@ -86,7 +86,7 @@ export default function EvidenceModal({ projectId, projectName }: EvidenceModalP
 
             {/* Infrastructure Details */}
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80">
+              <div className="flex items-start gap-2.5 p-3 rounded-md bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80">
                 <Database size={16} className="text-zinc-500 mt-0.5 shrink-0" />
                 <div>
                   <div className="font-medium text-zinc-500 dark:text-zinc-400">Database Engine</div>
@@ -94,7 +94,7 @@ export default function EvidenceModal({ projectId, projectName }: EvidenceModalP
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80">
+              <div className="flex items-start gap-2.5 p-3 rounded-md bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80">
                 <Server size={16} className="text-zinc-500 mt-0.5 shrink-0" />
                 <div>
                   <div className="font-medium text-zinc-500 dark:text-zinc-400">Host Environment</div>
@@ -102,7 +102,7 @@ export default function EvidenceModal({ projectId, projectName }: EvidenceModalP
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80">
+              <div className="flex items-start gap-2.5 p-3 rounded-md bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80">
                 <Calendar size={16} className="text-zinc-500 mt-0.5 shrink-0" />
                 <div>
                   <div className="font-medium text-zinc-500 dark:text-zinc-400">Audit Timestamp</div>
@@ -120,7 +120,7 @@ export default function EvidenceModal({ projectId, projectName }: EvidenceModalP
                 </span>
                 <span className="text-[11px] text-zinc-400">Read-Only Audit Query</span>
               </div>
-              <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4 font-mono text-[11px] leading-relaxed text-zinc-300 shadow-inner overflow-x-auto">
+              <div className="rounded-md border border-zinc-800 bg-zinc-950 p-4 font-mono text-[11px] leading-relaxed text-zinc-300 shadow-inner overflow-x-auto">
                 <div className="text-emerald-400 select-all">$ {evidence.terminalCommand}</div>
                 <div className="text-zinc-400 select-all whitespace-pre mt-2.5 pt-2.5 border-t border-zinc-800/80">{evidence.terminalOutput}</div>
               </div>
@@ -133,7 +133,7 @@ export default function EvidenceModal({ projectId, projectName }: EvidenceModalP
                   <TrendingUp size={14} className="text-emerald-500" />
                   Monthly Study Session Telemetry
                 </div>
-                <div className="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
+                <div className="overflow-x-auto rounded-md border border-zinc-200 dark:border-zinc-800">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-zinc-100/80 dark:bg-zinc-900/80 text-zinc-600 dark:text-zinc-400">
                       <tr>
@@ -167,7 +167,7 @@ export default function EvidenceModal({ projectId, projectName }: EvidenceModalP
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 {evidence.metricsBreakdown.map((item) => (
-                  <div key={item.label} className="p-3 rounded-xl border border-zinc-200 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-900/30">
+                  <div key={item.label} className="p-3 rounded-md border border-zinc-200 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-900/30">
                     <div className="text-xs text-zinc-500 dark:text-zinc-400">{item.label}</div>
                     <div className="text-base font-semibold text-zinc-900 dark:text-zinc-100 mt-0.5">{item.value}</div>
                     {item.note && <div className="text-[11px] text-zinc-400 mt-1">{item.note}</div>}
@@ -177,7 +177,7 @@ export default function EvidenceModal({ projectId, projectName }: EvidenceModalP
             </div>
 
             {/* Verification Notes */}
-            <div className="mt-5 rounded-xl border border-emerald-500/20 bg-emerald-50/40 dark:bg-emerald-950/20 p-4">
+            <div className="mt-5 rounded-md border border-emerald-500/20 bg-emerald-50/40 dark:bg-emerald-950/20 p-4">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300 mb-2">
                 <CheckCircle2 size={14} className="text-emerald-600 dark:text-emerald-400" />
                 Audit & Verification Policy

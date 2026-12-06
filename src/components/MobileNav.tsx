@@ -87,7 +87,7 @@ export default function MobileNav() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="sm:hidden p-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors shadow-xs"
+        className="sm:hidden p-2 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors shadow-xs"
         aria-label="Open navigation menu"
       >
         <Menu size={18} />
@@ -131,7 +131,7 @@ export default function MobileNav() {
                       <button
                         type="button"
                         onClick={() => setOpen(false)}
-                        className="p-1.5 rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 transition-colors"
+                        className="p-1.5 rounded-md text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 transition-colors"
                         aria-label="Close navigation menu"
                       >
                         <X size={18} />
@@ -156,7 +156,7 @@ export default function MobileNav() {
                                   setActiveHash(item.href);
                                   setOpen(false);
                                 }}
-                                className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                                className={`flex items-center justify-between px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
                                   isActive
                                     ? 'bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900'
                                     : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-950 dark:hover:text-zinc-50'
@@ -175,7 +175,7 @@ export default function MobileNav() {
                                 </span>
                                 {item.badge && (
                                   <span
-                                    className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                                    className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
                                       isActive
                                         ? 'bg-emerald-400/25 text-emerald-200'
                                         : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
@@ -194,13 +194,13 @@ export default function MobileNav() {
 
                   {/* Bottom Profile / Quick Stats Card (inspired by S2G drawer footer) */}
                   <div className="p-3 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col gap-2.5 bg-zinc-50/80 dark:bg-zinc-900/50">
-                    <div className="flex items-center justify-between px-3 py-2 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs">
+                    <div className="flex items-center justify-between px-3 py-2 rounded-md border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs">
                       <span className="font-semibold text-zinc-900 dark:text-zinc-100">1,147+ Users</span>
                       <span className="text-zinc-300 dark:text-zinc-700">|</span>
                       <span className="font-semibold text-emerald-600 dark:text-emerald-400">6 Live Apps</span>
                     </div>
 
-                    <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3 flex flex-col gap-2">
+                    <div className="rounded-md border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3 flex flex-col gap-2">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <div className="w-8 h-8 rounded-full overflow-hidden ring-1 ring-zinc-200 dark:ring-zinc-800 bg-zinc-100 shrink-0">
@@ -214,7 +214,7 @@ export default function MobileNav() {
                           </div>
                           <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">Le Thanh Tung</span>
                         </div>
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
                           OPEN TO WORK
                         </span>
                       </div>
@@ -226,7 +226,7 @@ export default function MobileNav() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setOpen(false)}
-                        className="mt-1 inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-900 text-xs font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
+                        className="mt-1 inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-md bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-900 text-xs font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
                       >
                         <FileDown size={14} />
                         <span>Download Resume (PDF)</span>
@@ -257,7 +257,7 @@ export default function MobileNav() {
                           : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                       }`}
                     >
-                      <div className={`p-1 rounded-lg ${isActive ? 'bg-zinc-100 dark:bg-zinc-800' : ''}`}>
+                      <div className={`p-1 rounded-md ${isActive ? 'bg-zinc-100 dark:bg-zinc-800' : ''}`}>
                         <Icon size={18} className={isActive ? 'text-zinc-950 dark:text-zinc-50' : 'text-zinc-500 dark:text-zinc-400'} />
                       </div>
                       <span>{tab.label}</span>
