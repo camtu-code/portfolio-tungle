@@ -46,7 +46,7 @@ Production 14-day Ops:  0/212 errors | Pilot: 64 visitors, 159 convs, 11 handoff
     verificationNotes: [
       'Gate 3 Production Ready deliverables submitted on 6 Dec 2026 with full official eval run #2.',
       'Dual-Oracle billing engine (estimator_v2 + oracle_v2) requires 100% match before rendering co-pay tables.',
-      'Multi-provider LLM fallback chain: OpenAI (gpt-6-luna) → xKiro → Gemini → Cohere; 0/480 eval errors.',
+      'Multi-provider LLM fallback chain: OpenAI (gpt-6-luna) → Mistral Small → Gemini 3 Flash → Cohere Command R7B; 0/480 eval errors.',
       'Shipped 6 UX/performance upgrades directly from 5 real outpatient pilot interviews (Fast-Path <150ms, in-place highlight, quick-jump bar).',
     ],
   },
@@ -131,7 +131,7 @@ SELECT
     projectName: 'Life of Study (focus.sunstudy.app)',
     databaseEngine: 'Supabase PostgreSQL (isolated studybot schema, RLS enabled)',
     hostType: 'Ubuntu 24.04 x86_64 VPS (161.33.185.169) · Nginx + systemd',
-    auditDate: '25 November 2026',
+    auditDate: '6 December 2026',
     terminalCommand: `SELECT COUNT(*) FILTER (WHERE active = 1) AS active_members, COUNT(*) AS total_members,
   (SELECT COUNT(*) FROM studybot.segments) AS voice_segments,
   (SELECT ROUND((COALESCE(SUM("end" - start), 0) / 3600.0)::numeric, 1) FROM studybot.segments) AS total_hours,
@@ -139,12 +139,12 @@ SELECT
 FROM studybot.members;`,
     terminalOutput: ` active_members | total_members | voice_segments | total_hours | web_focus_sessions 
 ----------------+---------------+----------------+-------------+--------------------
-            364 |           448 |           4704 |      2501.1 |                113
+            370 |           461 |           4995 |      2737.0 |                113
 (1 row)`,
     metricsBreakdown: [
-      { label: 'Active Members', value: '364 members', note: '448 total records across 3 guilds' },
-      { label: 'Voice Study Segments', value: '4,704 segments', note: 'Camera/Share-verified intervals' },
-      { label: 'Recorded Study Hours', value: '2,501.1 hrs', note: 'Accumulated server-tracked time' },
+      { label: 'Active Members', value: '370 members', note: '461 total records across 3 guilds' },
+      { label: 'Voice Study Segments', value: '4,995 segments', note: 'Camera/Share-verified intervals' },
+      { label: 'Recorded Study Hours', value: '2,737.0 hrs', note: 'Accumulated server-tracked time' },
       { label: 'Web Focus Sessions', value: '113 sessions', note: 'Synced Pomodoro & goals (28)' },
       { label: 'Discord Slash Commands', value: '43 commands', note: '25 student no-arg + admin flows' },
       { label: 'Test Suite', value: '171 passed', note: 'Pytest + Playwright browser checks' },

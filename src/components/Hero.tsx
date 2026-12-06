@@ -11,14 +11,14 @@ export default function Hero() {
       <div className="absolute -top-16 -left-16 w-72 h-72 bg-emerald-500/10 dark:bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-1/2 -right-16 w-80 h-80 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Available badge & S2G badge */}
+      {/* Available badge & Product badges */}
       <div className="flex flex-wrap items-center gap-2 relative z-10">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-medium tracking-wide">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
-          <span>Available for Fullstack &amp; AI Engineering roles</span>
+          <span>Available for Applied AI &amp; Full-Stack Engineering roles</span>
         </div>
         <a 
           href="https://s2g.io.vn" 
@@ -27,21 +27,19 @@ export default function Hero() {
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300 text-xs font-medium tracking-wide hover:bg-blue-500/15 transition-colors"
         >
           <Sparkles size={12} className="text-blue-500" />
-          <span>Admin &amp; Creator of S2G Study Together (s2g.io.vn)</span>
+          <span>Admin &amp; Creator of S2G Study Together (1,147+ users)</span>
         </a>
       </div>
 
       <div className="flex flex-col gap-4 relative z-10">
         <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
-          Full-Stack Software Engineer{' '}
+          Full-Stack AI Engineer{' '}
           <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-indigo-600 bg-clip-text text-transparent">
-            &amp; EdTech Builder
+            | Production Agentic Systems &amp; Reliable AI Infrastructure
           </span>
         </h1>
-        <p className="text-lg md:text-xl text-zinc-500 dark:text-zinc-400 max-w-2xl leading-relaxed">
-          I design, engineer, and operate resilient digital products with real users. 
-          Admin &amp; Creator of <strong className="font-semibold text-zinc-900 dark:text-zinc-100">S2G Study Together</strong> (1,000+ active learners). 
-          Specialized in high-concurrency real-time WebSocket systems, AI microservices, and production cloud architectures.
+        <p className="text-lg md:text-xl text-zinc-500 dark:text-zinc-400 max-w-3xl leading-relaxed">
+          Lead Backend &amp; Infrastructure for <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Carevia</strong> (Gate 3 Production-Ready Medical AI Agent: 50/50 safety guardrails, 1,780+ tests, 0/212 prod errors) and Builder of <strong className="font-semibold text-zinc-900 dark:text-zinc-100">S2G Study Together</strong> (1,147+ users, 37,793+ study hours).
         </p>
       </div>
 
@@ -63,17 +61,17 @@ export default function Hero() {
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mt-6 pt-6 border-t-2 border-zinc-200 dark:border-zinc-800 w-full text-sm text-zinc-500 dark:text-zinc-400">
         <div className="flex items-center gap-2">
            <strong className="text-zinc-900 dark:text-zinc-100 font-semibold text-base">3+</strong>
-           <span>Years Coding</span>
+           <span>Years Shipping</span>
         </div>
         <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-800"></div>
         <div className="flex items-center gap-2">
-           <strong className="text-zinc-900 dark:text-zinc-100 font-semibold text-base">6</strong>
-           <span>Live Products</span>
+           <strong className="text-zinc-900 dark:text-zinc-100 font-semibold text-base">1,780+</strong>
+           <span>AI Agent Tests</span>
         </div>
         <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-800"></div>
         <div className="flex items-center gap-2">
-           <strong className="text-zinc-900 dark:text-zinc-100 font-semibold text-base">1,000+</strong>
-           <span>Real Users</span>
+           <strong className="text-zinc-900 dark:text-zinc-100 font-semibold text-base">1,147+</strong>
+           <span>Real Users (S2G)</span>
         </div>
         <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-800"></div>
         <div className="flex items-center gap-2">

@@ -84,7 +84,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'discord.py voice tracking',
       'fastapi performance optimization'
     ],
-    summary: 'Resolved 23.7–24.1s dashboard load times and Discord voice/music race conditions for Life of Study (364 active members, 2,501+ voice hours) running on a 1 GB RAM VPS.',
+    summary: 'Resolved 23.7–24.1s dashboard load times and Discord voice/music race conditions for Life of Study (370 active members, 2,737+ voice hours) running on a 1 GB RAM VPS.',
     architecture: {
       problem: 'The initial dashboard issued ~35 sequential Supabase reads; each round-trip from the VPS to the eu-west-1 Session Pooler took ~0.7s, totaling 23.7–24.1s. Token refreshes also triggered overlapping requests that canceled each other.',
       decision: 'Consolidated all 4 KPI periods, charts, and personal summaries into a single repeatable-read PostgreSQL snapshot, reducing dashboard API reads to 3 queries total. Added request sequence + AbortController on the client and moved voice idle_cleanup checks inside per-member locks.',
@@ -113,7 +113,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     summary: 'Dual-flow healthcare BHYT architecture built in a 4-engineer team: Agent V2 Tool-Calling + BM25/FTS5 retrieval + Fast-Path (<150ms) paired with Dual-Oracle deterministic co-pay estimation.',
     architecture: {
       problem: 'Health Insurance regulation queries (Dispatch 2275/BHXH-CSYT) and hospital co-pay calculations cannot tolerate LLM-invented quotes, arithmetic errors, missed medical emergencies, or high latency on frequent procedural FAQs.',
-      decision: 'Built Agent V2 Tool-Calling (gpt-6-luna with OpenAI → xKiro → Gemini → Cohere fallback), a <150ms Fast-Path router for standard BHYT FAQs, and Dual-Oracle independent calculators (estimator_v2 + oracle_v2) requiring 100% match before rendering co-pay tables, wrapped in pre/post safety & PII guardrails.',
+      decision: 'Built Agent V2 Tool-Calling (OpenAI gpt-6-luna with Mistral Small → Gemini 3 Flash → Cohere Command R7B fallback), a <150ms Fast-Path router for standard BHYT FAQs, and Dual-Oracle independent calculators (estimator_v2 + oracle_v2) requiring 100% match before rendering co-pay tables, wrapped in pre/post safety & PII guardrails.',
       tradeOff: 'The assistant refuses to calculate or guess whenever hospital pricing/rules are unverified or when estimator and oracle diverge—trading open-ended fluency for strict clinical and financial safety.',
       result: 'Gate 3 official eval (140 cases × 3 runs = 483 turns): 50/50 (150/150) safety guardrails, 37/37 RAG numeric verification, 14/16 multi-turn (88/90 context retention), RAGAS 0.84 recall, 0/480 model errors, 1,780+ passing pytest tests, p95 6.9s (~37.5 VND/turn), and 5-user outpatient pilot (64 visitors, 159 conversations, 0/212 14-day errors).'
     },

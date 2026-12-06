@@ -35,7 +35,7 @@ const JOURNEY_STEPS = [
     period: '2024–2025 · Shipping & Iterating',
     title: 'Learning Operations the Hard Way',
     description:
-      'Built CogniAssess (105 non-demo accounts, 1,200 questions, Light RAG + AI guardrails), OnlyGift.online, and Life of Study (364 active Discord members, 2,501+ voice hours). Real users exposed real bottlenecks—like cutting 35 sequential Supabase reads down to 3 queries and moving webcam proctoring to Python/OpenCV on VPS.',
+      'Built CogniAssess (105 non-demo accounts, 1,200 questions, Light RAG + AI guardrails), OnlyGift.online, and Life of Study (370 active Discord members, 2,737+ voice hours). Real users exposed real bottlenecks—like cutting 35 sequential Supabase reads down to 3 queries and moving webcam proctoring to Python/OpenCV on VPS.',
   },
   {
     period: '2026–01/2027 · Scale & VinUni AI',

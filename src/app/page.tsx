@@ -1,4 +1,5 @@
 import Hero from '@/components/Hero';
+import AIProductionStrengths from '@/components/AIProductionStrengths';
 import StorySection from '@/components/StorySection';
 import Projects from '@/components/Projects';
 import CaseStudiesSection from '@/components/CaseStudiesSection';
@@ -15,6 +16,7 @@ export default function Home() {
     <>
       <div className="flex flex-col gap-24 md:gap-32 mt-12 md:mt-24">
         <Hero />
+        <AIProductionStrengths />
         <StorySection />
         <Projects />
         <CaseStudiesSection />
