@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
+import { PROFILE } from '@/data/profile';
 import Image from 'next/image';
 import {
   Menu,
@@ -51,18 +52,15 @@ const BOTTOM_TABS = [
   { label: 'Contact', href: '#contact', icon: Mail },
 ];
 
+function subscribeHash(onChange: () => void) {
+  window.addEventListener('hashchange', onChange);
+  return () => window.removeEventListener('hashchange', onChange);
+}
+
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const [activeHash, setActiveHash] = useState('');
-
-  useEffect(() => {
-    setMounted(true);
-    setActiveHash(window.location.hash || '');
-    const onHashChange = () => setActiveHash(window.location.hash || '');
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+  const activeHash = useSyncExternalStore<string | null>(subscribeHash, () => window.location.hash || '', () => null);
+  const mounted = activeHash !== null;
 
   useEffect(() => {
     if (open) {
@@ -153,7 +151,6 @@ export default function MobileNav() {
                                 key={item.label}
                                 href={item.href}
                                 onClick={() => {
-                                  setActiveHash(item.href);
                                   setOpen(false);
                                 }}
                                 className={`flex items-center justify-between px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
@@ -219,17 +216,17 @@ export default function MobileNav() {
                         </span>
                       </div>
                       <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                        Full-Stack AI Engineer · Hanoi (Onsite/Hybrid)
+                        AI Applications &amp; Backend · Hanoi
                       </p>
                       <a
-                        href="/api/resume"
+                        href={PROFILE.resume}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setOpen(false)}
                         className="mt-1 inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-md bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-900 text-xs font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
                       >
                         <FileDown size={14} />
-                        <span>Download Resume (PDF)</span>
+                        <span>Download CV (DOCX)</span>
                       </a>
                     </div>
                   </div>
@@ -250,7 +247,6 @@ export default function MobileNav() {
                     <a
                       key={tab.label}
                       href={tab.href}
-                      onClick={() => setActiveHash(tab.href)}
                       className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors active:scale-95 ${
                         isActive
                           ? 'text-zinc-950 dark:text-zinc-100 font-semibold'

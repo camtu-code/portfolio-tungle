@@ -1,128 +1,72 @@
-# TUNG LE
-**Full-Stack Software Engineer**
+# Le Thanh Tung
 
-`lethanhtung6803@gmail.com` | `0329 509 223` | Portfolio: [tungledev.id.vn](https://tungledev.id.vn)
+**AI Application & Backend Developer** · Hanoi, Vietnam
++84 329 509 223 · lethanhtung6803@gmail.com
+[Portfolio](https://tungledev.id.vn) · [GitHub](https://github.com/griin-03) · [LinkedIn](https://www.linkedin.com/in/l%C3%AA-thanh-t%C3%B9ng-627956453/)
 
----
+[Download the current editable CV](https://tungledev.id.vn/Le_Thanh_Tung_CV_EN_Final.docx). The owner exports the submission PDF manually.
 
-## SUMMARY
-Final-year Computer Science student specializing in production-grade full-stack web applications using Next.js, Node.js, and modern cloud databases. With 3+ years of hands-on experience and a background in pedagogy, I combine engineering depth with real-world product execution. I have independently shipped and scaled live products serving over 1,000+ real users, managing multi-tenant databases, real-time WebSocket infrastructures, and production VPS operations.
+## Profile
 
----
+AI application and backend developer focused on LLM agents, RAG, policy guardrails and evaluation. Backend and infrastructure lead for a four-person Carevia team; built an independent Lab for tool-call validation, structured telemetry and provider-failure recovery. Hands-on experience deploying and operating user-facing products and backend services.
 
-## CORE COMPETENCIES
-- **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Framer Motion, Shadcn UI, Zustand, Recharts
-- **Backend:** Node.js, Express.js, Socket.IO, WebRTC, Next.js API Routes / Server Actions, NextAuth.js (v4 & v5), REST APIs
-- **Database & ORM:** Drizzle ORM, Prisma ORM, MariaDB, TiDB Serverless, MySQL, PostgreSQL, Redis
-- **AI & ML:** Google Gemini API, Cohere API, Python/OpenCV, ONNX (YuNet face detection, YOLOX object detection)
-- **DevOps & Infrastructure:** Oracle ARM VPS (24GB), Nginx, systemd, PM2, Cloudflare Edge, Git/GitHub Actions, Docker, Capacitor (PWA → Android APK), Payment APIs (VietQR, Casso/SePay Webhooks)
-- **Testing:** Pytest (API routes), Playwright (E2E)
+## Selected engineering projects
 
----
+### Carevia · Nov 2026 – Present
 
-## FEATURED PROJECTS (PRODUCTION-READY)
+Health-Insurance Assistant & Agent Reliability Lab. **Backend & Infrastructure Lead (four-person team); independent Lab extension.**
 
-### Carevia (AI Healthcare Assistant) | Lead Infrastructure & Backend Developer
-*Enterprise AI · Healthcare Administration · VinUni AI Thực Chiến (Cohort 5 / Project P-033)*
-[https://vinas.sunstudy.app](https://vinas.sunstudy.app) · GitHub: [https://github.com/griin-03/P-033](https://github.com/griin-03/P-033)
+[Team product](https://vinas.sunstudy.app/) · [Engineering case study](https://cvia.sunstudy.app/case-study.html)
 
-Architected backend infrastructure and safety pipeline in a 4-engineer team for an enterprise AI assistant helping patients and hospital staff navigate Health Insurance (BHYT) regulations (Dispatch 2275/BHXH-CSYT) and estimate hospital costs.
+- Contributed backend integration and deployment to a Vietnamese health-insurance assistant. The team’s Gate 3 evaluation passed 50/50 safety cases across 150 repeated runs.
+- Independently extended the release with versioned YAML policies, input/tool/output validation, metadata-only audit logs, and a dashboard for latency, estimated cost, provider attempts and fallback behavior.
+- Diagnosed and fixed an OpenAI-to-Gemini failover defect involving tool-call history; verified recovery in 3/3 real-API fault-injection scenarios.
+- Guarded against unconfirmed referral assumptions in estimation. Focused numeric-safety checks passed 5/5 cases across three repeats. The downloadable CV records the earlier 1,974-pass V2/supporting-service snapshot; newer regression evidence is dated separately in the case study.
+- Deployed an isolated Lab with separate data, session secrets, resource limits and request budgets; verified online SQLite backup and scratch restore across 36 tables.
 
-**Engineering Highlights & Quality Metrics:**
-- **Automated Testing & CI/CD:** Built a full test suite with **107+ passing tests** covering FastAPI routes, LangGraph nodes, guardrail safety, and deterministic calculation rules.
-- **Grounded Citations & Zero Hallucination:** Designed a retrieval pipeline (FTS5 + LangGraph) that forces exact verbatim excerpt matching with SHA-256 and page verification; rejects hallucinated citations.
-- **Deterministic Copay Engine:** Engineered an exact Decimal calculation engine for insurance co-payments based on official hospital tariffs, entirely independent of LLMs.
-- **Enterprise Token Accounting:** Implemented atomic daily token reservation in TiDB across key pools (3.5M tokens/day) to safeguard against rate-limit bursts.
-- **Team Collaboration:** Operated via strict GitHub PR reviews, branching workflows, and automated GitHub Actions CI runners.
-- **Tech:** Python 3.11, FastAPI, LangGraph, Mistral Small 4, TiDB Cloud (TLS), FTS5, Pytest, Docker, Nginx, GitHub Actions.
+### S2G Study Together · 2022 – Present
 
----
+**Founder & Full-Stack Developer — Independent product.** [s2g.io.vn](https://s2g.io.vn)
 
-### S2G (StudyStream) | Fullstack Developer & Product Owner
-*Virtual Study Community · Real-Time Focus Rooms · Social Gamification*
-[https://s2g.io.vn](https://s2g.io.vn) · [https://sunstudy.app](https://sunstudy.app)
+- Built and operate a platform with 1,147 registered accounts, 770 participants with positive-duration study sessions and 37,793 recorded study hours.
+- Implemented a dedicated Socket.IO service with server-anchored timers, reconnection handling and 60-second database write buffers.
+- Consolidated 98 relational tables into MariaDB on an Oracle ARM VPS; maintained deployment, release rollback and operational tooling.
 
-Independently architected, deployed, and operate a live virtual study community featuring real-time rooms, synchronised timers, daily goals, and social accountability. Successfully migrated and consolidated data to a dedicated Oracle Cloud ARM VPS (4 OCPU / 24 GB RAM) running Ubuntu 24.04 and local MariaDB.
+### Life of Study · 2025 – Present
 
-**Production snapshot — 18 November 2026 (Live VPS MariaDB Audit):**
-- **1,053+ registered accounts** (excluding QA/demo test accounts).
-- **23,863+ completed study sessions** with recorded focus durations.
-- **28,613+ recorded study hours** tracked across **775+ active study participants**.
-- **31 active study teams**, **680 catalog shop items**, and **4,637 completed To-Dos** managed over **95 database tables**.
-- *Historical SunStudy archive retains an additional 251 accounts and 3,170+ recorded hours.*
+**Full-Stack & Bot Developer — Independent project.** [focus.sunstudy.app](https://focus.sunstudy.app)
 
-**Engineering and operations:**
-- **High-Concurrency Real-Time Server:** Built dedicated Express + Socket.IO server handling live room presence, timers, and chat with 60-second database write buffers and server-anchor synchronization.
-- **Infrastructure & Migration:** Deployed on Oracle ARM VPS with systemd process supervision and Nginx reverse proxy; executed consolidation of multi-source databases into local MariaDB (`s2g_unified`).
-- **Gamification & Automation:** Implemented 10-tier competitive league ranking, cosmetic shop economy, automated Vietnam midnight season settlements with idempotent reward allocation.
-- **Tech:** Next.js 16, React 19, TypeScript, Drizzle ORM, MariaDB, Socket.IO, Express.js, WebRTC, Redis, Oracle ARM VPS (24GB), Nginx.
+- Built a Discord bot and FastAPI/React dashboard for study tracking, KPI approvals and leaderboards, covering 370 tracked members and 2,737 recorded voice-study hours.
+- Reduced observed dashboard latency from approximately 24 seconds to 2.0–2.9 seconds by consolidating 35 sequential database queries into three queries.
+- Implemented transactional outbox jobs to synchronize web approvals with Discord updates.
 
----
+### CogniAssess · 2023 – Present
 
-### CogniAssess | Solo Fullstack Developer
-*Online Assessment · Exam Operations · Cognitive Feedback*
-[https://cna.io.vn](https://cna.io.vn)
+**Full-Stack Developer — Independent product.** [Guided demo](https://cna.io.vn/?demo=BaoVe_Cogni2026)
 
-Independently built and operate an assessment platform for teachers, students, and education institutions to create, assign, supervise, and evaluate exams with AI assistance and proctoring.
+- Developed an assessment platform with 105 non-demo accounts, 51 retained exams and 1,200 questions.
+- Implemented source-cited AI-assisted exam authoring, role-scoped review workflows, document imports and Python/OpenCV-based proctoring.
 
-**Production snapshot — 18 November 2026 (TiDB Cloud Audit):**
-- **105 registered accounts** (excluding 9 demo accounts).
-- **47 retained exams** containing **1,075 questions** (excluding soft-deleted exams).
-- **32 approved public-directory exams**, with **31 completed exam submissions**.
+### Additional projects
 
-**Engineering:**
-- Built institutional permissions, independent academic review, subject catalogs, and curriculum management.
-- Implemented AI-assisted authoring from PDF, images, Word, and Excel.
-- Engineered server-side webcam proctoring with dedicated **Python/OpenCV microservice (YuNet + YOLOX-M)** for temporal face and object detection.
-- Developed cognitive assessment engine analyzing per-question timing, revisions, and guess indicators with Gemini API feedback.
-- **Tech:** Next.js 16, React 19, TypeScript, Prisma, TiDB Serverless, NextAuth, Gemini API, Cohere API, Python/OpenCV/ONNX, VPS/Nginx.
+- [Prelynx](https://pre.sunstudy.app): IELTS/SAT practice and learning analytics. [Public source](https://github.com/griin-03/prelynx). The current essay grader is heuristic.
+- [OnlyGift](https://onlygift.online): personalized web products with QR payments and webhook-based reconciliation. [Public source](https://github.com/griin-03/onlygift).
 
----
+## Technical skills
 
-### Life of Study (Discord Bot & Web) | Fullstack & Bot Developer
-*Discord Study Community · Voice/Camera Tracking · KPI & Web Dashboard*
-[https://focus.sunstudy.app](https://focus.sunstudy.app)
+- Languages: Python, TypeScript, JavaScript, SQL.
+- Backend: FastAPI, Node.js, Express, REST APIs, WebSocket / Socket.IO.
+- AI systems: tool calling, RAG, BM25 / FTS5 retrieval, JSON Schema validation, PII masking, multi-provider integration.
+- Testing and evaluation: pytest, fault injection, rule-based evaluation, RAGAS, regression reporting.
+- Data: PostgreSQL, MariaDB / MySQL, SQLite, TiDB, Prisma, Drizzle ORM.
+- Infrastructure: Linux, Nginx, systemd, Oracle Cloud ARM VPS, Git, GitHub Actions.
+- Frontend: React, Next.js, Tailwind CSS.
 
-Built and operate a synchronized Discord bot and web portal for a study community, tracking voice/camera study sessions, enforcing multi-period KPIs, and managing leave/KPI approvals.
+## Education and training
 
-**Production snapshot — 25 November 2026 (Supabase PostgreSQL Audit):**
-- **364 active tracked members** (448 total records across 3 Discord guilds).
-- **4,704 voice study segments** totaling **2,501+ recorded study hours**, plus **113 web Pomodoro sessions**.
-- **171 automated pytest tests** and **43 Discord slash commands** in production.
+- **Bachelor’s Degree in Information Technology** — University of Transport and Communications (UTC), 2024 – February 2027 (expected). Final graduation-project defense pending.
+- **Applied AI Training Program — Cohort 5** — VinUni & Vingroup, November 2026 – Present. [Selected coursework](https://github.com/griin-03/griin-03/blob/main/labs/README.md): guardrails, reproducible evaluation, RAG benchmarking, observability and verifier-guided synthetic-data generation.
+- **College Diploma in Information Technology** — Vietnam Polytechnic College, 2021 – 2024. Graduated with Distinction.
+- **Pedagogical Certificate — Vocational Teaching Qualification** — Hanoi College for Electro-Mechanics, 2024 – 2025.
 
-**Engineering:**
-- **Query Optimization:** Refactored dashboard reads from 35 sequential Supabase queries (~24s) down to 3 consolidated PostgreSQL queries (2.0–2.9s).
-- **Voice & Audio Reliability:** Implemented 10s checkpoint merging, 300s/120s inactivity grace logic, and fixed FFmpegOpusAudio metadata leaks.
-- **Tech:** Python 3.12, discord.py[voice], FastAPI, React 19, Vite 8, Supabase PostgreSQL, asyncpg, Nginx, systemd.
-
----
-
-### Prelynx (SunStudy Prep) | Lead Fullstack Developer
-*Intelligent IELTS & Digital SAT Learning Platform*
-[https://pre.sunstudy.app](https://pre.sunstudy.app)
-
-- Designed and engineered a complete test-prep platform with **2,800+ lessons and practice questions** across all 4 IELTS skills (Reading, Listening, Writing, Speaking) and Digital SAT (Math & Verbal).
-- Built a **4-step diagnostic entrance flow** identifying skill gaps and recommending tailored daily practice roadmaps.
-- Designed an interactive **Analytics Dashboard** tracking user accuracy rates, skill distribution, and target score projections.
-- Architected for high performance and security using **Cloudflare Edge runtime** (`@cloudflare/next-on-pages`), **Cloudflare Turnstile** anti-bot verification, and anti-scraping safeguards.
-- **Tech:** Next.js 16, React 19, TypeScript, Drizzle ORM, TiDB Serverless, NextAuth v5, Cloudflare Edge / Pages, Tailwind CSS v4
-
----
-
-### OnlyGift.online | Fullstack Developer / Founder
-*Niche E-commerce Platform for Personalized Web Interfaces*
-[https://onlygift.online](https://onlygift.online)
-
-- Architected and deployed an end-to-end e-commerce platform for customizable web interfaces.
-- Integrated **VietQR API** and automated **Webhook systems** (Casso/SePay) for real-time, zero-manual order reconciliation.
-- Engineered dynamic routing to instantly generate thousands of independent product links without redeployment.
-- Achieved 100% automated workflow from payment processing to source code delivery.
-- **Tech:** Next.js, TypeScript, Prisma ORM, TiDB/MySQL, Vercel, VietQR API, Casso/SePay Webhooks
-
----
-
-## EDUCATION & CERTIFICATIONS
-- **Applied AI Training Program (3 Months)** — VinUni & Vingroup (Cohort 5), *11/2026 – 01/2027*
-- **Information Technology (Ongoing)** — University of Transport and Communications (UTC), Hanoi, *2024 – 2026 (Expected)*
-- **Pedagogical Certificate (Vocational Teaching Qualification)** — *2024 – 2025*
-- **Information Technology (Graduated with Distinction)** — Vietnam Polytechnic College, *2021 – 2024*
+Product usage figures reflect snapshots from 6 December 2026. Evaluation results refer to their stated scopes and dates.

@@ -6,25 +6,25 @@ const STRENGTHS = [
     icon: GitBranch,
     title: 'Production Agentic AI & Orchestration',
     description:
-      'Tool-calling Agent V2, <150ms Fast-Path routing for frequent queries, multi-turn context retention (88/90), and BM25/FTS5 grounded RAG.',
+      'Tool-calling Agent V2, deterministic action and emergency paths, bounded conversation history, and BM25/FTS5 retrieval. Architecture documents the actual routing and fallback behavior.',
   },
   {
     icon: Shield,
-    title: 'Safety Guardrails & Zero-Hallucination',
+    title: 'Policy Guardrails & Deterministic Checks',
     description:
-      '100% pass (50/50 cases, 150/150 runs) on medical safety guardrails (emergency detection, PII masking, red-team blocking) plus Dual-Oracle deterministic math and zero-latency prompt-injection shields.',
+      'Versioned YAML policies, PII masking, emergency routing, tool schema validation and output screening. Independent calculators must agree before a co-pay estimate is displayed.',
   },
   {
     icon: Terminal,
     title: 'Reliability Engineering & Evaluation',
     description:
-      'Multi-provider LLM fallback (OpenAI gpt-6-luna → Mistral Small → Gemini 3 Flash → Cohere), 1,780+ pytest tests, RAGAS evaluation, and 0/212 production errors over 14 days (~37.5₫/turn).',
+      'Request-local traces, provider attempts, latency and estimated-cost reporting. Offline regression, real-API fault injection and safety replays are reported with their separate scopes and limitations.',
   },
   {
     icon: Server,
     title: 'Scale & End-to-End Ownership',
     description:
-      'High-concurrency WebSocket + MariaDB VPS infrastructure (S2G: 1,147+ users, 37,793+ hrs) with full ownership from architecture → deployment → real-user pilot & iteration.',
+      'Own user-facing backend services from data modeling to deployment and recovery: Socket.IO timers, MariaDB, transactional outbox jobs, Nginx and systemd. S2G usage figures are dated aggregate snapshots.',
   },
 ];
 
@@ -33,13 +33,13 @@ export default function AIProductionStrengths() {
     <section id="ai-strengths" className="flex flex-col gap-6 scroll-mt-24">
       <div className="flex flex-col gap-1.5">
         <span className="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-          Enterprise &amp; Automotive AI Production
+          Applied AI &amp; Backend Engineering
         </span>
         <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
-          Core Production AI Strengths
+          Engineering focus
         </h2>
         <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-2xl">
-          Applied engineering focus on reliable agentic workflows, deterministic guardrails, cost-controlled inference, and self-hosted infrastructure.
+          Applied engineering focus on reliable agentic workflows, deterministic guardrails, bounded provider usage, and self-hosted infrastructure.
         </p>
       </div>
 

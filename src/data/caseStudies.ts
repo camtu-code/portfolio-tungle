@@ -7,6 +7,7 @@ export interface CaseStudy {
   tags: string[];
   searchKeywords: string[];
   summary: string;
+  evidenceUrl?: string;
   architecture: {
     problem: string;
     decision: string;
@@ -16,7 +17,7 @@ export interface CaseStudy {
   keyTakeaways: string[];
 }
 
-export const CASE_STUDIES: CaseStudy[] = [
+const studies: CaseStudy[] = [
   {
     slug: 'oracle-vps-24gb-mariadb-production-architecture',
     title: 'Consolidating S2G onto Local MariaDB on an Oracle ARM 24GB VPS',
@@ -99,28 +100,27 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: 'ai-medical-rag-langgraph-fastapi-vinuni',
-    title: 'Zero-Hallucination Medical AI (Carevia Gate 3) with Dual-Oracle & Guardrails',
-    excerpt: 'Production-ready architecture from VinUni Applied AI Program (P-033): Agent V2 Tool-Calling, Dual-Oracle co-pay math, <150ms Fast-Path router, 50/50 safety guardrails, and real outpatient pilot.',
+    title: 'Carevia: policy guardrails, provider recovery and operational evidence',
+    excerpt: 'Extending an official team release with versioned policy validation, request-local telemetry, failover diagnosis and isolated deployment. Results distinguish the team baseline, broad replay and focused checks.',
     readTime: '7 min read',
-    date: '2026-12-06',
-    tags: ['AI Engineering', 'Tool-Calling Agent', 'FastAPI', 'RAGAS', 'VinUni AI'],
-    searchKeywords: [
-      'tool calling medical ai guardrails',
-      'dual oracle deterministic calculator llm',
-      'vinuni ai cohort 5 p-033 gate 3',
-      'ragas evaluation fastapi'
-    ],
-    summary: 'Dual-flow healthcare BHYT architecture built in a 4-engineer team: Agent V2 Tool-Calling + BM25/FTS5 retrieval + Fast-Path (<150ms) paired with Dual-Oracle deterministic co-pay estimation.',
+    date: '2026-12-07',
+    tags: ['Agent Reliability', 'Guardrails', 'FastAPI', 'Observability'],
+    searchKeywords: ['tool calling policy validation', 'provider failover history', 'carevia lab observability', 'dual oracle deterministic calculator'],
+    summary: 'Backend/infrastructure work in a four-person team, followed by an independent Lab extension of the official Gate 3 release. The public case study includes architecture, incident write-ups and machine-readable evidence.',
+    evidenceUrl: 'https://cvia.sunstudy.app/case-study.html',
     architecture: {
-      problem: 'Health Insurance regulation queries (Dispatch 2275/BHXH-CSYT) and hospital co-pay calculations cannot tolerate LLM-invented quotes, arithmetic errors, missed medical emergencies, or high latency on frequent procedural FAQs.',
-      decision: 'Built Agent V2 Tool-Calling (OpenAI gpt-6-luna with Mistral Small → Gemini 3 Flash → Cohere Command R7B fallback), a <150ms Fast-Path router for standard BHYT FAQs, and Dual-Oracle independent calculators (estimator_v2 + oracle_v2) requiring 100% match before rendering co-pay tables, wrapped in pre/post safety & PII guardrails.',
-      tradeOff: 'The assistant refuses to calculate or guess whenever hospital pricing/rules are unverified or when estimator and oracle diverge—trading open-ended fluency for strict clinical and financial safety.',
-      result: 'Gate 3 official eval (140 cases × 3 runs = 483 turns): 50/50 (150/150) safety guardrails, 37/37 RAG numeric verification, 14/16 multi-turn (88/90 context retention), RAGAS 0.84 recall, 0/480 model errors, 1,780+ passing pytest tests, p95 6.9s (~37.5 VND/turn), and 5-user outpatient pilot (64 visitors, 159 conversations, 0/212 14-day errors).'
+      problem: 'A successful greeting does not verify recovery after a tool call. Real-model safety replay exposed an OpenAI-to-Gemini tool-history incompatibility, and a later replay exposed an unsupported referral assumption in estimation.',
+      decision: 'Added a provider-specific history adapter, input/tool/output policies with version fingerprints, schema and evidence validation before deterministic calculation, and metadata-only traces. Deployed a separate service and database with admission limits and backup/restore checks.',
+      tradeOff: 'Rule and regex checks cover defined patterns. The Lab still shares provider quota, cost remains an estimate, and request limits are not a hard spending cap. Full-host recovery, off-host retention and usage-based SLOs remain future work.',
+      result: 'V2/supporting-service regression recorded 1,981 passed and 1 skipped; golden numeric checks 110/110; real-API failover probes 3/3. Earlier broad safety was 49/50 across three repeats with 0 technical errors in 153 turns; focused checks after the referral fix were 5/5 across three repeats. The pre-publish full-repository run retained five baseline V1 failures. Historical team Gate 3 safety was 50/50 across 150 repeats.'
     },
     keyTakeaways: [
-      'Never delegate financial or insurance arithmetic to an LLM; isolate it in a deterministic Decimal engine.',
-      'Prevent citation hallucinations by having the model output passage IDs while the server fetches verbatim text.',
-      'Run PII/scope guardrails and atomic token budget reservations before invoking external model endpoints.'
+      'Verify failure recovery with tool history present; do not infer it from a greeting smoke test.',
+      'Validate the evidence behind tool arguments as well as their JSON schema.',
+      'Keep policy, deployment and evaluation fingerprints, and report scopes separately.',
+      'Use deterministic integer/rational arithmetic for estimates and refuse on calculator disagreement.'
     ]
   }
 ];
+
+export const CASE_STUDIES = [...studies.slice(-1), ...studies.slice(0, -1)];

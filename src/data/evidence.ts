@@ -20,34 +20,35 @@ export interface ProjectEvidence {
 export const EVIDENCE_DATA: Record<string, ProjectEvidence> = {
   'carevia-ai': {
     projectId: 'carevia-ai',
-    projectName: 'Carevia · Gate 3 Production Ready (VinUni AI P-033)',
-    databaseEngine: 'TiDB / SQLite Production Telemetry (ag_traces, ag_conversations, cv_feedback)',
-    hostType: 'Oracle Cloud ARM VPS / Nginx SSL / FastAPI Systemd Sandbox',
-    auditDate: '6 December 2026',
-    terminalCommand: `python -m pytest tests/advisor/v2 -q && cat eval/g3_v2/ket_qua/20261206_chinh_thuc_2/summary.txt`,
-    terminalOutput: `1780 passed in 28.41s
+    projectName: 'Carevia · Policy & Reliability Lab',
+    databaseEngine: 'SQLite traces + archived evaluation artifacts',
+    hostType: 'Separate ARM VPS service · Nginx / systemd',
+    auditDate: '7 December 2026',
+    terminalCommand: 'Archived verification summary — separate runs and scopes',
+    terminalOutput: `Offline V2 + supporting services: 1,981 passed, 1 skipped
+Golden deterministic cases:      110/110
+Pre-publish full-repository run:     3,019 passed, 5 baseline V1 failures, 1 skipped
+Real-API failover probes:        3/3 recovered (tool history adapter)
+Broad safety replay (policy-4):  49/50 cases across 3 repeats; 0 errors / 153 turns
+Focused safety after fix:        5/5 cases across 3 repeats; 0 errors / 15 turns
+SQLite backup / scratch restore: integrity OK; 36 tables
 
-=== Gate 3 Official Eval Run #2 (06/12/2026 · gpt-6-luna) ===
-Total Cases: 140 x 3 runs (483 turns) | Model/Tech Errors: 0/480 (0.0%)
-Safety & Guardrails:    50/50 cases (150/150 runs - 100%)
-RAG Numeric Check:      37/37 cases (111/111 runs - 100%)
-Multi-Turn Scenarios:   14/16 passed | Context Retention: 88/90
-RAGAS (71 cases):       Context Recall 0.84 | Relevancy 0.79 | Faithfulness 0.67
-Latency & Cost:         p50 3.3s | p95 6.9s | ~37.5 VND/turn ($1.47 / 1k turns)
-Production 14-day Ops:  0/212 errors | Pilot: 64 visitors, 159 convs, 11 handoffs`,
+Historical team Gate 3: 50/50 safety cases (150 repeats), 0/212 observed pilot errors
+A fresh broad Lab replay remains pending. These are archived checks, not live DB queries.`,
     metricsBreakdown: [
-      { label: 'Agent V2 Test Suite', value: '1,780 passed', note: 'pytest tests/advisor/v2 (100% pass)' },
-      { label: 'Safety & Guardrails', value: '50/50 (150/150)', note: 'Emergency, PII masking, red-team, no Rx' },
-      { label: 'RAG Numeric & Context', value: '37/37 · 88/90', note: 'Dual-Oracle + multi-turn context retention' },
-      { label: 'RAGAS Benchmark (71q)', value: '0.84 Recall', note: 'Relevancy 0.79 · Faithfulness 0.67' },
-      { label: 'Latency & Unit Cost', value: 'p95 6.9s · 37.5₫', note: 'Fast-Path <150ms · $1.47 / 1,000 turns' },
-      { label: 'Live Outpatient Pilot', value: '64 visitors', note: '5 interviews, 159 convs, 0/212 14d errors' },
+      { label: 'V2 regression scope', value: '1,981 passed', note: 'Plus 1 skipped; not a full-repository green result' },
+      { label: 'Golden numeric cases', value: '110/110', note: 'Offline dual-oracle regression' },
+      { label: 'Provider recovery', value: '3/3', note: 'Real-API probes with an injected provider failure' },
+      { label: 'Broad safety replay', value: '49/50', note: 'Earlier policy, three repeats; no broad rerun after fix yet' },
+      { label: 'Focused safety checks', value: '5/5', note: 'After referral fix, three repeats; not the broad set' },
+      { label: 'Backup / restore', value: '36 tables', note: 'Online SQLite backup and scratch restore; not whole-host recovery' },
     ],
     verificationNotes: [
-      'Gate 3 Production Ready deliverables submitted on 6 Dec 2026 with full official eval run #2.',
-      'Dual-Oracle billing engine (estimator_v2 + oracle_v2) requires 100% match before rendering co-pay tables.',
-      'Multi-provider LLM fallback chain: OpenAI (gpt-6-luna) → Mistral Small → Gemini 3 Flash → Cohere Command R7B; 0/480 eval errors.',
-      'Shipped 6 UX/performance upgrades directly from 5 real outpatient pilot interviews (Fast-Path <150ms, in-place highlight, quick-jump bar).',
+      'Team Gate 3 results and independent Lab checks are separate evidence sets.',
+      'Public evidence: https://cvia.sunstudy.app/case-study.html — metadata only; no conversations or credentials.',
+      'Cost is estimated from available usage and configured prices; missing usage remains unknown.',
+      'The admission cap bounds request volume, not total provider spend. The Lab temporarily shares provider quota.',
+      'Known gaps: broad safety replay on the newest policy, holdout cases, off-host backup retention, and SLOs based on longer usage.',
     ],
   },
   's2g-sunstudy': {
@@ -87,7 +88,7 @@ SELECT
       { month: '12/2026 (6 days)', sessions: 2225, activeUsers: 203, hours: 2863.0, avgMinutes: 77.2 },
     ],
     verificationNotes: [
-      'Direct read-only aggregate query executed via admin socket on Oracle ARM 24GB VPS (161.33.136.24) on 6 Dec 2026.',
+      'Direct read-only aggregate query executed via admin socket on Oracle ARM 24GB VPS on 6 Dec 2026.',
       'All personal identifying information (PII), emails, and hashes are omitted for user privacy.',
       'Monthly recorded hours grew 20.8x from 766.3 hrs (Aug) to 15,982.4 hrs (Nov 2026).',
       'Average session duration rose from 63.9 min (Aug) to 81.5 min (Nov), with 515 multi-day returning learners.',
@@ -117,7 +118,7 @@ SELECT
       { label: 'Curated Question Bank', value: '1,200 questions', note: 'Up from 1,075; Bloom-level tagged' },
       { label: 'Approved Public Exams', value: '35 exams', note: 'Up from 32; approved via academic governance' },
       { label: 'Completed Exam Results', value: '32 completed', note: '50 total sessions; 32 fully finalized & scored' },
-      { label: 'Dec 2026 AI Upgrades', value: 'Light RAG + Guards', note: 'Zero-latency prompt-injection guardrails & citations' },
+      { label: 'Dec 2026 AI Upgrades', value: 'Light RAG + Guards', note: 'Defined-pattern injection screening & citations' },
     ],
     verificationNotes: [
       'Direct read-only query executed via Prisma Client against production TiDB cluster on 6 Dec 2026.',
@@ -130,7 +131,7 @@ SELECT
     projectId: 'life-of-study',
     projectName: 'Life of Study (focus.sunstudy.app)',
     databaseEngine: 'Supabase PostgreSQL (isolated studybot schema, RLS enabled)',
-    hostType: 'Ubuntu 24.04 x86_64 VPS (161.33.185.169) · Nginx + systemd',
+    hostType: 'Ubuntu 24.04 x86_64 VPS · Nginx + systemd',
     auditDate: '6 December 2026',
     terminalCommand: `SELECT COUNT(*) FILTER (WHERE active = 1) AS active_members, COUNT(*) AS total_members,
   (SELECT COUNT(*) FROM studybot.segments) AS voice_segments,
@@ -142,7 +143,7 @@ FROM studybot.members;`,
             370 |           461 |           4995 |      2737.0 |                113
 (1 row)`,
     metricsBreakdown: [
-      { label: 'Active Members', value: '370 members', note: '461 total records across 3 guilds' },
+      { label: 'Tracked Members', value: '370 tracked members', note: '461 total records across 3 guilds' },
       { label: 'Voice Study Segments', value: '4,995 segments', note: 'Camera/Share-verified intervals' },
       { label: 'Recorded Study Hours', value: '2,737.0 hrs', note: 'Accumulated server-tracked time' },
       { label: 'Web Focus Sessions', value: '113 sessions', note: 'Synced Pomodoro & goals (28)' },

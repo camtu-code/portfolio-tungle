@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PROFILE } from "@/data/profile";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Suspense } from "react";
@@ -17,11 +18,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://tungledev.id.vn"),
   title: {
-    default: "Lê Thanh Tùng (TungLeDev) | Admin S2G Study Together · Fullstack & AI Engineer",
+    default: "Le Thanh Tung | AI Application & Backend Developer",
     template: "%s | Lê Thanh Tùng (TungLeDev)",
   },
   description:
-    "Portfolio & Hồ sơ kỹ sư của Lê Thanh Tùng (TungLeDev) - Admin & Tác giả sáng lập nền tảng S2G Study Together (s2g.io.vn) với 1.000+ thành viên. Kỹ sư phần mềm Fullstack & AI tại Hà Nội (VinUni AI Cohort 5, CogniAssess).",
+    "AI application and backend developer in Hanoi. Carevia policy guardrails, agent reliability, operational telemetry and user-facing backend services. Explore dated engineering evidence and selected source code.",
   keywords: [
     "Lê Thanh Tùng",
     "Le Thanh Tung",
@@ -67,11 +68,11 @@ export const metadata: Metadata = {
     lastName: "Lê Thanh",
     username: "tungledev",
     gender: "male",
-    locale: "vi_VN",
+    locale: "en_US",
     url: "https://tungledev.id.vn",
-    title: "Lê Thanh Tùng (TungLeDev) | Admin S2G Study Together · Fullstack & AI Engineer",
+    title: "Le Thanh Tung | AI Application & Backend Developer",
     description:
-      "Khám phá portfolio và các sản phẩm công nghệ thực tế phục vụ 1.000+ người dùng của Lê Thanh Tùng: Admin S2G Study Together (s2g.io.vn), Carevia AI VinUni Cohort 5, CogniAssess.",
+      "Carevia agent reliability and policy guardrails, S2G realtime infrastructure, and selected engineering work with dated evidence.",
     siteName: "TungLeDev - Admin S2G Study Together",
     images: [
       {
@@ -84,9 +85,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lê Thanh Tùng (TungLeDev) | Admin S2G Study Together · Fullstack & AI Engineer",
+    title: "Le Thanh Tung | AI Application & Backend Developer",
     description:
-      "Portfolio của Lê Thanh Tùng (TungLeDev) - Admin S2G Study Together (1.000+ users), Kỹ sư Fullstack & AI VinUni Cohort 5.",
+      "AI applications, policy guardrails and backend systems. Carevia Lab case study, selected source code and current CV.",
     images: ["/logo.png"],
     creator: "@tungledev",
   },
@@ -117,7 +118,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" className={`${inter.variable} scroll-smooth`} data-theme="dark">
+    <html lang="en" className={`${inter.variable} scroll-smooth`} data-theme="dark">
       <head>
         {/* JSON-LD Schema Structured Data for Google Knowledge Graph & Rich Snippets */}
         <script
@@ -131,13 +132,13 @@ export default function RootLayout({
                   "@id": "https://tungledev.id.vn/#person",
                   "name": "Lê Thanh Tùng",
                   "alternateName": ["Tung Le", "TungLeDev", "Admin S2G", "Admin S2G Study Together", "Tác giả S2G"],
-                  "jobTitle": "Admin & Founder S2G Study Together · Fullstack Software Engineer & AI Builder",
+                  "jobTitle": "AI Application & Backend Developer",
                   "url": "https://tungledev.id.vn",
                   "image": "https://tungledev.id.vn/logo.png",
                   "sameAs": [
                     "https://s2g.io.vn",
-                    "https://github.com/camtu-code",
-                    "https://github.com/AI20K-Build-Phase-Cohort-5/P-033"
+                    PROFILE.github,
+                    PROFILE.linkedin
                   ],
                   "address": {
                     "@type": "PostalAddress",
@@ -189,7 +190,7 @@ export default function RootLayout({
                   "name": "TungLeDev - Admin S2G Study Together & Portfolio Lê Thanh Tùng",
                   "description": "Portfolio & Blog của Lê Thanh Tùng (TungLeDev), Admin S2G Study Together, lập trình viên Fullstack & AI tại Hà Nội.",
                   "publisher": { "@id": "https://tungledev.id.vn/#person" },
-                  "inLanguage": "vi-VN"
+                  "inLanguage": "en"
                 }
               ]
             }),

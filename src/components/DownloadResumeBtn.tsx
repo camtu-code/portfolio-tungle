@@ -1,16 +1,17 @@
 'use client';
 
 import { FileText } from 'lucide-react';
+import { PROFILE } from '@/data/profile';
 
 export default function DownloadResumeBtn() {
   return (
     <a 
-      href="/api/resume"
+      href={PROFILE.resume}
       download
       className="inline-flex items-center gap-2 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
     >
       <FileText size={16} />
-      <span>Resume (PDF)</span>
+      <span>CV (DOCX)</span>
     </a>
   );
 }

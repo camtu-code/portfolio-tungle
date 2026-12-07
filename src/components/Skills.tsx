@@ -3,12 +3,12 @@
 import React from 'react';
 
 const SKILLS = [
-  { category: 'Frontend', items: ['Next.js 16 (App Router)', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Framer Motion', 'Zustand', 'Shadcn UI'] },
-  { category: 'Backend', items: ['Node.js', 'Express.js', 'Socket.IO', 'LiveKit WebRTC', 'NextAuth v5', 'REST APIs', 'Webhooks (Casso/SePay)'] },
-  { category: 'Database & ORM', items: ['Prisma ORM', 'Drizzle ORM', 'TiDB Serverless', 'MySQL', 'PostgreSQL'] },
-  { category: 'AI & ML', items: ['Google Gemini', 'Cohere API', 'Python / OpenCV', 'ONNX (YuNet / YOLOX)'] },
-  { category: 'DevOps & Tools', items: ['Git/GitHub', 'Vercel', 'Cloudflare Pages/Edge', 'VPS / Nginx / PM2', 'GitHub Actions', 'Capacitor', 'Supabase Storage'] },
-  { category: 'Testing', items: ['Pytest', 'Playwright (E2E)'] },
+  { category: 'Backend & Languages', items: ['Python', 'FastAPI', 'TypeScript', 'Node.js / Express', 'REST APIs', 'Socket.IO', 'Webhooks'] },
+  { category: 'AI Applications', items: ['Tool calling', 'RAG / BM25 / FTS5', 'JSON Schema', 'PII masking', 'Policy guardrails', 'Multi-provider integration'] },
+  { category: 'Testing & Evaluation', items: ['pytest', 'Fault injection', 'Rule-based evaluation', 'RAGAS', 'Regression reports', 'Playwright'] },
+  { category: 'Data', items: ['SQL', 'PostgreSQL', 'MariaDB / MySQL', 'SQLite', 'TiDB', 'Prisma / Drizzle ORM'] },
+  { category: 'Infrastructure', items: ['Linux', 'Nginx', 'systemd', 'Oracle Cloud ARM VPS', 'Git / GitHub Actions', 'Vercel'] },
+  { category: 'Frontend', items: ['React', 'Next.js', 'Tailwind CSS'] },
 ];
 
 export default function Skills() {

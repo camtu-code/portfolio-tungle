@@ -28,7 +28,7 @@ const JOURNEY_STEPS = [
     period: '2021–2024 · Foundation',
     title: 'From IT College (Distinction) to Real Problems',
     description:
-      'Graduated with Distinction in IT at Vietnam Polytechnic College (2021–2024), then continued to University of Transport and Communications (UTC, 2024–2026) while completing a Pedagogical Certificate (2024–2025). Started shipping real products instead of stopping at class demos.',
+      'Graduated with Distinction in IT at Vietnam Polytechnic College (2021–2024), then continued to University of Transport and Communications (UTC, expected Feb 2027) while completing a Pedagogical Certificate (2024–2025). Started shipping real products instead of stopping at class demos.',
   },
   {
     period: '2024–2025 · Shipping & Iterating',

@@ -1,4 +1,4 @@
-import { ExternalLink, LockKeyhole } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { PROJECT_SNAPSHOT } from '@/data/featuredProjects';
 import type { FeaturedProjectData } from '@/data/featuredProjects';
 import EvidenceModal from './EvidenceModal';
@@ -20,7 +20,7 @@ export default function FeaturedProject({ project }: { project: FeaturedProjectD
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
           <span className="font-medium uppercase tracking-wider">{project.metricsTitle}</span>
-          <span>Snapshot · <time dateTime={PROJECT_SNAPSHOT.date}>{PROJECT_SNAPSHOT.label}</time></span>
+          <span>Snapshot · <time dateTime={(project.snapshot ?? PROJECT_SNAPSHOT).date}>{(project.snapshot ?? PROJECT_SNAPSHOT).label}</time></span>
         </div>
         <dl className="grid grid-cols-2 overflow-hidden rounded-md border border-zinc-200/80 bg-zinc-50/80 sm:grid-cols-4 dark:border-zinc-800/80 dark:bg-zinc-900/60 shadow-inner">
           {project.metrics.map((metric) => (
@@ -79,11 +79,7 @@ export default function FeaturedProject({ project }: { project: FeaturedProjectD
                 {link.label} <ExternalLink size={14} aria-hidden="true" />
               </a>
             ))}
-            {project.id !== 'carevia-ai' && (
-              <span className="inline-flex items-center gap-1.5 text-zinc-400 dark:text-zinc-500 text-xs" title="Private source code due to active production & proprietary operations. Available upon request during technical interview.">
-                Private Source <LockKeyhole size={13} aria-hidden="true" />
-              </span>
-            )}
+
           </div>
         </div>
       </div>

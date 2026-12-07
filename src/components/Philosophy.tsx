@@ -13,7 +13,7 @@ const PRINCIPLES = [
   },
   {
     title: 'Operational Resilience & Team Readiness',
-    description: 'I build for real-world failures: interrupted timers, state desync and reconnection recovery with zero-downtime releases. Ready to bring this production mindset and rigorous accountability into enterprise engineering teams.'
+    description: 'I build for real-world failures: interrupted timers, state desync and reconnection recovery and release rollback procedures. Ready to bring this production mindset and rigorous accountability into enterprise engineering teams.'
   }
 ];
 

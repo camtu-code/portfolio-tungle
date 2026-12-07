@@ -38,7 +38,7 @@ export default function EvidenceModal({ projectId, projectName }: EvidenceModalP
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
           <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
           <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-            Live Audit Proof
+            Evidence snapshot
           </span>
           <span className="hidden sm:inline text-zinc-300 dark:text-zinc-700">·</span>
           <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 truncate">
@@ -47,7 +47,7 @@ export default function EvidenceModal({ projectId, projectName }: EvidenceModalP
         </div>
 
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-300 shrink-0">
-          <span>{isOpen ? 'Hide' : 'Inspect SQL & Logs'}</span>
+          <span>{isOpen ? 'Hide' : 'Inspect record'}</span>
           <ChevronDown
             size={15}
             className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
@@ -61,6 +61,7 @@ export default function EvidenceModal({ projectId, projectName }: EvidenceModalP
           id={`evidence-panel-${projectId}`}
           className="border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-950/70 p-4 flex flex-col gap-4"
         >
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Static, dated evidence. Opening this panel does not query a project database or rerun an evaluation.</p>
           {/* Compact infrastructure strip */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
             <div className="flex items-start gap-2 p-2.5 rounded-md bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/70">
@@ -129,7 +130,7 @@ export default function EvidenceModal({ projectId, projectName }: EvidenceModalP
               <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
                 <span className="inline-flex items-center gap-1.5">
                   <Terminal size={13} className="text-emerald-500" />
-                  Read-Only Audit · {projectName}
+                  Archived evidence · {projectName}
                 </span>
                 <button
                   type="button"
