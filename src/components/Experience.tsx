@@ -5,7 +5,7 @@ import { COGNIASSESS, S2G, LIFE_OF_STUDY, CAREVIA, PROJECT_SNAPSHOT } from '@/da
 const TIMELINE = [
   {
     year: '2026 - Present',
-    title: 'Lead Infrastructure & Backend Developer',
+    title: 'AI Systems & Full-Stack Lead · Reliability Lab Creator',
     company: 'Carevia · Team product & independent Lab',
     description: CAREVIA.experienceDescription
   },

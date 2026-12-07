@@ -3,12 +3,11 @@
 import React from 'react';
 
 const SKILLS = [
-  { category: 'Backend & Languages', items: ['Python', 'FastAPI', 'TypeScript', 'Node.js / Express', 'REST APIs', 'Socket.IO', 'Webhooks'] },
-  { category: 'AI Applications', items: ['Tool calling', 'RAG / BM25 / FTS5', 'JSON Schema', 'PII masking', 'Policy guardrails', 'Multi-provider integration'] },
-  { category: 'Testing & Evaluation', items: ['pytest', 'Fault injection', 'Rule-based evaluation', 'RAGAS', 'Regression reports', 'Playwright'] },
-  { category: 'Data', items: ['SQL', 'PostgreSQL', 'MariaDB / MySQL', 'SQLite', 'TiDB', 'Prisma / Drizzle ORM'] },
-  { category: 'Infrastructure', items: ['Linux', 'Nginx', 'systemd', 'Oracle Cloud ARM VPS', 'Git / GitHub Actions', 'Vercel'] },
-  { category: 'Frontend', items: ['React', 'Next.js', 'Tailwind CSS'] },
+  { category: 'AI Systems & Applied ML', items: ['Tool-calling agents', 'RAG / BM25 / FTS5', 'Policy guardrails (YAML)', 'JSON Schema validation', 'PII masking', 'Multi-provider failover', 'OpenCV (YuNet / YOLOX)'] },
+  { category: 'Testing, Eval & Observability', items: ['pytest', 'Fault injection', 'Rule-based evaluation', 'RAGAS', 'ContextVar telemetry', 'Regression reports', 'Playwright'] },
+  { category: 'Full-Stack & Backend', items: ['Python', 'FastAPI', 'TypeScript', 'Next.js', 'React', 'Node.js / Express', 'Socket.IO', 'Tailwind CSS'] },
+  { category: 'Data & Storage', items: ['SQL', 'PostgreSQL', 'MariaDB / MySQL', 'SQLite', 'TiDB', 'Prisma / Drizzle ORM'] },
+  { category: 'Infrastructure & Ops', items: ['Linux', 'Nginx', 'systemd', 'Oracle Cloud ARM VPS', 'Online backup/restore', 'Git / GitHub Actions', 'Vercel'] },
 ];
 
 export default function Skills() {

@@ -122,7 +122,7 @@ export const CAREVIA: FeaturedProjectData = {
   id: 'carevia-ai',
   name: 'Carevia · Agent Reliability & Policy Guardrails',
   category: 'Team product + independent engineering Lab',
-  role: 'Backend & Infrastructure Lead (4-person team); independent Lab extension',
+  role: 'AI Systems & Full-Stack Lead (4-person team · 337/521 commits); independent Lab extension',
   summary: 'A Vietnamese health-insurance assistant extended into a production-systems case study. The Lab reuses the official Gate 3 release and adds versioned policies, metadata-only telemetry, provider-failure recovery and reproducible regression reports on an isolated deployment.',
   metricsTitle: 'Lab verification · scopes reported separately',
   snapshot: { date: '2026-12-07', label: '7 Dec 2026' },
@@ -146,8 +146,8 @@ export const CAREVIA: FeaturedProjectData = {
     { label: 'Carevia Lab', href: 'https://cvia.sunstudy.app/' },
     { label: 'Team product', href: 'https://vinas.sunstudy.app/' },
   ],
-  experienceDescription: 'Contributed backend integration and deployment to the four-person Carevia team. Independently extended the official release with policy validation, structured telemetry, provider-history recovery and an isolated reliability Lab. Team and Lab evaluation scopes are reported separately.',
-  resumeDescription: 'Carevia: backend and infrastructure lead for a four-person team, with an independent policy and reliability Lab. See the engineering case study for dated evaluation scopes, failure-recovery probes and remaining limitations.',
+  experienceDescription: 'Led AI agent orchestration, FastAPI services, team/staff observability dashboards and deployment for the four-person Carevia team (337/521 commits). Independently extended the official Gate 3 release with versioned policy validation, structured telemetry, provider-history recovery and an isolated reliability Lab. Team and Lab evaluation scopes are reported separately.',
+  resumeDescription: 'Carevia: AI systems & full-stack lead for a four-person team (337/521 commits), with an independent policy and reliability Lab. See the engineering case study for dated evaluation scopes, failure-recovery probes and remaining limitations.',
 };
 
 const los = PROJECT_METRICS.lifeOfStudy;

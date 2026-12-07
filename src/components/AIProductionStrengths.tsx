@@ -22,9 +22,9 @@ const STRENGTHS = [
   },
   {
     icon: Server,
-    title: 'Scale & End-to-End Ownership',
+    title: 'Full-Stack Ownership & Self-Hosted Ops',
     description:
-      'Own user-facing backend services from data modeling to deployment and recovery: Socket.IO timers, MariaDB, transactional outbox jobs, Nginx and systemd. S2G usage figures are dated aggregate snapshots.',
+      'Own end-to-end products from Next.js/React UI and data modeling to real-time Socket.IO timers, OpenCV proctoring, MariaDB, transactional outbox jobs, Nginx and systemd. Usage figures are dated aggregate snapshots.',
   },
 ];
 
@@ -33,7 +33,7 @@ export default function AIProductionStrengths() {
     <section id="ai-strengths" className="flex flex-col gap-6 scroll-mt-24">
       <div className="flex flex-col gap-1.5">
         <span className="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-          Applied AI &amp; Backend Engineering
+          Applied AI &amp; Full-Stack Systems Engineering
         </span>
         <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
           Engineering focus
