@@ -10,13 +10,10 @@ export default function FeaturedProject({ project }: { project: FeaturedProjectD
       aria-labelledby={`${project.id}-title`} 
       className="group relative flex scroll-mt-24 flex-col gap-6 rounded-md border border-zinc-200/80 bg-white/40 p-6 md:p-8 backdrop-blur-sm transition-all duration-300 hover:border-zinc-300 hover:shadow-lg hover:shadow-zinc-900/5 dark:border-zinc-800/80 dark:bg-zinc-900/30 dark:hover:border-zinc-700 dark:hover:shadow-zinc-950/40"
     >
-      <div className="flex flex-col justify-between gap-3 border-b border-zinc-200 pb-4 sm:flex-row sm:items-baseline dark:border-zinc-800">
-        <div className="flex flex-wrap items-center gap-3">
-          <h3 id={`${project.id}-title`} className="text-xl md:text-2xl font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-            {project.name}
-          </h3>
-          <EvidenceModal projectId={project.id} projectName={project.name} />
-        </div>
+      <div className="flex flex-col justify-between gap-2 border-b border-zinc-200 pb-4 sm:flex-row sm:items-baseline dark:border-zinc-800">
+        <h3 id={`${project.id}-title`} className="text-xl md:text-2xl font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+          {project.name}
+        </h3>
         <span className="text-xs md:text-sm font-medium text-zinc-500 dark:text-zinc-400">{project.category}</span>
       </div>
 
@@ -42,6 +39,7 @@ export default function FeaturedProject({ project }: { project: FeaturedProjectD
             {project.secondaryMetrics}
           </p>
         )}
+        <EvidenceModal projectId={project.id} projectName={project.name} />
       </div>
 
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
@@ -81,9 +79,11 @@ export default function FeaturedProject({ project }: { project: FeaturedProjectD
                 {link.label} <ExternalLink size={14} aria-hidden="true" />
               </a>
             ))}
-            <span className="inline-flex items-center gap-1.5 text-zinc-400 dark:text-zinc-500 text-xs" title="Private source code due to active production & proprietary operations. Available upon request during technical interview.">
-              Private Source <LockKeyhole size={13} aria-hidden="true" />
-            </span>
+            {project.id !== 'carevia-ai' && (
+              <span className="inline-flex items-center gap-1.5 text-zinc-400 dark:text-zinc-500 text-xs" title="Private source code due to active production & proprietary operations. Available upon request during technical interview.">
+                Private Source <LockKeyhole size={13} aria-hidden="true" />
+              </span>
+            )}
           </div>
         </div>
       </div>
