@@ -50,7 +50,7 @@ export default function Projects() {
                 <a href="https://pre.sunstudy.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-zinc-900 dark:text-zinc-100 hover:underline underline-offset-4">
                   Live Demo (pre.sunstudy.app) <ExternalLink size={14} />
                 </a>
-                <a href="https://github.com/griin-03/prelynx" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
+                <a href="https://github.com/griin-03/prelynx-portfolio" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
                   Public source <ExternalLink size={14} />
                 </a>
               </div>

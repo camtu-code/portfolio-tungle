@@ -49,7 +49,7 @@ Health-Insurance Assistant & Agent Reliability Lab. **Backend & Infrastructure L
 
 ### Additional projects
 
-- [Prelynx](https://pre.sunstudy.app): IELTS/SAT practice and learning analytics. [Public source](https://github.com/griin-03/prelynx). The current essay grader is heuristic.
+- [Prelynx](https://pre.sunstudy.app): Rebuilt Dec 2026 A1–B2 English learning platform (Next.js 16, Drizzle, TiDB, Vercel sin1) preserving 2,868 legacy items, with Bridge repair stations, optimistic-revision sync, row-locked rewards wallet, opt-in leaderboards, and 50 passing unit tests. [Public source](https://github.com/griin-03/prelynx-portfolio).
 - [OnlyGift](https://onlygift.online): personalized web products with QR payments and webhook-based reconciliation. [Public source](https://github.com/griin-03/onlygift).
 
 ## Technical skills
