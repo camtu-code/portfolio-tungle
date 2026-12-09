@@ -19,7 +19,7 @@ const TIMELINE = [
     year: '2024 - Present',
     title: 'Full-Stack Developer — Independent project',
     company: 'Prelynx (pre.sunstudy.app)',
-    description: 'Built IELTS/SAT practice workflows, diagnostic exercises and learning analytics. The current essay grader is heuristic; it is not a validated language-model scoring system.'
+    description: 'Rebuilt in Dec 2026 as an A1–B2 English learning platform (Next.js 16, Drizzle, TiDB, Vercel sin1) preserving 2,868 legacy items. Built guest-first optimistic-revision sync, 12 Bridge repair stations, row-locked rewards wallet, opt-in leaderboards, and 50 passing unit tests; writing self-checks store score = null without fabricating exam bands.'
   },
   {
     year: '2024 - Present',

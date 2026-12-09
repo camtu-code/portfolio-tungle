@@ -16,22 +16,22 @@ export default function Projects() {
           <FeaturedProject key={project.id} project={project} />
         ))}
 
-        {/* ─── PROJECT 3: Prelynx (pre.sunstudy.app) ─── */}
+        {/* ─── PROJECT 5: Prelynx (pre.sunstudy.app) ─── */}
         <div className="flex flex-col gap-6">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b-2 border-zinc-300 dark:border-zinc-700 pb-4">
-            <h3 className="text-xl font-medium text-zinc-900 dark:text-zinc-100">Prelynx (SunStudy Prep)</h3>
-            <span className="text-sm text-zinc-500 dark:text-zinc-400">IELTS / SAT practice &amp; learning analytics</span>
+            <h3 className="text-xl font-medium text-zinc-900 dark:text-zinc-100">Prelynx · A1–B2 English Learning Platform</h3>
+            <span className="text-sm text-zinc-500 dark:text-zinc-400">Rebuilt Dec 2026 · Guest-first Sync, Bridge Practice &amp; Transactional Rewards</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
             <div className="flex flex-col gap-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
               <p>
-                An independent test-prep platform built for IELTS (Reading, Listening, Writing, Speaking) and Digital SAT (Math &amp; Verbal). Features step-by-step diagnostic entry testing, custom practice roadmaps, vocabulary decks, and real-time learning analytics. <strong>Independent Full-Stack Developer</strong>.
+                Rebuilt from the ground up as a general English (A1–B2) workspace for Vietnamese secondary/high-school students, while preserving all <strong>2,868 legacy study items &amp; 6 plans</strong> at <code>/study</code> and keeping IELTS/SAT as a separate practice track. <strong>Solo Full-Stack Developer</strong>.
               </p>
               <div className="flex flex-wrap gap-2 mt-2">
                 {[
                   'Next.js 16', 'React 19', 'Drizzle ORM', 'TiDB Serverless',
-                  'NextAuth v5', 'Turnstile', 'Tailwind CSS v4'
+                  'Auth.js v5', 'Vercel (sin1)', 'Web Audio API', 'Tailwind CSS v4'
                 ].map(tech => (
                   <span key={tech} className="px-2.5 py-1 bg-zinc-100 dark:bg-zinc-800/50 text-zinc-600 dark:text-zinc-300 rounded text-xs font-medium border border-zinc-200 dark:border-zinc-700/50">
                     {tech}
@@ -42,9 +42,9 @@ export default function Projects() {
 
             <div className="flex flex-col gap-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
               <ul className="list-disc pl-4 space-y-2 marker:text-zinc-400 dark:marker:text-zinc-600">
-                <li><strong>Practice workflows:</strong> Reading, writing, vocabulary and SAT exercises with progress tracking.</li>
-                <li><strong>Real-Time Learning Analytics:</strong> Detailed analytics dashboard tracking accuracy rate, weak skill diagnostics, and target score projections.</li>
-                <li><strong>Scoring boundary:</strong> The current essay grader uses heuristics; it is not a validated LLM scoring system.</li>
+                <li><strong>Learning flows &amp; Bridge hub:</strong> 4 guided courses (16 lessons), 12 free A1–B2 repair stations (<code>/bridge</code>, 84 explained items), 5 server-gated Premium packs (20 lessons, unlocked via earned points at 0 VND), and opt-in community leaderboards (6 dimensions, alias-only privacy).</li>
+                <li><strong>State integrity &amp; transactions:</strong> Guest-first <code>localStorage</code> with explicit account import, optimistic-revision sync (<code>/api/learning-state</code>), server-recomputed scores, and row-locked TiDB transactions for wallet redemptions across 6 additive Drizzle migrations.</li>
+                <li><strong>Performance &amp; verification:</strong> Migrated to Vercel Singapore (<code>sin1</code>) near TiDB <code>ap-southeast-1</code>, stabilized hydration via <code>useSyncExternalStore</code> + public cache (local warm <code>/study</code> 265–593ms → 8–14ms), and verified <strong>50/50 unit tests</strong>. Writing self-checks store <code>score = null</code> and never fabricate CEFR/IELTS bands.</li>
               </ul>
               <div className="flex items-center gap-4 mt-auto pt-4">
                 <a href="https://pre.sunstudy.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-zinc-900 dark:text-zinc-100 hover:underline underline-offset-4">
