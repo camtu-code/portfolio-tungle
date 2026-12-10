@@ -19,7 +19,7 @@ const TIMELINE = [
     year: '2024 - Present',
     title: 'Full-Stack Developer — Independent project',
     company: 'Prelynx (pre.sunstudy.app)',
-    description: 'Rebuilt in Dec 2026 as an A1–B2 English learning platform (Next.js 16, Drizzle, TiDB, Vercel sin1) preserving 2,868 legacy items. Built guest-first optimistic-revision sync, 12 Bridge repair stations, row-locked rewards wallet, opt-in leaderboards, and 50 passing unit tests; writing self-checks store score = null without fabricating exam bands.'
+    description: 'Rebuilt in Dec 2026 as an A1–B2 English learning platform (Next.js 16, Drizzle, TiDB, Vercel sin1) with 106 users, 2,874 preserved items/plans across 25 TiDB tables, 12 Bridge repair stations, Speaking practice hub, daily check-ins, row-locked rewards wallet, feedback/admin portal, and 67 passing unit tests.'
   },
   {
     year: '2024 - Present',

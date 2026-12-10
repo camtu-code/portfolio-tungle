@@ -1,6 +1,6 @@
 // Read-only production aggregates. Definitions and source evidence live in
 // docs/research/{cogniassess,s2g-sunstudy}.md. These are dated snapshots, not live counters.
-export const PROJECT_SNAPSHOT = { date: '2026-12-06', label: '6 Dec 2026' };
+export const PROJECT_SNAPSHOT = { date: '2026-12-10', label: '10 Dec 2026' };
 
 export const PROJECT_METRICS = {
   cogniassess: {
@@ -11,14 +11,14 @@ export const PROJECT_METRICS = {
     completedResults: 32,
   },
   s2g: {
-    registeredAccounts: 1147,
-    totalAccountsRaw: 1151,
-    positiveDurationSessions: 30720,
-    recordedHours: 37793.3,
-    activeStudyUsers: 770,
+    registeredAccounts: 1170,
+    totalAccountsRaw: 1174,
+    positiveDurationSessions: 32166,
+    recordedHours: 39582.7,
+    activeStudyUsers: 784,
     teamsWithMembers: 33,
     shopItems: 706,
-    todos: 6408,
+    todos: 6858,
   },
   sunstudy: {
     registeredAccounts: 251,
@@ -92,7 +92,7 @@ export const S2G: FeaturedProjectData = {
   name: 'S2G Study Together (StudyStream)',
   category: 'Virtual Study Together Community & Real-Time Focus Rooms (s2g.io.vn)',
   role: 'Admin, Founder & Lead Fullstack Engineer',
-  summary: 'A virtual study community (Study Together) built around shared focus rooms, subject timers, daily goals and social accountability with 1,147+ clean registered learners across Vietnam. Migrated and consolidated onto a dedicated 4 OCPU / 24 GB Oracle ARM VPS with local MariaDB to support high-concurrency real-time sessions and data consolidation.',
+  summary: 'A virtual study community (Study Together) built around shared focus rooms, subject timers, daily goals and social accountability with 1,170+ clean registered learners across Vietnam. Migrated and consolidated onto a dedicated 4 OCPU / 24 GB Oracle ARM VPS with local MariaDB to support high-concurrency real-time sessions and data consolidation.',
   metricsTitle: 'Production metrics (s2g_unified MariaDB on 24GB VPS)',
   metrics: [
     { label: 'Registered accounts · QA excluded', value: `${number(s2g.registeredAccounts)}+` },
@@ -100,12 +100,12 @@ export const S2G: FeaturedProjectData = {
     { label: 'Recorded focused study hours', value: `${number(Math.floor(s2g.recordedHours))}+ hrs` },
     { label: 'Active study participants', value: `${number(s2g.activeStudyUsers)}+ users` },
   ],
-  metricsNote: 'Dated aggregate snapshot from MariaDB on production VPS (6 Dec 2026). Excludes QA/test accounts. Sessions count positive-duration records linked to existing accounts; study hours reflect actual server-recorded durations across 33 active teams.',
-  secondaryMetrics: `98 database tables · 33 active teams · 706 catalog items · 6,408 completed To-Dos · 131 community posts. SunStudy archive retains an additional 251 historical accounts and 3,170+ recorded hours.`,
+  metricsNote: 'Dated aggregate snapshot from MariaDB on production VPS (10 Dec 2026). Excludes QA/test accounts. Sessions count positive-duration records linked to existing accounts; study hours reflect actual server-recorded durations across 33 active teams.',
+  secondaryMetrics: `99 database tables · 33 active teams · 706 catalog items · 6,858 completed To-Dos · 133 community posts. SunStudy archive retains an additional 251 historical accounts and 3,170+ recorded hours.`,
   tech: ['Next.js 16', 'Drizzle ORM', 'MariaDB', 'Socket.IO', 'Express.js', 'WebRTC', 'Redis', 'Oracle ARM VPS (24GB)'],
   highlights: [
     { title: 'High-Concurrency Real-Time Server', description: 'A dedicated Express + Socket.IO server handling live room presence, timers, and chat with 60-second database write buffers and server-anchor synchronization to prevent database bottlenecks.' },
-    { title: 'VPS Architecture & MariaDB Migration', description: 'Deployed on an Oracle ARM VPS (4 OCPU / 24 GB RAM) running Ubuntu 24.04, Node.js 22, Nginx, and systemd, consolidating 98 relational tables and 37,790+ study hours into local MariaDB.' },
+    { title: 'VPS Architecture & MariaDB Migration', description: 'Deployed on an Oracle ARM VPS (4 OCPU / 24 GB RAM) running Ubuntu 24.04, Node.js 22, Nginx, and systemd, consolidating 99 relational tables and 39,580+ study hours into local MariaDB.' },
     { title: 'Social Accountability & Gamification', description: 'Engineered study rooms, daily goals, streak recovery, 33 active teams, study couples, Ambassador program (Sứ giả S2G), and an in-app cosmetic shop with 706+ items across tiered rarity.' },
     { title: 'Product Operations & Reliability', description: 'Engineered automatic Vietnam midnight season closings, idempotency-backed settlement, session audit tooling, and release rollback procedures.' },
   ],
@@ -114,7 +114,7 @@ export const S2G: FeaturedProjectData = {
     { label: 's2g.io.vn (S2G Study Together)', href: 'https://s2g.io.vn' },
     { label: 'Selected timer source', href: 'https://github.com/griin-03/s2g-realtime-core' },
   ],
-  experienceDescription: `Develop and operate S2G Study Together as Admin & Founder on a dedicated 24GB VPS with ${number(s2g.registeredAccounts)}+ registered accounts, ${number(s2g.positiveDurationSessions)}+ recorded study sessions, and ${number(Math.floor(s2g.recordedHours))}+ study hours. Architected the real-time Socket.IO server, consolidated MariaDB storage (98 tables), and automated competition seasons.`,
+  experienceDescription: `Develop and operate S2G Study Together as Admin & Founder on a dedicated 24GB VPS with ${number(s2g.registeredAccounts)}+ registered accounts, ${number(s2g.positiveDurationSessions)}+ recorded study sessions, and ${number(Math.floor(s2g.recordedHours))}+ study hours. Architected the real-time Socket.IO server, consolidated MariaDB storage (99 tables), and automated competition seasons.`,
   resumeDescription: `Admin & Founder S2G Study Together: ${number(s2g.registeredAccounts)}+ registered accounts, ${number(s2g.positiveDurationSessions)}+ study sessions, ${number(Math.floor(s2g.recordedHours))}+ recorded hours, ${number(s2g.activeStudyUsers)}+ participants with positive-duration sessions and ${number(s2g.teamsWithMembers)} active teams on a 24GB VPS with local MariaDB. Built Next.js client, dedicated Socket.IO server, 60s buffer flushes, and community gamification.`,
 };
 

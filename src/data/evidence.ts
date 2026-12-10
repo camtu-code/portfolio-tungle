@@ -56,7 +56,7 @@ A fresh broad Lab replay remains pending. These are archived checks, not live DB
     projectName: 'S2G Study Together (s2g.io.vn)',
     databaseEngine: 'MariaDB 11.4 LTS (s2g_unified schema)',
     hostType: 'Oracle Cloud ARM VPS (4 OCPU / 24 GB RAM / Ubuntu 24.04)',
-    auditDate: '6 December 2026',
+    auditDate: '10 December 2026',
     terminalCommand: `sudo mysql -N -B s2g_unified -e '
 SELECT
   (SELECT COUNT(*) FROM users WHERE email NOT LIKE "%test%" AND email NOT LIKE "%demo%" AND email NOT LIKE "%qa%") AS Clean_Users,
@@ -69,29 +69,29 @@ SELECT
     terminalOutput: `+-------------+----------------+-------------+-----------------+--------------+--------------+
 | Clean_Users | Valid_Sessions | Total_Hours | Active_Learners | Active_Teams | Total_Tables |
 +-------------+----------------+-------------+-----------------+--------------+--------------+
-|        1147 |          30720 |     37793.3 |             770 |           33 |           98 |
+|        1170 |          32166 |     39582.7 |             784 |           33 |           99 |
 +-------------+----------------+-------------+-----------------+--------------+--------------+
 1 row in set (0.014 sec)`,
     metricsBreakdown: [
-      { label: 'Registered Learners (Clean)', value: '1,147', note: '1,151 raw; excludes test/demo/QA IDs' },
-      { label: 'Valid Study Sessions', value: '30,720', note: 'Positive duration (> 0s) linked to clean users' },
-      { label: 'Recorded Study Hours', value: '37,793.3 hrs', note: 'Accumulated server-synced study time' },
-      { label: 'Active Study Participants', value: '770 unique users', note: '515 multi-day · 302 active ≥7 distinct days' },
-      { label: 'Active Teams & To-Dos', value: '33 teams · 6,408', note: '706 shop items · 131 community posts' },
-      { label: 'Schema Architecture', value: '98 tables', note: 'Gamification, shop, leagues, ambassador, telemetry' },
+      { label: 'Registered Learners (Clean)', value: '1,170', note: '1,174 raw; excludes test/demo/QA IDs' },
+      { label: 'Valid Study Sessions', value: '32,166', note: 'Positive duration (> 0s) linked to clean users' },
+      { label: 'Recorded Study Hours', value: '39,582.7 hrs', note: 'Accumulated server-synced study time' },
+      { label: 'Active Study Participants', value: '784 unique users', note: '520 multi-day · 309 active ≥7 distinct days' },
+      { label: 'Active Teams & To-Dos', value: '33 teams · 6,858', note: '706 shop items · 133 community posts' },
+      { label: 'Schema Architecture', value: '99 tables', note: 'Gamification, shop, leagues, ambassador, telemetry' },
     ],
     monthlyBreakdown: [
       { month: '08/2026', sessions: 719, activeUsers: 100, hours: 766.3, avgMinutes: 63.9 },
       { month: '09/2026', sessions: 4881, activeUsers: 255, hours: 5135.3, avgMinutes: 63.1 },
       { month: '10/2026', sessions: 11127, activeUsers: 466, hours: 13049.0, avgMinutes: 70.4 },
       { month: '11/2026', sessions: 11772, activeUsers: 377, hours: 15982.4, avgMinutes: 81.5 },
-      { month: '12/2026 (6 days)', sessions: 2225, activeUsers: 203, hours: 2863.0, avgMinutes: 77.2 },
+      { month: '12/2026 (10 days)', sessions: 3667, activeUsers: 226, hours: 4649.6, avgMinutes: 76.1 },
     ],
     verificationNotes: [
-      'Direct read-only aggregate query executed via admin socket on Oracle ARM 24GB VPS on 6 Dec 2026.',
+      'Direct read-only aggregate query executed via admin socket on Oracle ARM 24GB VPS on 10 Dec 2026.',
       'All personal identifying information (PII), emails, and hashes are omitted for user privacy.',
-      'Monthly recorded hours grew 20.8x from 766.3 hrs (Aug) to 15,982.4 hrs (Nov 2026).',
-      'Average session duration rose from 63.9 min (Aug) to 81.5 min (Nov), with 515 multi-day returning learners.',
+      'Monthly recorded hours grew 20.8x from 766.3 hrs (Aug) to 15,982.4 hrs (Nov 2026); Dec already at 4,649.6 hrs in 10 days.',
+      'Average session duration rose from 63.9 min (Aug) to 81.5 min (Nov), with 520 multi-day returning learners.',
     ],
   },
   cogniassess: {

@@ -28,9 +28,9 @@ Health-Insurance Assistant & Agent Reliability Lab. **Backend & Infrastructure L
 
 **Founder & Full-Stack Developer — Independent product.** [s2g.io.vn](https://s2g.io.vn)
 
-- Built and operate a platform with 1,147 registered accounts, 770 participants with positive-duration study sessions and 37,793 recorded study hours.
+- Built and operate a platform with 1,170 registered accounts, 784 participants with positive-duration study sessions and 39,582 recorded study hours (10 Dec 2026 snapshot).
 - Implemented a dedicated Socket.IO service with server-anchored timers, reconnection handling and 60-second database write buffers.
-- Consolidated 98 relational tables into MariaDB on an Oracle ARM VPS; maintained deployment, release rollback and operational tooling.
+- Consolidated 99 relational tables into MariaDB on an Oracle ARM VPS; maintained deployment, release rollback and operational tooling.
 
 ### Life of Study · 2025 – Present
 
@@ -49,7 +49,7 @@ Health-Insurance Assistant & Agent Reliability Lab. **Backend & Infrastructure L
 
 ### Additional projects
 
-- [Prelynx](https://pre.sunstudy.app): Rebuilt Dec 2026 A1–B2 English learning platform (Next.js 16, Drizzle, TiDB, Vercel sin1) preserving 2,868 legacy items, with Bridge repair stations, optimistic-revision sync, row-locked rewards wallet, opt-in leaderboards, and 50 passing unit tests. [Public source](https://github.com/griin-03/prelynx-portfolio).
+- [Prelynx](https://pre.sunstudy.app): Rebuilt Dec 2026 A1–B2 English learning platform (Next.js 16, Drizzle, TiDB, Vercel sin1) with 106 registered users, 2,874 preserved items/plans across 25 TiDB tables, Bridge repair stations, Speaking hub, daily check-ins, row-locked rewards wallet, and 67 passing unit tests. [Public source](https://github.com/griin-03/prelynx-portfolio).
 - [OnlyGift](https://onlygift.online): personalized web products with QR payments and webhook-based reconciliation. [Public source](https://github.com/griin-03/onlygift).
 
 ## Technical skills

@@ -3,18 +3,18 @@ import React from 'react';
 const GROWTH_STATS = [
   {
     label: 'User Growth (Aug → Dec 2026)',
-    value: '116 → 1,147',
-    sub: '9.9x clean registered users across 4+ months',
+    value: '116 → 1,170',
+    sub: '10.1x clean registered users across 4+ months',
   },
   {
     label: 'Activation Rate (S2G Study Together)',
-    value: '67.1%',
-    sub: '770 / 1,147 completed ≥1 study session',
+    value: '67.0%',
+    sub: '784 / 1,170 completed ≥1 study session',
   },
   {
     label: 'Multi-Day Returning Learners',
-    value: '515 users',
-    sub: '302 learners active on ≥7 distinct days',
+    value: '520 users',
+    sub: '309 learners active on ≥7 distinct days',
   },
   {
     label: 'Monthly Study Hours (Aug → Nov)',
@@ -38,9 +38,9 @@ const JOURNEY_STEPS = [
   },
   {
     period: '2026–01/2027 · Scale & VinUni AI',
-    title: '9.9x Community Growth & VinUni AI Gate 3',
+    title: '10.1x Community Growth & VinUni AI Gate 3',
     description:
-      'S2G Study Together (s2g.io.vn) grew from 116 clean users in August 2026 to 1,147 by December (37,793+ recorded hours), pushing me to consolidate 98 tables onto local MariaDB on a 24 GB Oracle ARM VPS. Simultaneously led backend/infra in a 4-engineer team for Carevia (VinUni AI P-033), shipping Gate 3 Production Ready with 1,780+ pytest tests, 50/50 safety guardrails, and real-user pilot.',
+      'S2G Study Together (s2g.io.vn) grew from 116 clean users in August 2026 to 1,170 by December (39,582+ recorded hours), pushing me to consolidate 99 tables onto local MariaDB on a 24 GB Oracle ARM VPS. Simultaneously led AI systems & full-stack work in a 4-engineer team for Carevia (VinUni AI P-033), shipping Gate 3 and an independent Reliability Lab.',
   },
 ];
 
@@ -85,7 +85,7 @@ export default function StorySection() {
           <span className="font-mono font-medium uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
             Measured Growth &amp; Retention (S2G Production)
           </span>
-          <span>MariaDB Audit · <time dateTime="2026-12-06">6 Dec 2026</time></span>
+          <span>MariaDB Audit · <time dateTime="2026-12-10">10 Dec 2026</time></span>
         </div>
 
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-2">

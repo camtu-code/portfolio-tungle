@@ -21,7 +21,7 @@ const studies: CaseStudy[] = [
   {
     slug: 'oracle-vps-24gb-mariadb-production-architecture',
     title: 'Consolidating S2G onto Local MariaDB on an Oracle ARM 24GB VPS',
-    excerpt: 'Migrating 98 relational tables from separate cloud databases to local MariaDB (s2g_unified) on a 4 OCPU / 24 GB Oracle ARM VPS serving 1,147+ clean accounts.',
+    excerpt: 'Migrating 99 relational tables from separate cloud databases to local MariaDB (s2g_unified) on a 4 OCPU / 24 GB Oracle ARM VPS serving 1,170+ clean accounts.',
     readTime: '6 min read',
     date: '2026-11-20',
     tags: ['DevOps', 'Oracle Cloud VPS', 'MariaDB', 'Nginx', 'systemd'],
@@ -38,7 +38,7 @@ const studies: CaseStudy[] = [
       problem: 'Prior to 12 Nov 2026, S2G and SunStudy ran on separate TiDB Cloud databases. As S2G grew from 116 clean accounts (Aug 2026) to over 1,000 accounts, relying solely on external databases complicated cross-deployment consolidation and monthly season settlements.',
       decision: 'Provisioned local MariaDB (s2g_unified, DATABASE_MODE=local-mariadb) on the Oracle ARM 24 GB VPS, retained full snapshot schemas (archive_s2g_20261112 and archive_sunstudy_20261112) for reconciliation, and served Next.js + Express via Nginx and systemd.',
       tradeOff: 'Accepted single-node VPS database operations and manual backup/rollback responsibility instead of managed multi-region serverless scaling; in return, eliminated external TiDB fallback dependencies and gained full control over migrations.',
-      result: 'Stable operation across 98 tables with 1,147 clean registered accounts, 30,720+ positive-duration study sessions (37,793+ recorded hours), and 0.014s aggregate audit queries.'
+      result: 'Stable operation across 99 tables with 1,170 clean registered accounts, 32,166+ positive-duration study sessions (39,582+ recorded hours), and 0.014s aggregate audit queries.'
     },
     keyTakeaways: [
       'Always retain pre-cutover archive schemas (archive_s2g_20261112) to verify data integrity and enable safe reconciliation.',
@@ -64,7 +64,7 @@ const studies: CaseStudy[] = [
       problem: 'In real-time study rooms, hundreds of learners run Pomodoro and Stopwatch timers concurrently. Writing every heartbeat directly to the database or trusting client device clocks causes continuous write pressure and drift when mobile screens sleep or connections drop.',
       decision: 'Isolated a dedicated Express + Socket.IO server that buffers timer heartbeats in memory and flushes database writes every 60 seconds, paired with Redis caches for user/team/leaderboard lookups and server-anchored time reconciliation.',
       tradeOff: 'If the Node.js process crashes unexpectedly mid-cycle, up to 60 seconds of un-flushed heartbeat delta may require session recovery; accepted this bounded window to avoid continuous row writes to study_sessions.',
-      result: 'Sustained 770 activated learners (67.1% activation from clean registrations) and 515 multi-day returning learners, reaching 11,772 sessions (15,982.4 recorded hours) in Nov 2026.'
+      result: 'Sustained 784 activated learners (67.0% activation from clean registrations) and 520 multi-day returning learners, reaching 11,772 sessions (15,982.4 recorded hours) in Nov 2026.'
     },
     keyTakeaways: [
       'Buffer timer heartbeats into 60s flushes and pair with Redis caches to reduce repeated relational DB work.',

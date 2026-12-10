@@ -38,7 +38,7 @@ export default function Hero() {
           I build end-to-end AI products, tool-using agents, policy guardrails and the full-stack infrastructure around them.
           AI systems &amp; full-stack lead for the four-person <strong className="text-zinc-900 dark:text-zinc-100">Carevia</strong> team (spanning agent orchestration, FastAPI services and team observability UI);
           independently extended its Gate 3 release with versioned policies, telemetry, evaluation and provider-failure recovery.
-          I also founded and operate S2G Study Together (1,147 registered accounts in the December 2026 snapshot).
+          I also founded and operate S2G Study Together (1,170 clean registered accounts &amp; 39,582+ study hours in the 10 December 2026 snapshot).
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-3 text-sm font-medium">
