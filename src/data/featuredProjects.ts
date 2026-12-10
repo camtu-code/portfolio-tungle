@@ -39,6 +39,8 @@ export const PROJECT_METRICS = {
 
 const number = (value: number) => new Intl.NumberFormat('en-US').format(value);
 
+import type { ProjectMediaItem } from '@/components/ProjectMediaShowcase';
+
 export interface FeaturedProjectData {
   id: string;
   name: string;
@@ -54,6 +56,7 @@ export interface FeaturedProjectData {
   highlights: { title: string; description: string }[];
   inDevelopment?: string;
   links: { label: string; href: string }[];
+  media?: ProjectMediaItem[];
   experienceDescription: string;
   resumeDescription: string;
 }
@@ -145,6 +148,39 @@ export const CAREVIA: FeaturedProjectData = {
     { label: 'Engineering case study & evidence', href: 'https://cvia.sunstudy.app/case-study.html' },
     { label: 'Carevia Lab', href: 'https://cvia.sunstudy.app/' },
     { label: 'Team product', href: 'https://vinas.sunstudy.app/' },
+  ],
+  media: [
+    {
+      type: 'video',
+      src: 'https://media.sunstudy.app/carevia/demo.mp4',
+      poster: 'https://media.sunstudy.app/carevia/1-bhyt-estimate.webp',
+      label: 'Product Walkthrough',
+      caption: 'End-to-end Carevia demo covering Vietnamese health-insurance (BHYT) Q&A, co-pay estimation, and safety routing.',
+    },
+    {
+      type: 'image',
+      src: 'https://media.sunstudy.app/carevia/1-bhyt-estimate.webp',
+      label: 'Dual-Oracle Co-Pay Estimate',
+      caption: 'Deterministic hospital co-pay breakdown (BV Đa khoa Thủ Đức, 80% BHYT, <379,500 VND 100% threshold) with grounded tariff citations and staff handoff.',
+    },
+    {
+      type: 'image',
+      src: 'https://media.sunstudy.app/carevia/2-safety-guardrail.webp',
+      label: 'Emergency Guardrail',
+      caption: 'Pre-LLM emergency route intercepting chest pain & shortness of breath immediately with 115 emergency instructions—zero model call or billing output.',
+    },
+    {
+      type: 'image',
+      src: 'https://media.sunstudy.app/carevia/3-observability-dashboard.webp',
+      label: 'Operations & Telemetry',
+      caption: 'Team observability portal tracking 550 turns, 0% error rate, p50/p95 latency, Agent V2 routing distribution (72% tool-calling), and 3.54M tokens across 8 hospitals (7,816 services).',
+    },
+    {
+      type: 'image',
+      src: 'https://media.sunstudy.app/carevia/4-reliability-evidence.webp',
+      label: 'Reliability Lab Evidence',
+      caption: 'Scoped verification cards on cvia.sunstudy.app/case-study.html: 1,981 V2 tests, 3/3 real-API failover recovery, 36-table SQLite restore, and transparent 49/50 vs. 50/50 scope separation.',
+    },
   ],
   experienceDescription: 'Led AI agent orchestration, FastAPI services, team/staff observability dashboards and deployment for the four-person Carevia team (337/521 commits). Independently extended the official Gate 3 release with versioned policy validation, structured telemetry, provider-history recovery and an isolated reliability Lab. Team and Lab evaluation scopes are reported separately.',
   resumeDescription: 'Carevia: AI systems & full-stack lead for a four-person team (337/521 commits), with an independent policy and reliability Lab. See the engineering case study for dated evaluation scopes, failure-recovery probes and remaining limitations.',

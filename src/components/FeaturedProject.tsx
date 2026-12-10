@@ -2,6 +2,7 @@ import { ExternalLink } from 'lucide-react';
 import { PROJECT_SNAPSHOT } from '@/data/featuredProjects';
 import type { FeaturedProjectData } from '@/data/featuredProjects';
 import EvidenceModal from './EvidenceModal';
+import ProjectMediaShowcase from './ProjectMediaShowcase';
 
 export default function FeaturedProject({ project }: { project: FeaturedProjectData }) {
   return (
@@ -41,6 +42,10 @@ export default function FeaturedProject({ project }: { project: FeaturedProjectD
         )}
         <EvidenceModal projectId={project.id} projectName={project.name} />
       </div>
+
+      {project.media && project.media.length > 0 && (
+        <ProjectMediaShowcase items={project.media} projectName={project.name} />
+      )}
 
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
         <div className="flex flex-col gap-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
