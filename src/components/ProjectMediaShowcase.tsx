@@ -55,94 +55,102 @@ export default function ProjectMediaShowcase({ items, projectName }: ProjectMedi
         </span>
       </div>
 
-      {/* Main Preview Stage */}
-      <div className="relative rounded-md border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-100/70 dark:bg-zinc-950 overflow-hidden">
-        {active.type === 'video' ? (
-          <video
-            key={active.src}
-            src={active.src}
-            poster={active.poster}
-            controls
-            playsInline
-            preload="metadata"
-            className="w-full max-h-[460px] object-contain bg-zinc-950 block"
-          />
-        ) : (
-          <div
-            role="button"
-            tabIndex={0}
-            onClick={() => setLightboxOpen(true)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                setLightboxOpen(true);
-              }
-            }}
-            className="relative group/img cursor-zoom-in"
-            aria-label={`Expand ${active.label}`}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={active.src}
-              alt={`${projectName} — ${active.label}`}
-              loading="lazy"
-              className="w-full max-h-[460px] object-contain block bg-white dark:bg-zinc-950"
-            />
-            <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-1 rounded bg-zinc-900/75 text-white text-[11px] font-medium opacity-0 group-hover/img:opacity-100 transition-opacity">
-              <Maximize2 size={12} /> Zoom
-            </span>
+      {/* Edge-to-edge 2-column layout on desktop (zero side pillarboxing), stacked on mobile */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+        {/* Main Stage — fills 100% width with natural aspect ratio */}
+        <div className="lg:col-span-9 rounded-md border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50 dark:bg-zinc-950 overflow-hidden">
+          {active.type === 'video' ? (
+            <div className="aspect-video w-full bg-zinc-950">
+              <video
+                key={active.src}
+                src={active.src}
+                poster={active.poster}
+                controls
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover block"
+              />
+            </div>
+          ) : (
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={() => setLightboxOpen(true)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setLightboxOpen(true);
+                }
+              }}
+              className="relative group/img cursor-zoom-in w-full"
+              aria-label={`Expand ${active.label}`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={active.src}
+                alt={`${projectName} — ${active.label}`}
+                loading="lazy"
+                className="w-full h-auto block"
+              />
+              <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-1 rounded bg-zinc-900/75 text-white text-[11px] font-medium opacity-0 group-hover/img:opacity-100 transition-opacity">
+                <Maximize2 size={12} /> Zoom
+              </span>
+            </div>
+          )}
+
+          <div className="px-3.5 py-2.5 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-950 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            <strong className="font-semibold text-zinc-900 dark:text-zinc-100">{active.label}: </strong>
+            {active.caption}
+          </div>
+        </div>
+
+        {/* Selector Sidebar (vertical playlist on lg+, horizontal strip on mobile) */}
+        {items.length > 1 && (
+          <div className="lg:col-span-3 flex lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible pb-1 lg:pb-0">
+            {items.map((item, idx) => {
+              const isSelected = idx === activeIndex;
+              const thumbSrc = item.type === 'video' ? item.poster : item.src;
+              return (
+                <button
+                  key={item.src}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  className={`group/btn shrink-0 w-36 lg:w-full flex flex-col lg:flex-row lg:items-center gap-2 p-1.5 rounded-md border text-left transition-all cursor-pointer ${
+                    isSelected
+                      ? 'border-zinc-900 dark:border-zinc-100 bg-zinc-100/80 dark:bg-zinc-900'
+                      : 'border-zinc-200/80 dark:border-zinc-800 bg-white/60 dark:bg-zinc-950/60 opacity-80 hover:opacity-100 hover:border-zinc-300 dark:hover:border-zinc-700'
+                  }`}
+                >
+                  <div className="relative w-full lg:w-16 h-16 lg:h-11 rounded overflow-hidden bg-zinc-900 shrink-0 border border-zinc-200/50 dark:border-zinc-800">
+                    {thumbSrc && (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={thumbSrc}
+                        alt={item.label}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top"
+                      />
+                    )}
+                    {item.type === 'video' && (
+                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                        <Play size={12} fill="currentColor" className="text-white" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1 px-0.5">
+                    <div className="text-[11px] font-medium text-zinc-900 dark:text-zinc-100 leading-snug line-clamp-2">
+                      {item.label}
+                    </div>
+                    <div className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">
+                      {item.type === 'video' ? 'Demo video' : `Screen ${idx}`}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         )}
-
-        <div className="px-3.5 py-2.5 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white/90 dark:bg-zinc-950/90 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
-          <strong className="font-semibold text-zinc-900 dark:text-zinc-100">{active.label}: </strong>
-          {active.caption}
-        </div>
       </div>
-
-      {/* Thumbnail / Tab Strip */}
-      {items.length > 1 && (
-        <div className="flex gap-2 overflow-x-auto pb-1">
-          {items.map((item, idx) => {
-            const isSelected = idx === activeIndex;
-            const thumbSrc = item.type === 'video' ? item.poster : item.src;
-            return (
-              <button
-                key={item.src}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                className={`relative shrink-0 w-28 sm:w-32 rounded-md overflow-hidden border text-left transition-all cursor-pointer ${
-                  isSelected
-                    ? 'border-zinc-900 dark:border-zinc-100 ring-1 ring-zinc-900/20 dark:ring-zinc-100/30'
-                    : 'border-zinc-200 dark:border-zinc-800 opacity-75 hover:opacity-100'
-                }`}
-              >
-                <div className="relative h-16 bg-zinc-900 overflow-hidden">
-                  {thumbSrc && (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
-                      src={thumbSrc}
-                      alt={item.label}
-                      loading="lazy"
-                      className="w-full h-full object-cover object-top"
-                    />
-                  )}
-                  {item.type === 'video' && (
-                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-zinc-950/85 text-white text-[10px] font-medium">
-                        <Play size={10} fill="currentColor" /> Video
-                      </span>
-                    </div>
-                  )}
-                </div>
-                <div className="px-2 py-1 bg-white dark:bg-zinc-900 text-[11px] font-medium text-zinc-700 dark:text-zinc-300 truncate">
-                  {item.label}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      )}
 
       {/* Fullscreen Image Lightbox (portalled to body to avoid backdrop-filter containing block) */}
       {mounted &&
