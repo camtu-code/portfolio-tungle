@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { PROFILE } from "@/data/profile";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import "./portfolio.css";
 import { Suspense } from "react";
-import Image from "next/image";
 import PageViewTracker from "@/components/PageViewTracker";
 import SmoothScroll from "@/components/SmoothScroll";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -118,8 +118,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} scroll-smooth`} data-theme="dark">
+    <html lang="en" className={`${inter.variable} scroll-smooth`} data-theme="light" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem('theme-preference');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}})()` }} />
         {/* JSON-LD Schema Structured Data for Google Knowledge Graph & Rich Snippets */}
         <script
           type="application/ld+json"
@@ -197,46 +198,20 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased min-h-screen selection:bg-zinc-800 selection:text-zinc-100 relative">
-        <div className="fixed inset-0 z-[-1] bg-grid-pattern opacity-30 dark:opacity-20 pointer-events-none" />
+      <body className="antialiased min-h-screen relative">
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <SmoothScroll>
           <Suspense fallback={null}>
             <PageViewTracker />
           </Suspense>
           
-          <header className="fixed top-0 left-0 right-0 z-50 w-full border-b border-zinc-200/50 dark:border-zinc-800/50 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-md">
-            <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
-              <a href="#" className="flex items-center group transition-transform hover:scale-105 active:scale-95">
-                <div className="relative h-9 md:h-10 w-auto flex items-center">
-                  <Image 
-                    src="/logo.png" 
-                    alt="Tùng Lê Logo" 
-                    width={180} 
-                    height={48} 
-                    className="h-9 md:h-10 w-auto object-contain dark:brightness-110 drop-shadow-sm" 
-                    priority
-                  />
-                </div>
-              </a>
-              <div className="flex items-center gap-6">
-                <nav className="hidden sm:flex gap-6 text-sm text-zinc-500 dark:text-zinc-400 font-medium">
-                  <a href="#story" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Story</a>
-                  <a href="#projects" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Projects</a>
-                  <a href="#case-studies" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Case Studies</a>
-                  <a href="#skills" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Skills</a>
-                  <a href="#philosophy" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Philosophy</a>
-                  <a href="#experience" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Experience</a>
-                  <a href="#contact" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Contact</a>
-                </nav>
-                <div className="flex items-center gap-3">
-                  <ThemeToggle />
-                  <MobileNav />
-                </div>
-              </div>
+          <header className="site-header">
+            <div className="site-header-inner">
+              <a href="/#home" className="wordmark" aria-label="TungLeDev home"><span className="wordmark-symbol" aria-hidden="true">tl.</span><span>TungLe<span className="wordmark-accent">Dev</span></span></a>
+              <div className="header-actions"><MobileNav /><ThemeToggle /></div>
             </div>
           </header>
-
-          <main className="w-full max-w-[1440px] mx-auto px-6 md:px-12 pt-24 md:pt-28 pb-32 sm:pb-24 flex flex-col gap-24 relative overflow-x-clip">
+          <main id="main-content" tabIndex={-1} className="site-main">
             {children}
           </main>
         </SmoothScroll>

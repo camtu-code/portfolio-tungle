@@ -26,17 +26,16 @@ export default function EvidenceModal({ projectId, projectName }: EvidenceModalP
   };
 
   return (
-    <div className="rounded-md bg-zinc-100/75 dark:bg-zinc-900/70 overflow-hidden">
+    <div className="evidence-inspector">
       {/* Full-width touch-friendly toggle bar — unified tonal fill, no hard border */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-controls={`evidence-panel-${projectId}`}
-        className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 transition-colors cursor-pointer"
+        className="evidence-toggle text-left"
       >
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
-          <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
           <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
             Evidence snapshot
           </span>

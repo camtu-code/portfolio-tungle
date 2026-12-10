@@ -10,31 +10,24 @@ import Contact from '@/components/Contact';
 import Philosophy from '@/components/Philosophy';
 
 export const dynamic = 'force-static';
-export const revalidate = 3600; // ISR: update cache every 1 hour
+export const revalidate = 3600;
 
 export default function Home() {
   return (
-    <>
-      <div className="flex flex-col gap-16 md:gap-24 mt-8 md:mt-12">
-        <Hero />
-        <Projects />
-        <AIProductionStrengths />
-        <CaseStudiesSection />
-        <Skills />
-        <Experience />
-        <StorySection />
-        <Philosophy />
-        <Contact />
-      </div>
-
-      <footer className="mt-24 pt-8 border-t border-zinc-200/70 dark:border-zinc-800/70 text-sm text-zinc-500 dark:text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p>© {new Date().getFullYear()} Le Thanh Tung. Based in Hanoi, Vietnam.</p>
-        <div className="flex gap-4">
-          <a href={PROFILE.github} target="_blank" rel="noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">GitHub</a>
-          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">LinkedIn</a>
-          <a href="https://s2g.io.vn" target="_blank" rel="noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">S2G Study</a>
-        </div>
+    <div className="portfolio">
+      <Hero />
+      <Projects />
+      <AIProductionStrengths />
+      <CaseStudiesSection />
+      <Skills />
+      <Experience />
+      <StorySection />
+      <Philosophy />
+      <Contact />
+      <footer className="site-footer">
+        <div><a href="#home" className="footer-name">Le Thanh Tung<span> / </span>Developer &amp; builder</a><p>© {new Date().getFullYear()} · Crafted with care in Hanoi, Vietnam.</p></div>
+        <nav aria-label="Social links"><a href={PROFILE.github} target="_blank" rel="noreferrer">GitHub</a><a href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href="https://s2g.io.vn" target="_blank" rel="noreferrer">S2G Study</a><a href="#home">Back to top</a></nav>
       </footer>
-    </>
+    </div>
   );
 }

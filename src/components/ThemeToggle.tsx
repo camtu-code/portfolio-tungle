@@ -30,9 +30,9 @@ function subscribeTheme(onChange: () => void) {
 }
 
 export default function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribeTheme, readTheme, (): Theme => 'dark');
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, (): Theme => 'light');
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-theme', readTheme());
   }, [theme]);
 
   const handleToggle = () => {
@@ -44,7 +44,7 @@ export default function ThemeToggle() {
   };
 
   return (
-    <button onClick={handleToggle} className="p-2 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors" aria-label="Toggle theme">
+    <button type="button" onClick={handleToggle} className="icon-button" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
       {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
     </button>
   );

@@ -8,10 +8,10 @@ export default function DownloadResumeBtn() {
     <a 
       href={PROFILE.resume}
       download
-      className="inline-flex items-center gap-2 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
+      className="button button-secondary"
     >
       <FileText size={16} />
-      <span>CV (DOCX)</span>
+      <span>Download CV <span className="button-format">DOCX</span></span>
     </a>
   );
 }

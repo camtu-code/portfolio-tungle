@@ -1,4 +1,4 @@
-import React from 'react';
+import SectionHeading from './SectionHeading';
 import { GitBranch, Shield, Terminal, Server } from 'lucide-react';
 
 const STRENGTHS = [
@@ -30,38 +30,12 @@ const STRENGTHS = [
 
 export default function AIProductionStrengths() {
   return (
-    <section id="ai-strengths" className="flex flex-col gap-6 scroll-mt-24">
-      <div className="flex flex-col gap-1.5">
-        <span className="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-          Applied AI &amp; Full-Stack Systems Engineering
-        </span>
-        <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
-          Engineering focus
-        </h2>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-2xl">
-          Applied engineering focus on reliable agentic workflows, deterministic guardrails, bounded provider usage, and self-hosted infrastructure.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {STRENGTHS.map((item) => {
+    <section id="ai-strengths" className="section-band expertise-section">
+      <SectionHeading eyebrow="Applied AI & Full-Stack Systems Engineering" title="Engineering with intention." description="Applied engineering focus on reliable agentic workflows, deterministic guardrails, bounded provider usage, and self-hosted infrastructure." />
+      <div className="strength-list">
+        {STRENGTHS.map(item => {
           const Icon = item.icon;
-          return (
-            <div
-              key={item.title}
-              className="flex flex-col gap-2.5 rounded-md bg-zinc-100/75 dark:bg-zinc-900/70 p-5 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
-            >
-              <div className="flex items-center gap-2">
-                <Icon size={15} className="text-zinc-500 dark:text-zinc-400 shrink-0" />
-                <h3 className="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                  {item.title}
-                </h3>
-              </div>
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                {item.description}
-              </p>
-            </div>
-          );
+          return <div key={item.title} className="strength-item"><Icon size={25} strokeWidth={1.5} aria-hidden="true" /><h3>{item.title}</h3><p>{item.description}</p></div>;
         })}
       </div>
     </section>

@@ -19,11 +19,11 @@ export async function submitTestimonial(formData: FormData) {
   const rating = Math.min(5, Math.max(1, parseInt(ratingStr, 10) || 5));
 
   if (!name || !message) {
-    return { success: false, error: 'Vui lòng nhập tên và nội dung nhận xét.' };
+    return { success: false, error: 'Please enter your name and testimonial.' };
   }
 
   if (message.length < 20) {
-    return { success: false, error: 'Nhận xét hơi ngắn, vui lòng chia sẻ cụ thể hơn (tối thiểu 20 ký tự).' };
+    return { success: false, error: 'Please share a little more detail (at least 20 characters).' };
   }
 
   const verifiedContext = [product, company].filter(Boolean).join(' · ');

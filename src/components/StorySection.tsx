@@ -1,4 +1,4 @@
-import React from 'react';
+import SectionHeading from './SectionHeading';
 
 const GROWTH_STATS = [
   {
@@ -46,65 +46,15 @@ const JOURNEY_STEPS = [
 
 export default function StorySection() {
   return (
-    <section id="story" className="flex flex-col gap-8 scroll-mt-24">
-      <div className="flex flex-col gap-1.5">
-        <span className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-          About &amp; Growth Story
-        </span>
-        <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
-          From IT Student to Shipping &amp; Operating Live Products
-        </h2>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-2xl leading-relaxed">
-          How self-taught iteration, real user feedback, and production failures shaped the way I build software.
-        </p>
+    <section id="story" className="section-band story-section">
+      <SectionHeading eyebrow="About & Growth Story" title="A builder, shaped by real problems." description="From IT student to shipping and operating live products. How self-taught iteration, real user feedback, and production failures shaped the way I build software." />
+      <div className="journey-list">
+        {JOURNEY_STEPS.map(step => <div className="journey-item" key={step.period}><span>{step.period}</span><h3>{step.title}</h3><p>{step.description}</p></div>)}
       </div>
-
-      {/* Journey 3-column story */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {JOURNEY_STEPS.map((step) => (
-          <div
-            key={step.period}
-            className="flex flex-col gap-3 rounded-md bg-zinc-100/75 dark:bg-zinc-900/70 p-5"
-          >
-            <span className="text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400">
-              {step.period}
-            </span>
-            <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-              {step.title}
-            </h3>
-            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              {step.description}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      {/* Growth & Retention Proof Strip — single unified tonal surface, zero nested cards */}
-      <div className="flex flex-col gap-4 rounded-md bg-zinc-100/75 dark:bg-zinc-900/70 p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400 pb-3 border-b border-zinc-200/70 dark:border-zinc-800/70">
-          <span className="font-mono font-medium uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
-            Measured Growth &amp; Retention (S2G Production)
-          </span>
-          <span>MariaDB Audit · <time dateTime="2026-12-10">10 Dec 2026</time></span>
-        </div>
-
-        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {GROWTH_STATS.map((stat) => (
-            <div key={stat.label} className="flex flex-col gap-1">
-              <dt className="text-xs text-zinc-500 dark:text-zinc-400">{stat.label}</dt>
-              <dd className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 tabular-nums">
-                {stat.value}
-              </dd>
-              <span className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug">
-                {stat.sub}
-              </span>
-            </div>
-          ))}
-        </dl>
-
-        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed pt-1">
-          All growth and retention figures are queried directly from <code className="font-mono">s2g_unified</code> MariaDB (excluding test/demo/QA accounts). Activation measures registered accounts that completed ≥1 positive-duration session; multi-day retention counts distinct active calendar days.
-        </p>
+      <div className="growth-proof">
+        <div className="growth-proof-header"><span className="eyebrow">Measured Growth &amp; Retention · S2G Production</span><span className="small-note">MariaDB Audit · <time dateTime="2026-12-10">10 Dec 2026</time></span></div>
+        <dl>{GROWTH_STATS.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd><span>{stat.sub}</span></div>)}</dl>
+        <p className="small-note">All growth and retention figures are queried directly from <code>s2g_unified</code> MariaDB (excluding test/demo/QA accounts). Activation measures registered accounts that completed ≥1 positive-duration session; multi-day retention counts distinct active calendar days.</p>
       </div>
     </section>
   );

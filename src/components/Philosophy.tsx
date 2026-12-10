@@ -1,6 +1,4 @@
-'use client';
-
-import React from 'react';
+import SectionHeading from './SectionHeading';
 
 const PRINCIPLES = [
   {
@@ -19,23 +17,9 @@ const PRINCIPLES = [
 
 export default function Philosophy() {
   return (
-    <section id="philosophy" className="flex flex-col gap-8">
-      <div className="flex flex-col gap-2">
-        <h2 className="text-2xl font-semibold tracking-tight">Philosophy</h2>
-        <p className="text-zinc-500 dark:text-zinc-400">My approach to building software and products.</p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {PRINCIPLES.map((item, idx) => (
-          <div key={idx} className="flex flex-col gap-3">
-            <div className="h-0.5 w-12 bg-zinc-900 dark:bg-zinc-100 mb-2"></div>
-            <h3 className="text-base font-medium text-zinc-900 dark:text-zinc-100">{item.title}</h3>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-              {item.description}
-            </p>
-          </div>
-        ))}
-      </div>
+    <section id="philosophy">
+      <SectionHeading eyebrow="Working principles" title="Good software starts with people." description="My approach to building software and products." />
+      <div className="principle-list">{PRINCIPLES.map(item => <div key={item.title} className="principle"><h3>{item.title}</h3><p>{item.description}</p></div>)}</div>
     </section>
   );
 }

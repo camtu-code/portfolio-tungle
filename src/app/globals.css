@@ -3,19 +3,45 @@
 
 @layer base {
   :root {
-    --background: #ffffff;
-    --foreground: #09090b; /* zinc-950 */
-    --border: #e4e4e7; /* zinc-200 */
-    --muted: #f4f4f5; /* zinc-100 */
-    --muted-foreground: #71717a; /* zinc-500 */
+    color-scheme: light;
+    --background: #f4f7f8;
+    --foreground: #172c3d;
+    --border: #d9e3e9;
+    --muted: #eaf0f4;
+    --muted-foreground: #536778;
+    --surface: #ffffff;
+    --accent: #326d70;
+    --accent-hover: #24575b;
+    --accent-soft: #e3eeec;
+    --violet: #686181;
+    --violet-soft: #ececf2;
+    --warm: #936044;
+    --warm-soft: #f2ece7;
+    --hero-from: #e7efef;
+    --hero-to: #e8edf2;
+    --contact-bg: #e3eeeb;
+    --header-bg: #f4f7f8f5;
   }
 
   [data-theme='dark'] {
-    --background: #09090b; /* zinc-950 */
-    --foreground: #fafafa; /* zinc-50 */
-    --border: #27272a; /* zinc-800 */
-    --muted: #18181b; /* zinc-900 */
-    --muted-foreground: #a1a1aa; /* zinc-400 */
+    color-scheme: dark;
+    --background: #152331;
+    --foreground: #e8f0f5;
+    --border: #304455;
+    --muted: #223548;
+    --muted-foreground: #afc1ce;
+    --surface: #203344;
+    --accent: #9ec8c5;
+    --accent-hover: #c0ddd8;
+    --accent-soft: #254044;
+    --violet: #bfb7d5;
+    --violet-soft: #2e3447;
+    --warm: #d5b49b;
+    --warm-soft: #39332f;
+    --hero-from: #1d313d;
+    --hero-to: #263343;
+    --contact-bg: #223b3d;
+    --header-bg: #152331f5;
   }
 
   html,
@@ -26,7 +52,18 @@
   }
 
   body {
-    @apply bg-[var(--background)] text-[var(--foreground)] antialiased transition-colors duration-300;
+    @apply bg-[var(--background)] text-[var(--foreground)] antialiased;
+    font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  }
+
+  ::selection { background: var(--accent); color: var(--background); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+  button, summary { cursor: pointer; }
+  button:disabled { cursor: wait; }
+  html { scroll-padding-top: 6.5rem; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
 
   .bg-grid-pattern {
