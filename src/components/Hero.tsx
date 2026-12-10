@@ -11,7 +11,7 @@ export default function Hero() {
         <div className="absolute -top-12 -left-12 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl" />
       </div>
       <div className="flex items-center gap-5">
-        <div className="w-20 shrink-0 rounded-md overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100">
+        <div className="w-20 shrink-0 rounded-md overflow-hidden bg-zinc-100 dark:bg-zinc-900">
           <Image
             src="/anh1.jpg"
             alt="Le Thanh Tung"
@@ -45,12 +45,12 @@ export default function Hero() {
         <a href={PROFILE.caseStudy} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 hover:opacity-85">
           Carevia engineering case study <ArrowUpRight size={16} />
         </a>
-        <a href="#projects" className="px-4 py-2.5 rounded-md border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-900">Selected work</a>
+        <a href="#projects" className="px-4 py-2.5 rounded-md bg-zinc-100/80 dark:bg-zinc-900/80 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors">Selected work</a>
         <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-2 py-2.5 hover:text-emerald-600 dark:hover:text-emerald-400"><FaGithub size={16} /> GitHub</a>
         <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-2 py-2.5 hover:text-emerald-600 dark:hover:text-emerald-400"><FaLinkedin size={16} /> LinkedIn</a>
         <DownloadResumeBtn />
       </div>
-      <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-2xl leading-relaxed border-t border-zinc-200 dark:border-zinc-800 pt-4">
+      <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-2xl leading-relaxed border-t border-zinc-200/70 dark:border-zinc-800/70 pt-4">
         Python / FastAPI · TypeScript / Next.js / React · Node.js / Socket.IO · SQL / MariaDB · Linux / Nginx · pytest / RAGAS
       </p>
     </section>

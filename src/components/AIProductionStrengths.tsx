@@ -49,7 +49,7 @@ export default function AIProductionStrengths() {
           return (
             <div
               key={item.title}
-              className="flex flex-col gap-2.5 rounded-md border border-zinc-200/80 dark:border-zinc-800/80 bg-white/50 dark:bg-zinc-900/30 p-5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
+              className="flex flex-col gap-2.5 rounded-md bg-zinc-100/75 dark:bg-zinc-900/70 p-5 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
             >
               <div className="flex items-center gap-2">
                 <Icon size={15} className="text-zinc-500 dark:text-zinc-400 shrink-0" />

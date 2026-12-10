@@ -47,7 +47,7 @@ export default function CaseStudiesSection() {
           <div
             key={item.slug}
             onClick={() => setSelectedCase(item)}
-            className="group cursor-pointer rounded-md border border-zinc-200/80 bg-white/50 dark:border-zinc-800/80 dark:bg-zinc-900/30 p-6 flex flex-col justify-between gap-5 transition-all duration-300 hover:border-zinc-300 hover:shadow-lg hover:shadow-zinc-900/5 dark:hover:border-zinc-700 dark:hover:shadow-zinc-950/40 hover:-translate-y-0.5"
+            className="group cursor-pointer rounded-md bg-zinc-100/75 dark:bg-zinc-900/70 p-6 flex flex-col justify-between gap-5 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-900"
           >
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
@@ -117,7 +117,7 @@ export default function CaseStudiesSection() {
             </div>
 
             <div className="mt-6 flex flex-col gap-6 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-              <div className="rounded-md bg-zinc-50 p-4 border border-zinc-200 dark:bg-zinc-900/60 dark:border-zinc-800">
+              <div className="rounded-md bg-zinc-100/80 p-4 dark:bg-zinc-900/70">
                 <div className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">Summary</div>
                 <p className="text-zinc-800 dark:text-zinc-200 font-medium">{selectedCase.summary}</p>
                 {selectedCase.evidenceUrl && (
@@ -127,7 +127,7 @@ export default function CaseStudiesSection() {
 
               {/* Architecture 4-step breakdown: Problem -> Decision -> Trade-off -> Result */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div className="p-4 rounded-md border border-rose-500/20 bg-rose-50/30 dark:bg-rose-950/20">
+                <div className="p-4 rounded-md bg-rose-500/8 dark:bg-rose-500/10">
                   <div className="font-semibold text-rose-700 dark:text-rose-400 text-xs mb-1.5 flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-rose-500"></span>
                     1. Root Cause (Problem)
@@ -135,7 +135,7 @@ export default function CaseStudiesSection() {
                   <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">{selectedCase.architecture.problem}</p>
                 </div>
 
-                <div className="p-4 rounded-md border border-indigo-500/20 bg-indigo-50/30 dark:bg-indigo-950/20">
+                <div className="p-4 rounded-md bg-indigo-500/8 dark:bg-indigo-500/10">
                   <div className="font-semibold text-indigo-700 dark:text-indigo-400 text-xs mb-1.5 flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-indigo-500"></span>
                     2. Technical Decision
@@ -143,7 +143,7 @@ export default function CaseStudiesSection() {
                   <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">{selectedCase.architecture.decision}</p>
                 </div>
 
-                <div className="p-4 rounded-md border border-amber-500/20 bg-amber-50/30 dark:bg-amber-950/20">
+                <div className="p-4 rounded-md bg-amber-500/8 dark:bg-amber-500/10">
                   <div className="font-semibold text-amber-700 dark:text-amber-400 text-xs mb-1.5 flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-amber-500"></span>
                     3. Engineering Trade-off
@@ -151,7 +151,7 @@ export default function CaseStudiesSection() {
                   <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">{selectedCase.architecture.tradeOff}</p>
                 </div>
 
-                <div className="p-4 rounded-md border border-emerald-500/20 bg-emerald-50/30 dark:bg-emerald-950/20">
+                <div className="p-4 rounded-md bg-emerald-500/8 dark:bg-emerald-500/10">
                   <div className="font-semibold text-emerald-700 dark:text-emerald-400 text-xs mb-1.5 flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
                     4. Measured Result

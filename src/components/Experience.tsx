@@ -69,7 +69,7 @@ export default function Experience() {
 
       <p className="text-xs text-zinc-500 dark:text-zinc-400">Usage metrics as of <time dateTime={PROJECT_SNAPSHOT.date}>{PROJECT_SNAPSHOT.label}</time>; Lab checks are dated separately.</p>
 
-      <div className="flex flex-col gap-8 mt-8 pt-8 border-t-2 border-zinc-300 dark:border-zinc-700">
+      <div className="flex flex-col gap-8 mt-8 pt-8 border-t border-zinc-200/70 dark:border-zinc-800/70">
         <div className="flex flex-col gap-2">
           <h2 className="text-2xl font-semibold tracking-tight">Education &amp; Training</h2>
         </div>

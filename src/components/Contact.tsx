@@ -62,7 +62,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="flex flex-col gap-8 pb-12 border-b-2 border-zinc-300 dark:border-zinc-700">
+    <section id="contact" className="flex flex-col gap-8 pb-12 border-b border-zinc-200/70 dark:border-zinc-800/70">
       <div className="flex flex-col gap-2">
         <h2 className="text-2xl font-semibold tracking-tight">Get In Touch</h2>
         <p className="text-zinc-500 dark:text-zinc-400">Open to junior AI application and backend roles, including internships.</p>
@@ -142,14 +142,14 @@ export default function Contact() {
                   name="name"
                   placeholder="Name" 
                   required
-                  className="w-full px-4 py-2 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-100 transition-colors"
+                  className="w-full px-4 py-2 bg-zinc-100/75 dark:bg-zinc-900/70 border border-transparent rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:bg-white dark:focus:bg-zinc-950 focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors"
                 />
                 <input 
                   type="email" 
                   name="email"
                   placeholder="Email" 
                   required
-                  className="w-full px-4 py-2 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-100 transition-colors"
+                  className="w-full px-4 py-2 bg-zinc-100/75 dark:bg-zinc-900/70 border border-transparent rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:bg-white dark:focus:bg-zinc-950 focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors"
                 />
               </div>
               <textarea 
@@ -157,7 +157,7 @@ export default function Contact() {
                 placeholder="Message" 
                 rows={4}
                 required
-                className="w-full px-4 py-2 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-100 transition-colors resize-none"
+                className="w-full px-4 py-2 bg-zinc-100/75 dark:bg-zinc-900/70 border border-transparent rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:bg-white dark:focus:bg-zinc-950 focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors resize-none"
               ></textarea>
               <div className="flex items-center gap-4">
                 <button 
@@ -177,7 +177,7 @@ export default function Contact() {
               <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
               {/* Complete guide for both students & teammates */}
-              <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-3.5 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed space-y-2.5">
+              <div className="rounded-md bg-emerald-500/8 dark:bg-emerald-500/10 p-3.5 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed space-y-2.5">
                 <p className="font-semibold text-emerald-700 dark:text-emerald-300">
                   Gợi ý viết nhận xét thật tế (có thể viết hoàn toàn bằng tiếng Việt):
                 </p>
@@ -210,13 +210,13 @@ export default function Contact() {
                   name="name"
                   placeholder="Tên của bạn / Your Name *" 
                   required
-                  className="w-full px-4 py-2 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-100 transition-colors"
+                  className="w-full px-4 py-2 bg-zinc-100/75 dark:bg-zinc-900/70 border border-transparent rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:bg-white dark:focus:bg-zinc-950 focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors"
                 />
                 <input 
                   type="text" 
                   name="role"
                   placeholder="Vai trò (VD: Học sinh THPT, SV, Teammate)" 
-                  className="w-full px-4 py-2 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-100 transition-colors"
+                  className="w-full px-4 py-2 bg-zinc-100/75 dark:bg-zinc-900/70 border border-transparent rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:bg-white dark:focus:bg-zinc-950 focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors"
                 />
               </div>
 
@@ -225,7 +225,7 @@ export default function Contact() {
                   name="product"
                   defaultValue=""
                   required
-                  className="w-full px-4 py-2 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-md text-sm text-zinc-700 dark:text-zinc-200 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-100 transition-colors"
+                  className="w-full px-4 py-2 bg-zinc-100/75 dark:bg-zinc-900/70 border border-transparent rounded-md text-sm text-zinc-700 dark:text-zinc-200 focus:outline-none focus:bg-white dark:focus:bg-zinc-950 focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors"
                 >
                   <option value="" disabled>Chọn sản phẩm / ngữ cảnh *</option>
                   <option value="S2G Study Together (s2g.io.vn)">S2G Study Together (s2g.io.vn)</option>
@@ -239,7 +239,7 @@ export default function Contact() {
                   type="text" 
                   name="company"
                   placeholder="Trường / Team / Số giờ học (VD: 65h trên S2G, Team P-033)" 
-                  className="w-full px-4 py-2 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-100 transition-colors"
+                  className="w-full px-4 py-2 bg-zinc-100/75 dark:bg-zinc-900/70 border border-transparent rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:bg-white dark:focus:bg-zinc-950 focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors"
                 />
               </div>
               <textarea 
@@ -247,7 +247,7 @@ export default function Contact() {
                 placeholder="Chia sẻ trải nghiệm thực tế của bạn (tối thiểu 20 ký tự) *" 
                 rows={4}
                 required
-                className="w-full px-4 py-2 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-100 transition-colors resize-none"
+                className="w-full px-4 py-2 bg-zinc-100/75 dark:bg-zinc-900/70 border border-transparent rounded-md text-sm placeholder:text-zinc-400 focus:outline-none focus:bg-white dark:focus:bg-zinc-950 focus:border-zinc-400 dark:focus:border-zinc-600 transition-colors resize-none"
               ></textarea>
               <div className="flex flex-wrap items-center gap-4">
                 <button 

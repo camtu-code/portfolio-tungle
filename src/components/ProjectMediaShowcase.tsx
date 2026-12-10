@@ -57,8 +57,8 @@ export default function ProjectMediaShowcase({ items, projectName }: ProjectMedi
 
       {/* Edge-to-edge 2-column layout on desktop (zero side pillarboxing), stacked on mobile */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
-        {/* Main Stage — fills 100% width with natural aspect ratio */}
-        <div className="lg:col-span-9 rounded-md border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50 dark:bg-zinc-950 overflow-hidden">
+        {/* Main Stage — unified tonal surface, zero hard outline */}
+        <div className="lg:col-span-9 rounded-md bg-zinc-100/75 dark:bg-zinc-900/70 overflow-hidden">
           {active.type === 'video' ? (
             <div className="aspect-video w-full bg-zinc-950">
               <video
@@ -98,7 +98,7 @@ export default function ProjectMediaShowcase({ items, projectName }: ProjectMedi
             </div>
           )}
 
-          <div className="px-3.5 py-2.5 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-950 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+          <div className="px-3.5 py-2.5 border-t border-zinc-200/60 dark:border-zinc-800/60 text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
             <strong className="font-semibold text-zinc-900 dark:text-zinc-100">{active.label}: </strong>
             {active.caption}
           </div>
@@ -115,13 +115,13 @@ export default function ProjectMediaShowcase({ items, projectName }: ProjectMedi
                   key={item.src}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className={`group/btn shrink-0 w-36 lg:w-full flex flex-col lg:flex-row lg:items-center gap-2 p-1.5 rounded-md border text-left transition-all cursor-pointer ${
+                  className={`group/btn shrink-0 w-36 lg:w-full flex flex-col lg:flex-row lg:items-center gap-2 p-2 rounded-md text-left transition-colors cursor-pointer ${
                     isSelected
-                      ? 'border-zinc-900 dark:border-zinc-100 bg-zinc-100/80 dark:bg-zinc-900'
-                      : 'border-zinc-200/80 dark:border-zinc-800 bg-white/60 dark:bg-zinc-950/60 opacity-80 hover:opacity-100 hover:border-zinc-300 dark:hover:border-zinc-700'
+                      ? 'bg-zinc-200/80 dark:bg-zinc-800/90'
+                      : 'bg-zinc-100/55 dark:bg-zinc-900/45 opacity-80 hover:opacity-100 hover:bg-zinc-100 dark:hover:bg-zinc-900'
                   }`}
                 >
-                  <div className="relative w-full lg:w-16 h-16 lg:h-11 rounded overflow-hidden bg-zinc-900 shrink-0 border border-zinc-200/50 dark:border-zinc-800">
+                  <div className="relative w-full lg:w-16 h-16 lg:h-11 rounded overflow-hidden bg-zinc-900 shrink-0">
                     {thumbSrc && (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img

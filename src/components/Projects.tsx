@@ -17,8 +17,8 @@ export default function Projects() {
         ))}
 
         {/* ─── PROJECT 5: Prelynx (pre.sunstudy.app) ─── */}
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b-2 border-zinc-300 dark:border-zinc-700 pb-4">
+        <div className="flex flex-col gap-6 pt-12 border-t border-zinc-200/70 dark:border-zinc-800/70">
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
             <h3 className="text-xl font-medium text-zinc-900 dark:text-zinc-100">Prelynx · A1–B2 English Learning Platform</h3>
             <span className="text-sm text-zinc-500 dark:text-zinc-400">Rebuilt Dec 2026 · Guest-first Sync, Bridge Practice &amp; Transactional Rewards</span>
           </div>
@@ -33,7 +33,7 @@ export default function Projects() {
                   'Next.js 16', 'React 19', 'Drizzle ORM', 'TiDB Serverless',
                   'Auth.js v5', 'Vercel (sin1)', 'Web Audio API', 'Tailwind CSS v4'
                 ].map(tech => (
-                  <span key={tech} className="px-2.5 py-1 bg-zinc-100 dark:bg-zinc-800/50 text-zinc-600 dark:text-zinc-300 rounded text-xs font-medium border border-zinc-200 dark:border-zinc-700/50">
+                  <span key={tech} className="px-2.5 py-1 bg-zinc-100/85 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300 rounded text-xs font-medium">
                     {tech}
                   </span>
                 ))}
@@ -59,8 +59,8 @@ export default function Projects() {
         </div>
 
         {/* ─── PROJECT 3: OnlyGift.online ─── */}
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b-2 border-zinc-300 dark:border-zinc-700 pb-4">
+        <div className="flex flex-col gap-6 pt-12 border-t border-zinc-200/70 dark:border-zinc-800/70">
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
             <h3 className="text-xl font-medium text-zinc-900 dark:text-zinc-100">OnlyGift.online</h3>
             <span className="text-sm text-zinc-500 dark:text-zinc-400">Niche E-commerce Platform</span>
           </div>
@@ -72,7 +72,7 @@ export default function Projects() {
               </p>
               <div className="flex flex-wrap gap-2 mt-2">
                 {['React / Vite', 'Express', 'Prisma', 'VietQR API', 'Webhooks'].map(tech => (
-                  <span key={tech} className="px-2.5 py-1 bg-zinc-100 dark:bg-zinc-800/50 text-zinc-600 dark:text-zinc-300 rounded text-xs font-medium border border-zinc-200 dark:border-zinc-700/50">
+                  <span key={tech} className="px-2.5 py-1 bg-zinc-100/85 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300 rounded text-xs font-medium">
                     {tech}
                   </span>
                 ))}

@@ -64,7 +64,7 @@ export default function StorySection() {
         {JOURNEY_STEPS.map((step) => (
           <div
             key={step.period}
-            className="flex flex-col gap-3 rounded-md border border-zinc-200/80 bg-white/40 p-6 dark:border-zinc-800/80 dark:bg-zinc-900/30"
+            className="flex flex-col gap-3 rounded-md bg-zinc-100/75 dark:bg-zinc-900/70 p-5"
           >
             <span className="text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400">
               {step.period}
@@ -79,18 +79,18 @@ export default function StorySection() {
         ))}
       </div>
 
-      {/* Growth & Retention Proof Strip */}
-      <div className="flex flex-col gap-3 rounded-md border border-zinc-200/80 bg-zinc-50/70 p-6 dark:border-zinc-800/80 dark:bg-zinc-900/40">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+      {/* Growth & Retention Proof Strip — single unified tonal surface, zero nested cards */}
+      <div className="flex flex-col gap-4 rounded-md bg-zinc-100/75 dark:bg-zinc-900/70 p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400 pb-3 border-b border-zinc-200/70 dark:border-zinc-800/70">
           <span className="font-mono font-medium uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
             Measured Growth &amp; Retention (S2G Production)
           </span>
           <span>MariaDB Audit · <time dateTime="2026-12-10">10 Dec 2026</time></span>
         </div>
 
-        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-6">
           {GROWTH_STATS.map((stat) => (
-            <div key={stat.label} className="flex flex-col gap-1 rounded-md border border-zinc-200/70 bg-white/70 p-4 dark:border-zinc-800 dark:bg-zinc-950/50">
+            <div key={stat.label} className="flex flex-col gap-1">
               <dt className="text-xs text-zinc-500 dark:text-zinc-400">{stat.label}</dt>
               <dd className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 tabular-nums">
                 {stat.value}

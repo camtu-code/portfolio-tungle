@@ -27,7 +27,7 @@ export default function Home() {
         <Contact />
       </div>
 
-      <footer className="mt-24 pt-8 border-t-2 border-zinc-300 dark:border-zinc-700 text-sm text-zinc-500 dark:text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <footer className="mt-24 pt-8 border-t border-zinc-200/70 dark:border-zinc-800/70 text-sm text-zinc-500 dark:text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p>© {new Date().getFullYear()} Le Thanh Tung. Based in Hanoi, Vietnam.</p>
         <div className="flex gap-4">
           <a href={PROFILE.github} target="_blank" rel="noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">GitHub</a>
