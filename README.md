@@ -20,6 +20,17 @@ npm run lint
 npm run build
 ```
 
+### Blog tiếng Việt
+
+`/blog` là khu vực Markdown dựng tĩnh, tách riêng với nội dung portfolio.
+Nội dung ở `content/blog/*.md`, metadata ở `src/data/blog.ts`; chỉ bài
+`PUBLISHED` có trang công khai và được thêm vào sitemap / RSS (`/blog/feed.xml`).
+Khu vực `/admin/blog` dùng database có sẵn không chỉnh sửa các bài Markdown này.
+Hiện có 45 bài công khai (36 kỹ thuật / 9 đời sống dev), gồm 40 bài mở rộng
+trong `src/data/blog-expanded.ts`. Trang danh sách có tìm kiếm tiếng Việt không dấu
+và lọc chủ đề; các file thực hành tải xuống ở `public/blog-examples/`.
+Xem [hướng dẫn xuất bản và kế hoạch nội dung 80/20](docs/blog-editorial.md).
+
 ### Project content and metrics
 
 The featured project copy and dated aggregate snapshots are in

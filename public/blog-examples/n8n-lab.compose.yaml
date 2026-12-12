@@ -1,0 +1,24 @@
+# Mẫu lab; kiểm tra cấu hình với đúng phiên bản n8n trước khi chạy.
+# Cung cấp N8N_IMAGE (tag/digest đã kiểm tra ARM64) và N8N_ENCRYPTION_KEY
+# bằng môi trường hoặc .env riêng, không commit khóa.
+# Ví dụ kiểm tra cú pháp: docker compose -f n8n-lab.compose.yaml config --quiet
+# Không bao gồm AI Assistant sandbox hoặc cấu hình production đầy đủ.
+services:
+  n8n:
+    image: ${N8N_IMAGE:?Set a verified pinned n8n image tag or digest}
+    init: true
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Provide your own persistent encryption key}
+      GENERIC_TIMEZONE: Asia/Ho_Chi_Minh
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - n8n_lab_data:/home/node/.n8n
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  n8n_lab_data:

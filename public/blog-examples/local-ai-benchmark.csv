@@ -1,0 +1,4 @@
+run_id,run_type,device,ram_gb,os,ollama_version,model_tag,quantization,context_setting,input_id,total_duration_ns,load_duration_ns,prompt_eval_count,eval_count,eval_duration_ns,peak_memory_mb,quality_result,notes
+cold-01,cold,,,,,,,,,,,,,,,,
+warm-01,warm,,,,,,,,,,,,,,,,
+warm-02,warm,,,,,,,,,,,,,,,,

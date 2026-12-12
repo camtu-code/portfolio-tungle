@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tungledev.id.vn/blog-examples/question-schema.json",
+  "title": "Câu hỏi trắc nghiệm mẫu dùng cho bài tập validation",
+  "description": "Schema minh họa, không phải schema production CogniAssess. Kiểm tra riêng ID lựa chọn không trùng, đáp án thuộc danh sách và nội dung đúng kiến thức.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["stem", "options", "correctOptionId"],
+  "properties": {
+    "stem": { "type": "string", "minLength": 1, "maxLength": 10000 },
+    "options": {
+      "type": "array", "minItems": 2, "maxItems": 6,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "text"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 20 },
+          "text": { "type": "string", "minLength": 1, "maxLength": 10000 }
+        }
+      }
+    },
+    "correctOptionId": { "type": "string", "minLength": 1, "maxLength": 20 }
+  }
+}
