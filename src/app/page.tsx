@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Hero from '@/components/Hero';
 import { PROFILE } from '@/data/profile';
 import AIProductionStrengths from '@/components/AIProductionStrengths';
@@ -26,7 +27,7 @@ export default function Home() {
       <Contact />
       <footer className="site-footer">
         <div><a href="#home" className="footer-name">Le Thanh Tung<span> / </span>Developer &amp; builder</a><p>© {new Date().getFullYear()} · Crafted with care in Hanoi, Vietnam.</p></div>
-        <nav aria-label="Social links"><a href={PROFILE.github} target="_blank" rel="noreferrer">GitHub</a><a href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href="https://s2g.io.vn" target="_blank" rel="noreferrer">S2G Study</a><a href="#home">Back to top</a></nav>
+        <nav aria-label="Social links"><Link href="/blog">Blog</Link><a href="/blog/feed.xml">RSS</a><a href={PROFILE.github} target="_blank" rel="noreferrer">GitHub</a><a href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href="https://s2g.io.vn" target="_blank" rel="noreferrer">S2G Study</a><a href="#home">Back to top</a></nav>
       </footer>
     </div>
   );

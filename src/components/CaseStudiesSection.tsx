@@ -1,4 +1,5 @@
-import { Minus, Plus } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowUpRight, Minus, Plus } from 'lucide-react';
 import { CASE_STUDIES } from '@/data/caseStudies';
 import SectionHeading from './SectionHeading';
 
@@ -62,6 +63,12 @@ export default function CaseStudiesSection() {
             </div>
           </details>
         ))}
+      </div>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <span className="small-note">45 Vietnamese engineering notes on AI agents, VPS/Docker, RAG &amp; production lessons.</span>
+        <Link href="/blog" className="text-link inline-flex items-center gap-1">
+          Browse engineering blog <ArrowUpRight size={15} aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );
