@@ -56,7 +56,7 @@ A fresh broad Lab replay remains pending. These are archived checks, not live DB
     projectName: 'S2G Study Together (s2g.io.vn)',
     databaseEngine: 'MariaDB 11.4 LTS (s2g_unified schema)',
     hostType: 'Oracle Cloud ARM VPS (4 OCPU / 24 GB RAM / Ubuntu 24.04)',
-    auditDate: '10 December 2026',
+    auditDate: '14 December 2026',
     terminalCommand: `sudo mysql -N -B s2g_unified -e '
 SELECT
   (SELECT COUNT(*) FROM users WHERE email NOT LIKE "%test%" AND email NOT LIKE "%demo%" AND email NOT LIKE "%qa%") AS Clean_Users,
@@ -69,29 +69,29 @@ SELECT
     terminalOutput: `+-------------+----------------+-------------+-----------------+--------------+--------------+
 | Clean_Users | Valid_Sessions | Total_Hours | Active_Learners | Active_Teams | Total_Tables |
 +-------------+----------------+-------------+-----------------+--------------+--------------+
-|        1170 |          32166 |     39582.7 |             784 |           33 |           99 |
+|        1206 |          33780 |     41563.7 |             807 |           34 |          103 |
 +-------------+----------------+-------------+-----------------+--------------+--------------+
 1 row in set (0.014 sec)`,
     metricsBreakdown: [
-      { label: 'Registered Learners (Clean)', value: '1,170', note: '1,174 raw; excludes test/demo/QA IDs' },
-      { label: 'Valid Study Sessions', value: '32,166', note: 'Positive duration (> 0s) linked to clean users' },
-      { label: 'Recorded Study Hours', value: '39,582.7 hrs', note: 'Accumulated server-synced study time' },
-      { label: 'Active Study Participants', value: '784 unique users', note: '520 multi-day · 309 active ≥7 distinct days' },
-      { label: 'Active Teams & To-Dos', value: '33 teams · 6,858', note: '706 shop items · 133 community posts' },
-      { label: 'Schema Architecture', value: '99 tables', note: 'Gamification, shop, leagues, ambassador, telemetry' },
+      { label: 'Registered Learners (Clean)', value: '1,206', note: '1,210 raw; excludes test/demo/QA IDs' },
+      { label: 'Valid Study Sessions', value: '33,780', note: 'Positive duration (> 0s) linked to clean users' },
+      { label: 'Recorded Study Hours', value: '41,563.7 hrs', note: 'Accumulated server-synced study time' },
+      { label: 'Active Study Participants', value: '807 unique users', note: '531 multi-day · 310 active ≥7 distinct days' },
+      { label: 'Active Teams & To-Dos', value: '34 teams · 7,297', note: '706 shop items · 135 community posts' },
+      { label: 'Schema Architecture', value: '103 tables', note: 'Gamification, shop, leagues, ambassador, telemetry' },
     ],
     monthlyBreakdown: [
       { month: '08/2026', sessions: 719, activeUsers: 100, hours: 766.3, avgMinutes: 63.9 },
       { month: '09/2026', sessions: 4881, activeUsers: 255, hours: 5135.3, avgMinutes: 63.1 },
       { month: '10/2026', sessions: 11127, activeUsers: 466, hours: 13049.0, avgMinutes: 70.4 },
       { month: '11/2026', sessions: 11772, activeUsers: 377, hours: 15982.4, avgMinutes: 81.5 },
-      { month: '12/2026 (10 days)', sessions: 3667, activeUsers: 226, hours: 4649.6, avgMinutes: 76.1 },
+      { month: '12/2026 (13 days)', sessions: 5281, activeUsers: 260, hours: 6630.6, avgMinutes: 75.3 },
     ],
     verificationNotes: [
-      'Direct read-only aggregate query executed via admin socket on Oracle ARM 24GB VPS on 10 Dec 2026.',
+      'Direct read-only aggregate query executed via admin socket on Oracle ARM 24GB VPS on 14 Dec 2026.',
       'All personal identifying information (PII), emails, and hashes are omitted for user privacy.',
-      'Monthly recorded hours grew 20.8x from 766.3 hrs (Aug) to 15,982.4 hrs (Nov 2026); Dec already at 4,649.6 hrs in 10 days.',
-      'Average session duration rose from 63.9 min (Aug) to 81.5 min (Nov), with 520 multi-day returning learners.',
+      'Monthly recorded hours grew 20.8x from 766.3 hrs (Aug) to 15,982.4 hrs (Nov 2026); Dec already at 6,630.6 hrs in 13 days.',
+      'Average session duration rose from 63.9 min (Aug) to 81.5 min (Nov), with 531 multi-day returning learners.',
     ],
   },
   cogniassess: {

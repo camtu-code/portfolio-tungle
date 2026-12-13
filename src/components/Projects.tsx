@@ -6,7 +6,7 @@ import { FEATURED_PROJECTS } from '@/data/featuredProjects';
 export default function Projects() {
   return (
     <section id="projects">
-      <SectionHeading eyebrow="Selected work" title="Real products. Real responsibility." description="Products I build, operate and improve with real usage data." aside={<a href="#case-studies" className="text-link">Explore the engineering insights</a>} />
+      <SectionHeading eyebrow="Selected work" title="Real products. Real responsibility." description="Products I build, operate and improve with real usage data. All metrics are dated read-only database snapshots (QA/demo excluded) and can be verified live in technical interviews." aside={<a href="#case-studies" className="text-link">Explore the engineering insights</a>} />
 
       <div className="project-list">
         {FEATURED_PROJECTS.map(project => (
@@ -41,9 +41,9 @@ export default function Projects() {
               <details className="project-disclosure additional-disclosure">
                 <summary><span>Engineering details &amp; production results</span><ChevronDown size={19} aria-hidden="true" /></summary>
                 <ul className="list-disc pl-4 space-y-3">
-                <li><strong>Learning flows &amp; Speaking/Bridge hubs:</strong> 4 guided courses (16 lessons), 12 free A1–B2 repair stations (<code>/bridge</code>, 84 explained items), <strong>Speaking practice hub &amp; assessment API</strong> (<code>/speaking</code>), 5 server-gated Premium packs (20 lessons, 0 VND launch), daily check-ins, and community leaderboards (6 dimensions, opt-out privacy) + feedback/admin portal.</li>
-                <li><strong>Production data &amp; transactions (10 Dec 2026 TiDB):</strong> <strong>106 registered users</strong> (103 OAuth accounts), <strong>2,874 preserved items/plans</strong> across 25 TiDB tables, 340 server activity ledger records, 325 flashcard reviews, 31 synced learning profiles &amp; wallets, and row-locked TiDB transactions for reward redemptions.</li>
-                <li><strong>Performance &amp; verification:</strong> Migrated to Vercel Singapore (<code>sin1</code>) near TiDB <code>ap-southeast-1</code>, stabilized hydration via <code>useSyncExternalStore</code> + public cache (local warm <code>/study</code> 265–593ms → 8–14ms), anti-scrape/security headers, and <strong>67/67 unit tests passing</strong>. Writing self-checks store <code>score = null</code> and never fabricate CEFR/IELTS bands.</li>
+                <li><strong>Learning flows &amp; Speaking/Writing/Bridge hubs:</strong> 4 guided courses (16 lessons), 12 free A1–B2 repair stations (<code>/bridge</code>, 84 explained items), <strong>Speaking &amp; Writing practice hubs</strong> (<code>/speaking</code>, <code>/writing</code>), 5 server-gated Premium packs (20 lessons, 0 VND launch), daily check-ins, and community leaderboards (6 dimensions, opt-out privacy) + feedback/admin portal.</li>
+                <li><strong>Production data &amp; transactions (14 Dec 2026 TiDB):</strong> <strong>156 registered users</strong> (153 OAuth accounts), <strong>2,874 preserved items/plans</strong> across 25 TiDB tables, 81 synced learning profiles &amp; wallets, 108 daily check-ins, 418 server activity ledger records, 355 flashcard reviews, 174 reward movements, and row-locked TiDB transactions for reward redemptions.</li>
+                <li><strong>Performance &amp; verification:</strong> Migrated to Vercel Singapore (<code>sin1</code>) near TiDB <code>ap-southeast-1</code>, stabilized hydration via <code>useSyncExternalStore</code> + public cache (local warm <code>/study</code> 265–593ms → 8–14ms), anti-scrape/security headers, and <strong>75/75 unit tests passing</strong>. Writing self-checks store <code>score = null</code> and never fabricate CEFR/IELTS bands.</li>
                 </ul>
               </details>
               <div className="flex flex-wrap items-center gap-4 mt-auto pt-4">
