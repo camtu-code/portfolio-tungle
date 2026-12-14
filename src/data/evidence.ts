@@ -74,11 +74,11 @@ SELECT
 1 row in set (0.014 sec)`,
     metricsBreakdown: [
       { label: 'Registered Learners (Clean)', value: '1,206', note: '1,210 raw; excludes test/demo/QA IDs' },
+      { label: 'Rolling Activity (DAU / WAU / MAU)', value: '161 / 222 / 359', note: 'Unique clean learners in last 24h / 7d / 30d' },
+      { label: 'Cohort Return (D7+ / D30+)', value: '51.5% / 36.8%', note: '398/773 returned ≥7d · 254/691 returned ≥30d' },
       { label: 'Valid Study Sessions', value: '33,780', note: 'Positive duration (> 0s) linked to clean users' },
       { label: 'Recorded Study Hours', value: '41,563.7 hrs', note: 'Accumulated server-synced study time' },
-      { label: 'Active Study Participants', value: '807 unique users', note: '531 multi-day · 310 active ≥7 distinct days' },
-      { label: 'Active Teams & To-Dos', value: '34 teams · 7,297', note: '706 shop items · 135 community posts' },
-      { label: 'Schema Architecture', value: '103 tables', note: 'Gamification, shop, leagues, ambassador, telemetry' },
+      { label: 'Cumulative Active Learners', value: '807 unique users', note: '531 multi-day · 310 active ≥7 distinct days' },
     ],
     monthlyBreakdown: [
       { month: '08/2026', sessions: 719, activeUsers: 100, hours: 766.3, avgMinutes: 63.9 },
@@ -90,8 +90,8 @@ SELECT
     verificationNotes: [
       'Direct read-only aggregate query executed via admin socket on Oracle ARM 24GB VPS on 14 Dec 2026.',
       'All personal identifying information (PII), emails, and hashes are omitted for user privacy.',
-      'Monthly recorded hours grew 20.8x from 766.3 hrs (Aug) to 15,982.4 hrs (Nov 2026); Dec already at 6,630.6 hrs in 13 days.',
-      'Average session duration rose from 63.9 min (Aug) to 81.5 min (Nov), with 531 multi-day returning learners.',
+      'Rolling activity on 14 Dec 2026: 161 DAU (last 24h), 222 WAU (last 7d), 359 MAU (last 30d); D7+ / D30+ are unbounded return rates (returned any time ≥7d or ≥30d after first session).',
+      'Monthly recorded hours grew 20.8x from 766.3 hrs (Aug) to 15,982.4 hrs (Nov 2026); Dec already at 6,630.6 hrs in 13 days. Average session rose from 63.9 min (Aug) to 81.5 min (Nov).',
     ],
   },
   cogniassess: {
@@ -116,13 +116,13 @@ SELECT
       { label: 'Non-Demo Users', value: '105 accounts', note: '114 total; 9 demo-prefix QA accounts excluded' },
       { label: 'Active Retained Exams', value: '51 exams', note: 'Up from 47; soft-deleted items excluded' },
       { label: 'Curated Question Bank', value: '1,200 questions', note: 'Up from 1,075; Bloom-level tagged' },
-      { label: 'Approved Public Exams', value: '35 exams', note: 'Up from 32; approved via academic governance' },
+      { label: 'Approved Public Exams', value: '35 exams', note: 'Includes sample/demo exams for walkthrough testing' },
       { label: 'Completed Exam Results', value: '32 completed', note: '50 total sessions; 32 fully finalized & scored' },
       { label: 'Dec 2026 AI Upgrades', value: 'Light RAG + Guards', note: 'Defined-pattern injection screening & citations' },
     ],
     verificationNotes: [
       'Direct read-only query executed via Prisma Client against production TiDB cluster on 6 Dec 2026.',
-      'Nine demo-prefix accounts created during automated QA tests were filtered out.',
+      'Nine demo-prefix accounts created during automated QA tests were filtered out; the public exam directory still retains sample/demo exams for walkthrough testing.',
       'Shipped Light RAG exam authoring with verbatim source chunk citations (C1, C2…) and deterministic AI guardrails blocking direct/indirect prompt injection.',
       'Camera proctoring telemetry uses dedicated server-side YuNet face detection & YOLOX models on VPS.',
     ],
