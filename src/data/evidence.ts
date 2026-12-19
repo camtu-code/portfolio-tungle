@@ -56,7 +56,7 @@ A fresh broad Lab replay remains pending. These are archived checks, not live DB
     projectName: 'S2G Study Together (s2g.io.vn)',
     databaseEngine: 'MariaDB 11.4 LTS (s2g_unified schema)',
     hostType: 'Oracle Cloud ARM VPS (4 OCPU / 24 GB RAM / Ubuntu 24.04)',
-    auditDate: '14 December 2026',
+    auditDate: '19 December 2026',
     terminalCommand: `sudo mysql -N -B s2g_unified -e '
 SELECT
   (SELECT COUNT(*) FROM users WHERE email NOT LIKE "%test%" AND email NOT LIKE "%demo%" AND email NOT LIKE "%qa%") AS Clean_Users,
@@ -69,29 +69,29 @@ SELECT
     terminalOutput: `+-------------+----------------+-------------+-----------------+--------------+--------------+
 | Clean_Users | Valid_Sessions | Total_Hours | Active_Learners | Active_Teams | Total_Tables |
 +-------------+----------------+-------------+-----------------+--------------+--------------+
-|        1206 |          33780 |     41563.7 |             807 |           34 |          103 |
+|        1270 |          36698 |     44913.5 |             845 |           37 |          116 |
 +-------------+----------------+-------------+-----------------+--------------+--------------+
-1 row in set (0.014 sec)`,
+1 row in set (0.015 sec)`,
     metricsBreakdown: [
-      { label: 'Registered Learners (Clean)', value: '1,206', note: '1,210 raw; excludes test/demo/QA IDs' },
-      { label: 'Rolling Activity (DAU / WAU / MAU)', value: '161 / 222 / 359', note: 'Unique clean learners in last 24h / 7d / 30d' },
-      { label: 'Cohort Return (D7+ / D30+)', value: '51.5% / 36.8%', note: '398/773 returned ≥7d · 254/691 returned ≥30d' },
-      { label: 'Valid Study Sessions', value: '33,780', note: 'Positive duration (> 0s) linked to clean users' },
-      { label: 'Recorded Study Hours', value: '41,563.7 hrs', note: 'Accumulated server-synced study time' },
-      { label: 'Cumulative Active Learners', value: '807 unique users', note: '531 multi-day · 310 active ≥7 distinct days' },
+      { label: 'Registered Learners (Clean)', value: '1,270', note: '1,274 raw; excludes test/demo/QA IDs' },
+      { label: 'Rolling Activity (DAU / WAU / MAU)', value: '168 / 248 / 374', note: 'Unique clean learners in last 24h / 7d / 30d' },
+      { label: 'Cohort Return (D7+ / D30+)', value: '51.8% / 37.2%', note: '413/798 returned ≥7d · 265/713 returned ≥30d' },
+      { label: 'Valid Study Sessions', value: '36,698', note: 'Positive duration (> 0s) linked to clean users' },
+      { label: 'Recorded Study Hours', value: '44,913.5 hrs', note: 'Accumulated server-synced study time' },
+      { label: 'Cumulative Active Learners', value: '845 unique users', note: '554 multi-day · 326 active ≥7 distinct days' },
     ],
     monthlyBreakdown: [
       { month: '08/2026', sessions: 719, activeUsers: 100, hours: 766.3, avgMinutes: 63.9 },
-      { month: '09/2026', sessions: 4881, activeUsers: 255, hours: 5135.3, avgMinutes: 63.1 },
+      { month: '09/2026', sessions: 4881, activeUsers: 255, hours: 5135.6, avgMinutes: 63.1 },
       { month: '10/2026', sessions: 11127, activeUsers: 466, hours: 13049.0, avgMinutes: 70.4 },
-      { month: '11/2026', sessions: 11772, activeUsers: 377, hours: 15982.4, avgMinutes: 81.5 },
-      { month: '12/2026 (13 days)', sessions: 5281, activeUsers: 260, hours: 6630.6, avgMinutes: 75.3 },
+      { month: '11/2026', sessions: 11772, activeUsers: 377, hours: 15982.5, avgMinutes: 81.5 },
+      { month: '12/2026 (19 days)', sessions: 8199, activeUsers: 315, hours: 9980.1, avgMinutes: 73.0 },
     ],
     verificationNotes: [
-      'Direct read-only aggregate query executed via admin socket on Oracle ARM 24GB VPS on 14 Dec 2026.',
+      'Direct read-only aggregate query executed via admin socket on Oracle ARM 24GB VPS on 19 Dec 2026.',
       'All personal identifying information (PII), emails, and hashes are omitted for user privacy.',
-      'Rolling activity on 14 Dec 2026: 161 DAU (last 24h), 222 WAU (last 7d), 359 MAU (last 30d); D7+ / D30+ are unbounded return rates (returned any time ≥7d or ≥30d after first session).',
-      'Monthly recorded hours grew 20.8x from 766.3 hrs (Aug) to 15,982.4 hrs (Nov 2026); Dec already at 6,630.6 hrs in 13 days. Average session rose from 63.9 min (Aug) to 81.5 min (Nov).',
+      'Rolling activity on 19 Dec 2026: 168 DAU (last 24h), 248 WAU (last 7d), 374 MAU (last 30d); D7+ / D30+ are unbounded return rates (returned any time ≥7d or ≥30d after first session).',
+      'Monthly recorded hours grew 20.8x from 766.3 hrs (Aug) to 15,982.5 hrs (Nov 2026); Dec already at 9,980.1 hrs across 315 active users in 19 days.',
     ],
   },
   cogniassess: {
@@ -99,7 +99,7 @@ SELECT
     projectName: 'CogniAssess Platform (cna.io.vn)',
     databaseEngine: 'TiDB Serverless Cloud Cluster (MySQL Protocol)',
     hostType: 'Oracle ARM VPS / Nginx + Python OpenCV YuNet/YOLOX Microservice',
-    auditDate: '6 December 2026',
+    auditDate: '19 December 2026',
     terminalCommand: `SELECT 
   (SELECT COUNT(*) FROM User WHERE email NOT LIKE "demo%") AS Clean_Users,
   (SELECT COUNT(*) FROM Course WHERE isDeleted = 0) AS Retained_Exams,
@@ -109,19 +109,19 @@ SELECT
     terminalOutput: `+-------------+----------------+----------------+--------------+-----------------+
 | Clean_Users | Retained_Exams | Bank_Questions | Public_Exams | Completed_Exams |
 +-------------+----------------+----------------+--------------+-----------------+
-|         105 |             51 |           1200 |           35 |              32 |
+|         105 |             56 |           1206 |           36 |              35 |
 +-------------+----------------+----------------+--------------+-----------------+
-1 row in set (0.009 sec)`,
+1 row in set (0.011 sec)`,
     metricsBreakdown: [
       { label: 'Non-Demo Users', value: '105 accounts', note: '114 total; 9 demo-prefix QA accounts excluded' },
-      { label: 'Active Retained Exams', value: '51 exams', note: 'Up from 47; soft-deleted items excluded' },
-      { label: 'Curated Question Bank', value: '1,200 questions', note: 'Up from 1,075; Bloom-level tagged' },
-      { label: 'Approved Public Exams', value: '35 exams', note: 'Includes sample/demo exams for walkthrough testing' },
-      { label: 'Completed Exam Results', value: '32 completed', note: '50 total sessions; 32 fully finalized & scored' },
+      { label: 'Active Retained Exams', value: '56 exams', note: 'Up from 51; soft-deleted items excluded' },
+      { label: 'Curated Question Bank', value: '1,206 questions', note: 'Up from 1,200; Bloom-level tagged' },
+      { label: 'Approved Public Exams', value: '36 exams', note: 'Includes sample/demo exams for walkthrough testing' },
+      { label: 'Completed Exam Results', value: '35 completed', note: '53 total sessions; 35 fully finalized & scored' },
       { label: 'Dec 2026 AI Upgrades', value: 'Light RAG + Guards', note: 'Defined-pattern injection screening & citations' },
     ],
     verificationNotes: [
-      'Direct read-only query executed via Prisma Client against production TiDB cluster on 6 Dec 2026.',
+      'Direct read-only query executed against production TiDB cluster on 19 Dec 2026.',
       'Nine demo-prefix accounts created during automated QA tests were filtered out; the public exam directory still retains sample/demo exams for walkthrough testing.',
       'Shipped Light RAG exam authoring with verbatim source chunk citations (C1, C2…) and deterministic AI guardrails blocking direct/indirect prompt injection.',
       'Camera proctoring telemetry uses dedicated server-side YuNet face detection & YOLOX models on VPS.',
@@ -132,7 +132,7 @@ SELECT
     projectName: 'Life of Study (focus.sunstudy.app)',
     databaseEngine: 'Supabase PostgreSQL (isolated studybot schema, RLS enabled)',
     hostType: 'Ubuntu 24.04 x86_64 VPS · Nginx + systemd',
-    auditDate: '6 December 2026',
+    auditDate: '19 December 2026',
     terminalCommand: `SELECT COUNT(*) FILTER (WHERE active = 1) AS active_members, COUNT(*) AS total_members,
   (SELECT COUNT(*) FROM studybot.segments) AS voice_segments,
   (SELECT ROUND((COALESCE(SUM("end" - start), 0) / 3600.0)::numeric, 1) FROM studybot.segments) AS total_hours,
@@ -140,12 +140,12 @@ SELECT
 FROM studybot.members;`,
     terminalOutput: ` active_members | total_members | voice_segments | total_hours | web_focus_sessions 
 ----------------+---------------+----------------+-------------+--------------------
-            370 |           461 |           4995 |      2737.0 |                113
+            366 |           467 |           5299 |      2973.7 |                113
 (1 row)`,
     metricsBreakdown: [
-      { label: 'Tracked Members', value: '370 tracked members', note: '461 total records across 3 guilds' },
-      { label: 'Voice Study Segments', value: '4,995 segments', note: 'Camera/Share-verified intervals' },
-      { label: 'Recorded Study Hours', value: '2,737.0 hrs', note: 'Accumulated server-tracked time' },
+      { label: 'Tracked Members', value: '366 active members', note: '467 total records across 3 guilds' },
+      { label: 'Voice Study Segments', value: '5,299 segments', note: 'Camera/Share-verified intervals' },
+      { label: 'Recorded Study Hours', value: '2,973.7 hrs', note: 'Accumulated server-tracked time' },
       { label: 'Web Focus Sessions', value: '113 sessions', note: 'Synced Pomodoro & goals (28)' },
       { label: 'Discord Slash Commands', value: '43 commands', note: '25 student no-arg + admin flows' },
       { label: 'Test Suite', value: '171 passed', note: 'Pytest + Playwright browser checks' },

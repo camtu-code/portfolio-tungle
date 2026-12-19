@@ -25,7 +25,7 @@ export default function Hero() {
           </div>
           <details className="profile-detail">
             <summary>More about my work &amp; availability</summary>
-            <p>I build end-to-end AI products, tool-using agents, policy guardrails and the full-stack infrastructure around them. AI systems &amp; full-stack lead for the four-person <strong>Carevia</strong> team (spanning agent orchestration, FastAPI services and team observability UI); independently extended its Gate 3 release with versioned policies, telemetry, evaluation and provider-failure recovery. I also founded and operate S2G Study Together (1,206 clean registered accounts &amp; 41,563+ study hours in the 14 December 2026 snapshot).</p>
+            <p>I build end-to-end AI products, tool-using agents, policy guardrails and the full-stack infrastructure around them. AI systems &amp; full-stack lead for the four-person <strong>Carevia</strong> team (spanning agent orchestration, FastAPI services and team observability UI); independently extended its Gate 3 release with versioned policies, telemetry, evaluation and provider-failure recovery. I also founded and operate S2G Study Together (1,270 clean registered accounts &amp; 44,913+ study hours in the 19 December 2026 snapshot).</p>
             <p>Open to Applied AI &amp; Full-Stack Engineering roles (Internship / Full-time). Based in Hanoi, Vietnam · Onsite / Hybrid.</p>
             <p>Python / FastAPI · TypeScript / Next.js / React · Node.js / Socket.IO · SQL / MariaDB · Linux / Nginx · pytest / RAGAS</p>
             <a href={PROFILE.caseStudy} target="_blank" rel="noopener noreferrer" className="text-link mt-3 inline-block">Carevia engineering case study</a>

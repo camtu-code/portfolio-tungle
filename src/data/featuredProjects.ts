@@ -1,24 +1,24 @@
 // Read-only production aggregates. Definitions and source evidence live in
 // docs/research/{cogniassess,s2g-sunstudy}.md. These are dated snapshots, not live counters.
-export const PROJECT_SNAPSHOT = { date: '2026-12-14', label: '14 Dec 2026' };
+export const PROJECT_SNAPSHOT = { date: '2026-12-19', label: '19 Dec 2026' };
 
 export const PROJECT_METRICS = {
   cogniassess: {
     nonDemoAccounts: 105,
-    retainedExams: 51,
-    retainedQuestions: 1200,
-    publicExams: 35,
-    completedResults: 32,
+    retainedExams: 56,
+    retainedQuestions: 1206,
+    publicExams: 36,
+    completedResults: 35,
   },
   s2g: {
-    registeredAccounts: 1206,
-    totalAccountsRaw: 1210,
-    positiveDurationSessions: 33780,
-    recordedHours: 41563.7,
-    activeStudyUsers: 807,
-    teamsWithMembers: 34,
+    registeredAccounts: 1270,
+    totalAccountsRaw: 1274,
+    positiveDurationSessions: 36698,
+    recordedHours: 44913.5,
+    activeStudyUsers: 845,
+    teamsWithMembers: 37,
     shopItems: 706,
-    todos: 7297,
+    todos: 8112,
   },
   sunstudy: {
     registeredAccounts: 251,
@@ -27,11 +27,11 @@ export const PROJECT_METRICS = {
     teamsWithMembers: 8,
   },
   lifeOfStudy: {
-    activeMembers: 370,
-    totalMembers: 461,
+    activeMembers: 366,
+    totalMembers: 467,
     guilds: 3,
-    segments: 4995,
-    recordedHours: 2737.0,
+    segments: 5299,
+    recordedHours: 2973.7,
     focusSessions: 113,
     tables: 19,
   },
@@ -77,7 +77,7 @@ export const COGNIASSESS: FeaturedProjectData = {
     { label: 'Questions in retained exams', value: number(cogni.retainedQuestions) },
     { label: 'Approved public exams', value: number(cogni.publicExams) },
   ],
-  metricsNote: 'Nine demo accounts excluded. Exam and question totals exclude soft-deleted exams; the 35-exam public directory includes sample/demo exams retained for walkthrough testing.',
+  metricsNote: 'Nine demo accounts excluded. Exam and question totals exclude soft-deleted exams; the 36-exam public directory includes sample/demo exams retained for walkthrough testing.',
   tech: ['Next.js 16', 'Prisma', 'TiDB / MySQL', 'Python', 'OpenCV / ONNX', 'Gemini API', 'Cohere API', 'VPS / Nginx'],
   highlights: [
     { title: 'Light RAG & AI Guardrails', description: 'Engineered Light RAG exam authoring with verbatim source chunk citations (C1, C2…) plus deterministic screening for defined prompt-injection patterns and off-topic misuse before model calls.' },
@@ -95,7 +95,7 @@ export const S2G: FeaturedProjectData = {
   name: 'S2G Study Together (StudyStream)',
   category: 'Virtual Study Together Community & Real-Time Focus Rooms (s2g.io.vn)',
   role: 'Founder & Solo Full-Stack Developer',
-  summary: 'A virtual study community (Study Together) built around shared focus rooms, subject timers, daily goals and social accountability with 1,206+ clean registered learners across Vietnam. Migrated and consolidated onto a dedicated 4 OCPU / 24 GB Oracle ARM VPS with local MariaDB to support real-time focus sessions and data consolidation.',
+  summary: 'A virtual study community (Study Together) built around shared focus rooms, subject timers, daily goals and social accountability with 1,270+ clean registered learners across Vietnam. Migrated and consolidated onto a dedicated 4 OCPU / 24 GB Oracle ARM VPS with local MariaDB to support real-time focus sessions and data consolidation.',
   metricsTitle: 'Production metrics (s2g_unified MariaDB on 24GB VPS)',
   metrics: [
     { label: 'Registered accounts · QA excluded', value: `${number(s2g.registeredAccounts)}+` },
@@ -103,13 +103,13 @@ export const S2G: FeaturedProjectData = {
     { label: 'Recorded focused study hours', value: `${number(Math.floor(s2g.recordedHours))}+ hrs` },
     { label: 'Cumulative active learners', value: `${number(s2g.activeStudyUsers)}+ users` },
   ],
-  metricsNote: 'Dated aggregate snapshot from MariaDB on production VPS (14 Dec 2026). Excludes QA/test accounts. Cumulative active learners reflect all-time unique users with positive-duration sessions; rolling recent activity is 161 DAU (24h), 222 WAU (7d), and 359 MAU (30d).',
-  secondaryMetrics: `222 WAU · 359 MAU · 531 multi-day learners · 310 active ≥7 days · 34 active teams · 7,297 completed To-Dos · 103 database tables. SunStudy archive retains an additional 251 historical accounts and 3,170+ recorded hours.`,
+  metricsNote: 'Dated aggregate snapshot from MariaDB on production VPS (19 Dec 2026). Excludes QA/test accounts. Cumulative active learners reflect all-time unique users with positive-duration sessions; rolling recent activity is 168 DAU (24h), 248 WAU (7d), and 374 MAU (30d).',
+  secondaryMetrics: `248 WAU · 374 MAU · 554 multi-day learners · 326 active ≥7 days · 37 active teams · 8,112 completed To-Dos · 116 database tables. SunStudy archive retains an additional 251 historical accounts and 3,170+ recorded hours.`,
   tech: ['Next.js 16', 'Drizzle ORM', 'MariaDB', 'Socket.IO', 'Express.js', 'WebRTC', 'Redis', 'Oracle ARM VPS (24GB)'],
   highlights: [
     { title: 'Dedicated Real-Time Server', description: 'A dedicated Express + Socket.IO server handling live room presence, timers, and chat with 60-second database write buffers and server-anchor synchronization to prevent database bottlenecks.' },
-    { title: 'VPS Architecture & MariaDB Migration', description: 'Deployed on an Oracle ARM VPS (4 OCPU / 24 GB RAM) running Ubuntu 24.04, Node.js 22, Nginx, and systemd, consolidating 103 relational tables and 41,560+ study hours into local MariaDB.' },
-    { title: 'Social Accountability & Gamification', description: 'Engineered study rooms, daily goals, streak recovery, 34 active teams, study couples, Ambassador program (Sứ giả S2G), and an in-app cosmetic shop with 706+ items across tiered rarity.' },
+    { title: 'VPS Architecture & MariaDB Migration', description: 'Deployed on an Oracle ARM VPS (4 OCPU / 24 GB RAM) running Ubuntu 24.04, Node.js 22, Nginx, and systemd, consolidating 116 relational tables and 44,910+ study hours into local MariaDB.' },
+    { title: 'Social Accountability & Gamification', description: 'Engineered study rooms, daily goals, streak recovery, 37 active teams, study couples, Ambassador program (Sứ giả S2G), and an in-app cosmetic shop with 706+ items across tiered rarity.' },
     { title: 'Product Operations & Reliability', description: 'Engineered automatic Vietnam midnight season closings, idempotency-backed settlement, session audit tooling, and release rollback procedures.' },
   ],
   inDevelopment: 'Testing workspace tools with mistake notebooks and exam roadmaps, server-anchored shared timers/music, host-approved Pass Live rooms and independent competitive ranking on the VPS environment.',
@@ -117,7 +117,7 @@ export const S2G: FeaturedProjectData = {
     { label: 's2g.io.vn (S2G Study Together)', href: 'https://s2g.io.vn' },
     { label: 'Selected timer source', href: 'https://github.com/griin-03/s2g-realtime-core' },
   ],
-  experienceDescription: `Develop and operate S2G Study Together as Admin & Founder on a dedicated 24GB VPS with ${number(s2g.registeredAccounts)}+ registered accounts, ${number(s2g.positiveDurationSessions)}+ recorded study sessions, and ${number(Math.floor(s2g.recordedHours))}+ study hours. Architected the real-time Socket.IO server, consolidated MariaDB storage (103 tables), and automated competition seasons.`,
+  experienceDescription: `Develop and operate S2G Study Together as Admin & Founder on a dedicated 24GB VPS with ${number(s2g.registeredAccounts)}+ registered accounts, ${number(s2g.positiveDurationSessions)}+ recorded study sessions, and ${number(Math.floor(s2g.recordedHours))}+ study hours. Architected the real-time Socket.IO server, consolidated MariaDB storage (116 tables), and automated competition seasons.`,
   resumeDescription: `Admin & Founder S2G Study Together: ${number(s2g.registeredAccounts)}+ registered accounts, ${number(s2g.positiveDurationSessions)}+ study sessions, ${number(Math.floor(s2g.recordedHours))}+ recorded hours, ${number(s2g.activeStudyUsers)}+ participants with positive-duration sessions and ${number(s2g.teamsWithMembers)} active teams on a 24GB VPS with local MariaDB. Built Next.js client, dedicated Socket.IO server, 60s buffer flushes, and community gamification.`,
 };
 
@@ -201,7 +201,7 @@ export const LIFE_OF_STUDY: FeaturedProjectData = {
     { label: 'Recorded voice study hours', value: `${number(Math.floor(los.recordedHours))}+ hrs` },
     { label: 'Automated pytest coverage', value: '171 tests' },
   ],
-  metricsNote: 'Dated aggregate snapshot from Supabase PostgreSQL (studybot schema with RLS) via VPS (6 Dec 2026). Tracks 461 total member records across 3 Discord guilds, 113 web Pomodoro sessions, and 43 Discord slash commands.',
+  metricsNote: 'Dated aggregate snapshot from Supabase PostgreSQL (studybot schema with RLS) via VPS (19 Dec 2026). Tracks 467 total member records (366 active) across 3 Discord guilds, 113 web Pomodoro sessions, and 43 Discord slash commands.',
   secondaryMetrics: `19 PostgreSQL tables · 43 Discord slash commands · 113 web focus sessions · 28 goals & 20 leave/KPI requests · Single-SQL dashboard read (reduced from 35 queries to 3).`,
   tech: ['Python 3.12', 'discord.py[voice]', 'FastAPI', 'React 19', 'Vite 8', 'Supabase PostgreSQL', 'asyncpg', 'Nginx / systemd'],
   highlights: [
