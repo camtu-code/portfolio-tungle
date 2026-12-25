@@ -93,7 +93,7 @@ export const COGNIASSESS: FeaturedProjectData = {
 export const S2G: FeaturedProjectData = {
   id: 's2g-sunstudy',
   name: 'S2G Study Together (StudyStream)',
-  category: 'Virtual Study Together Community & Real-Time Focus Rooms (s2g.io.vn)',
+  category: 'Virtual Study Together Community & Real-Time Focus Rooms (s2gstudy.com)',
   role: 'Founder & Solo Full-Stack Developer',
   summary: 'A virtual study community (Study Together) built around shared focus rooms, subject timers, daily goals and social accountability with 1,420+ clean registered learners across Vietnam. Migrated and consolidated onto a dedicated 4 OCPU / 24 GB Oracle ARM VPS with local MariaDB to support real-time focus sessions and data consolidation.',
   metricsTitle: 'Production metrics (s2g_unified MariaDB on 24GB VPS)',
@@ -114,7 +114,7 @@ export const S2G: FeaturedProjectData = {
   ],
   inDevelopment: 'Testing workspace tools with mistake notebooks and exam roadmaps, server-anchored shared timers/music, host-approved Pass Live rooms and independent competitive ranking on the VPS environment.',
   links: [
-    { label: 's2g.io.vn (S2G Study Together)', href: 'https://s2g.io.vn' },
+    { label: 's2gstudy.com (S2G Study Together)', href: 'https://s2gstudy.com' },
     { label: 'Selected timer source', href: 'https://github.com/griin-03/s2g-realtime-core' },
   ],
   experienceDescription: `Develop and operate S2G Study Together as Admin & Founder on a dedicated 24GB VPS with ${number(s2g.registeredAccounts)}+ registered accounts, ${number(s2g.positiveDurationSessions)}+ recorded study sessions, and ${number(Math.floor(s2g.recordedHours))}+ study hours. Architected the real-time Socket.IO server, consolidated MariaDB storage (121 tables), and automated competition seasons.`,

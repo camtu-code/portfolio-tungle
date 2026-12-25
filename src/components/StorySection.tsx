@@ -40,7 +40,7 @@ const JOURNEY_STEPS = [
     period: '2026–01/2027 · Scale & VinUni AI',
     title: '12.2x Community Growth & VinUni AI Gate 3',
     description:
-      'S2G Study Together (s2g.io.vn) grew from 116 clean users in August 2026 to 1,420 by December (47,910+ recorded hours), pushing me to consolidate 121 tables onto local MariaDB on a 24 GB Oracle ARM VPS. Simultaneously led AI systems & full-stack work in a 4-engineer team for Carevia (VinUni AI P-033), shipping Gate 3 and an independent Reliability Lab.',
+      'S2G Study Together (s2gstudy.com) grew from 116 clean users in August 2026 to 1,420 by December (47,910+ recorded hours), pushing me to consolidate 121 tables onto local MariaDB on a 24 GB Oracle ARM VPS. Simultaneously led AI systems & full-stack work in a 4-engineer team for Carevia (VinUni AI P-033), shipping Gate 3 and an independent Reliability Lab.',
   },
 ];
 

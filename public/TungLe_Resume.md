@@ -26,7 +26,7 @@ Health-Insurance Assistant & Agent Reliability Lab. **Backend & Infrastructure L
 
 ### S2G Study Together · 2022 – Present
 
-**Founder & Full-Stack Developer — Independent product.** [s2g.io.vn](https://s2g.io.vn)
+**Founder & Full-Stack Developer — Independent product.** [s2gstudy.com](https://s2gstudy.com)
 
 - Built and operate a platform with 1,420 clean registered accounts (1,424 total), 950 cumulative active participants (349 WAU / 472 MAU) and 47,910 recorded study hours (25 Dec 2026 snapshot).
 - Implemented a dedicated Socket.IO service with server-anchored timers, reconnection handling and 60-second database write buffers.

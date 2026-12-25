@@ -53,7 +53,7 @@ A fresh broad Lab replay remains pending. These are archived checks, not live DB
   },
   's2g-sunstudy': {
     projectId: 's2g-sunstudy',
-    projectName: 'S2G Study Together (s2g.io.vn)',
+    projectName: 'S2G Study Together (s2gstudy.com)',
     databaseEngine: 'MariaDB 11.4 LTS (s2g_unified schema)',
     hostType: 'Oracle Cloud ARM VPS (4 OCPU / 24 GB RAM / Ubuntu 24.04)',
     auditDate: '25 December 2026',

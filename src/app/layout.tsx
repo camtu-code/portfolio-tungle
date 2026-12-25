@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     "Admin S2G Study Together",
     "Tác giả S2G",
     "Founder S2G",
-    "s2g.io.vn",
+    "s2gstudy.com",
     "S2G StudyStream",
     "Phòng học trực tuyến S2G",
     "Study Together Vietnam",
@@ -137,7 +137,7 @@ export default function RootLayout({
                   "url": "https://tungledev.id.vn",
                   "image": "https://tungledev.id.vn/logo.png",
                   "sameAs": [
-                    "https://s2g.io.vn",
+                    "https://s2gstudy.com",
                     PROFILE.github,
                     PROFILE.linkedin
                   ],
@@ -173,12 +173,12 @@ export default function RootLayout({
                 },
                 {
                   "@type": "WebApplication",
-                  "@id": "https://s2g.io.vn/#webapp",
+                  "@id": "https://s2gstudy.com/#webapp",
                   "name": "S2G Study Together",
                   "alternateName": ["S2G Study", "S2G StudyStream", "S2G"],
                   "applicationCategory": "EducationalApplication",
                   "operatingSystem": "All",
-                  "url": "https://s2g.io.vn",
+                  "url": "https://s2gstudy.com",
                   "author": { "@id": "https://tungledev.id.vn/#person" },
                   "creator": { "@id": "https://tungledev.id.vn/#person" },
                   "maintainer": { "@id": "https://tungledev.id.vn/#person" },
