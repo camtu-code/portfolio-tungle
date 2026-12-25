@@ -28,15 +28,15 @@ Health-Insurance Assistant & Agent Reliability Lab. **Backend & Infrastructure L
 
 **Founder & Full-Stack Developer — Independent product.** [s2g.io.vn](https://s2g.io.vn)
 
-- Built and operate a platform with 1,270 clean registered accounts (1,274 total), 845 cumulative active participants (248 WAU / 374 MAU) and 44,913 recorded study hours (19 Dec 2026 snapshot).
+- Built and operate a platform with 1,420 clean registered accounts (1,424 total), 950 cumulative active participants (349 WAU / 472 MAU) and 47,910 recorded study hours (25 Dec 2026 snapshot).
 - Implemented a dedicated Socket.IO service with server-anchored timers, reconnection handling and 60-second database write buffers.
-- Consolidated 116 relational tables into MariaDB on an Oracle ARM VPS; maintained deployment, release rollback and operational tooling.
+- Consolidated 121 relational tables into MariaDB on an Oracle ARM VPS; maintained deployment, release rollback and operational tooling.
 
 ### Life of Study · 2025 – Present
 
 **Full-Stack & Bot Developer — Independent project.** [focus.sunstudy.app](https://focus.sunstudy.app)
 
-- Built a Discord bot and FastAPI/React dashboard for study tracking, KPI approvals and leaderboards, covering 366 active tracked members (467 total records) and 2,973 recorded voice-study hours (19 Dec 2026 snapshot).
+- Built a Discord bot and FastAPI/React dashboard for study tracking, KPI approvals and leaderboards, covering 368 active tracked members (471 total records) and 3,054 recorded voice-study hours (25 Dec 2026 snapshot).
 - Reduced observed dashboard latency from approximately 24 seconds to 2.0–2.9 seconds by consolidating 35 sequential database queries into three queries.
 - Implemented transactional outbox jobs to synchronize web approvals with Discord updates.
 
@@ -49,7 +49,7 @@ Health-Insurance Assistant & Agent Reliability Lab. **Backend & Infrastructure L
 
 ### Additional projects
 
-- [Prelynx](https://pre.sunstudy.app): Rebuilt Dec 2026 A1–B2 English learning platform (Next.js 16, Drizzle, TiDB, Vercel sin1) with 160 registered users, 85 synced profiles & wallets, 2,874 preserved items/plans across 25 TiDB tables, 20-question placement test, Bridge repair stations, Speaking & Writing hubs, daily check-ins, row-locked rewards wallet, and 75 passing unit tests. [Public source](https://github.com/griin-03/prelynx-portfolio).
+- [Prelynx](https://pre.sunstudy.app): Rebuilt Dec 2026 A1–B2 English learning platform (Next.js 16, Drizzle, TiDB, Vercel sin1) with 164 registered users, 89 synced profiles & wallets, 2,874 preserved items/plans across 25 TiDB tables, 20-question placement test, Bridge repair stations, Speaking & Writing hubs, daily check-ins, row-locked rewards wallet, and 75 passing unit tests. [Public source](https://github.com/griin-03/prelynx-portfolio).
 - [OnlyGift](https://onlygift.online): personalized web products with QR payments and webhook-based reconciliation. [Public source](https://github.com/griin-03/onlygift).
 
 ## Technical skills

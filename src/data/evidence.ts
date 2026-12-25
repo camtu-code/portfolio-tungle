@@ -56,7 +56,7 @@ A fresh broad Lab replay remains pending. These are archived checks, not live DB
     projectName: 'S2G Study Together (s2g.io.vn)',
     databaseEngine: 'MariaDB 11.4 LTS (s2g_unified schema)',
     hostType: 'Oracle Cloud ARM VPS (4 OCPU / 24 GB RAM / Ubuntu 24.04)',
-    auditDate: '19 December 2026',
+    auditDate: '25 December 2026',
     terminalCommand: `sudo mysql -N -B s2g_unified -e '
 SELECT
   (SELECT COUNT(*) FROM users WHERE email NOT LIKE "%test%" AND email NOT LIKE "%demo%" AND email NOT LIKE "%qa%") AS Clean_Users,
@@ -69,29 +69,29 @@ SELECT
     terminalOutput: `+-------------+----------------+-------------+-----------------+--------------+--------------+
 | Clean_Users | Valid_Sessions | Total_Hours | Active_Learners | Active_Teams | Total_Tables |
 +-------------+----------------+-------------+-----------------+--------------+--------------+
-|        1270 |          36698 |     44913.5 |             845 |           37 |          116 |
+|        1420 |          41338 |     47910.0 |             950 |           38 |          121 |
 +-------------+----------------+-------------+-----------------+--------------+--------------+
-1 row in set (0.015 sec)`,
+1 row in set (0.016 sec)`,
     metricsBreakdown: [
-      { label: 'Registered Learners (Clean)', value: '1,270', note: '1,274 raw; excludes test/demo/QA IDs' },
-      { label: 'Rolling Activity (DAU / WAU / MAU)', value: '168 / 248 / 374', note: 'Unique clean learners in last 24h / 7d / 30d' },
-      { label: 'Cohort Return (D7+ / D30+)', value: '51.8% / 37.2%', note: '413/798 returned ≥7d · 265/713 returned ≥30d' },
-      { label: 'Valid Study Sessions', value: '36,698', note: 'Positive duration (> 0s) linked to clean users' },
-      { label: 'Recorded Study Hours', value: '44,913.5 hrs', note: 'Accumulated server-synced study time' },
-      { label: 'Cumulative Active Learners', value: '845 unique users', note: '554 multi-day · 326 active ≥7 distinct days' },
+      { label: 'Registered Learners (Clean)', value: '1,420', note: '1,424 raw; excludes test/demo/QA IDs' },
+      { label: 'Rolling Activity (DAU / WAU / MAU)', value: '181 / 349 / 472', note: 'Unique clean learners in last 24h / 7d / 30d' },
+      { label: 'Cohort Return (D7+ / D30+)', value: '52.2% / 38.8%', note: '434/831 returned ≥7d · 281/724 returned ≥30d' },
+      { label: 'Valid Study Sessions', value: '41,338', note: 'Positive duration (> 0s) linked to clean users' },
+      { label: 'Recorded Study Hours', value: '47,910.0 hrs', note: 'Accumulated server-synced study time' },
+      { label: 'Cumulative Active Learners', value: '950 unique users', note: '623 multi-day · 340 active ≥7 distinct days' },
     ],
     monthlyBreakdown: [
-      { month: '08/2026', sessions: 719, activeUsers: 100, hours: 766.3, avgMinutes: 63.9 },
+      { month: '08/2026', sessions: 720, activeUsers: 101, hours: 766.4, avgMinutes: 63.9 },
       { month: '09/2026', sessions: 4881, activeUsers: 255, hours: 5135.6, avgMinutes: 63.1 },
-      { month: '10/2026', sessions: 11127, activeUsers: 466, hours: 13049.0, avgMinutes: 70.4 },
-      { month: '11/2026', sessions: 11772, activeUsers: 377, hours: 15982.5, avgMinutes: 81.5 },
-      { month: '12/2026 (19 days)', sessions: 8199, activeUsers: 315, hours: 9980.1, avgMinutes: 73.0 },
+      { month: '10/2026', sessions: 11128, activeUsers: 466, hours: 13049.8, avgMinutes: 70.4 },
+      { month: '11/2026', sessions: 11772, activeUsers: 377, hours: 15982.6, avgMinutes: 81.5 },
+      { month: '12/2026 (25 days)', sessions: 12837, activeUsers: 443, hours: 12975.6, avgMinutes: 60.6 },
     ],
     verificationNotes: [
-      'Direct read-only aggregate query executed via admin socket on Oracle ARM 24GB VPS on 19 Dec 2026.',
+      'Direct read-only aggregate query executed via admin socket on Oracle ARM 24GB VPS on 25 Dec 2026.',
       'All personal identifying information (PII), emails, and hashes are omitted for user privacy.',
-      'Rolling activity on 19 Dec 2026: 168 DAU (last 24h), 248 WAU (last 7d), 374 MAU (last 30d); D7+ / D30+ are unbounded return rates (returned any time ≥7d or ≥30d after first session).',
-      'Monthly recorded hours grew 20.8x from 766.3 hrs (Aug) to 15,982.5 hrs (Nov 2026); Dec already at 9,980.1 hrs across 315 active users in 19 days.',
+      'Rolling activity on 25 Dec 2026: 181 DAU (last 24h), 349 WAU (last 7d), 472 MAU (last 30d); D7+ / D30+ are unbounded return rates (returned any time ≥7d or ≥30d after first session).',
+      'Monthly recorded hours grew 20.8x from 766.4 hrs (Aug) to 15,982.6 hrs (Nov 2026); Dec already reached 12,837 sessions (12,975.6 hrs) across 443 active learners in 25 days.',
     ],
   },
   cogniassess: {
@@ -132,7 +132,7 @@ SELECT
     projectName: 'Life of Study (focus.sunstudy.app)',
     databaseEngine: 'Supabase PostgreSQL (isolated studybot schema, RLS enabled)',
     hostType: 'Ubuntu 24.04 x86_64 VPS · Nginx + systemd',
-    auditDate: '19 December 2026',
+    auditDate: '25 December 2026',
     terminalCommand: `SELECT COUNT(*) FILTER (WHERE active = 1) AS active_members, COUNT(*) AS total_members,
   (SELECT COUNT(*) FROM studybot.segments) AS voice_segments,
   (SELECT ROUND((COALESCE(SUM("end" - start), 0) / 3600.0)::numeric, 1) FROM studybot.segments) AS total_hours,
@@ -140,12 +140,12 @@ SELECT
 FROM studybot.members;`,
     terminalOutput: ` active_members | total_members | voice_segments | total_hours | web_focus_sessions 
 ----------------+---------------+----------------+-------------+--------------------
-            366 |           467 |           5299 |      2973.7 |                113
+            368 |           471 |           5441 |      3054.6 |                113
 (1 row)`,
     metricsBreakdown: [
-      { label: 'Tracked Members', value: '366 active members', note: '467 total records across 3 guilds' },
-      { label: 'Voice Study Segments', value: '5,299 segments', note: 'Camera/Share-verified intervals' },
-      { label: 'Recorded Study Hours', value: '2,973.7 hrs', note: 'Accumulated server-tracked time' },
+      { label: 'Tracked Members', value: '368 active members', note: '471 total records across 3 guilds' },
+      { label: 'Voice Study Segments', value: '5,441 segments', note: 'Camera/Share-verified intervals' },
+      { label: 'Recorded Study Hours', value: '3,054.6 hrs', note: 'Accumulated server-tracked time' },
       { label: 'Web Focus Sessions', value: '113 sessions', note: 'Synced Pomodoro & goals (28)' },
       { label: 'Discord Slash Commands', value: '43 commands', note: '25 student no-arg + admin flows' },
       { label: 'Test Suite', value: '171 passed', note: 'Pytest + Playwright browser checks' },

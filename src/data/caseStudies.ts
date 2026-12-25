@@ -21,7 +21,7 @@ const studies: CaseStudy[] = [
   {
     slug: 'oracle-vps-24gb-mariadb-production-architecture',
     title: 'Consolidating S2G onto Local MariaDB on an Oracle ARM 24GB VPS',
-    excerpt: 'Migrating 116 relational tables from separate cloud databases to local MariaDB (s2g_unified) on a 4 OCPU / 24 GB Oracle ARM VPS serving 1,270+ clean accounts.',
+    excerpt: 'Migrating 121 relational tables from separate cloud databases to local MariaDB (s2g_unified) on a 4 OCPU / 24 GB Oracle ARM VPS serving 1,420+ clean accounts.',
     readTime: '6 min read',
     date: '2026-11-20',
     tags: ['DevOps', 'Oracle Cloud VPS', 'MariaDB', 'Nginx', 'systemd'],
@@ -38,7 +38,7 @@ const studies: CaseStudy[] = [
       problem: 'Prior to 12 Nov 2026, S2G and SunStudy ran on separate TiDB Cloud databases. As S2G grew from 116 clean accounts (Aug 2026) to over 1,000 accounts, relying solely on external databases complicated cross-deployment consolidation and monthly season settlements.',
       decision: 'Provisioned local MariaDB (s2g_unified, DATABASE_MODE=local-mariadb) on the Oracle ARM 24 GB VPS, retained full snapshot schemas (archive_s2g_20261112 and archive_sunstudy_20261112) for reconciliation, and served Next.js + Express via Nginx and systemd.',
       tradeOff: 'Accepted single-node VPS database operations and manual backup/rollback responsibility instead of managed multi-region serverless scaling; in return, eliminated external TiDB fallback dependencies and gained full control over migrations.',
-      result: 'Stable operation across 116 tables with 1,270 clean registered accounts, 36,698+ positive-duration study sessions (44,913+ recorded hours), and 0.015s aggregate audit queries.'
+      result: 'Stable operation across 121 tables with 1,420 clean registered accounts, 41,338+ positive-duration study sessions (47,910+ recorded hours), and 0.016s aggregate audit queries.'
     },
     keyTakeaways: [
       'Always retain pre-cutover archive schemas (archive_s2g_20261112) to verify data integrity and enable safe reconciliation.',
@@ -64,7 +64,7 @@ const studies: CaseStudy[] = [
       problem: 'In real-time study rooms, hundreds of learners run Pomodoro and Stopwatch timers concurrently. Writing every heartbeat directly to the database or trusting client device clocks causes continuous write pressure and drift when mobile screens sleep or connections drop.',
       decision: 'Isolated a dedicated Express + Socket.IO server that buffers timer heartbeats in memory and flushes database writes every 60 seconds, paired with Redis caches for user/team/leaderboard lookups and server-anchored time reconciliation.',
       tradeOff: 'If the Node.js process crashes unexpectedly mid-cycle, up to 60 seconds of un-flushed heartbeat delta may require session recovery; accepted this bounded window to avoid continuous row writes to study_sessions.',
-      result: 'Sustained 845 activated learners (66.5% activation from clean registrations) and 554 multi-day returning learners, reaching 11,772 sessions (15,982.5 recorded hours) in Nov 2026.'
+      result: 'Sustained 950 activated learners (66.9% activation from clean registrations) and 623 multi-day returning learners, reaching 12,837 sessions (12,975.6 recorded hours) in the first 25 days of Dec 2026.'
     },
     keyTakeaways: [
       'Buffer timer heartbeats into 60s flushes and pair with Redis caches to reduce repeated relational DB work.',
@@ -85,7 +85,7 @@ const studies: CaseStudy[] = [
       'discord.py voice tracking',
       'fastapi performance optimization'
     ],
-    summary: 'Resolved 23.7–24.1s dashboard load times and Discord voice/music race conditions for Life of Study (366 active members, 2,973+ voice hours) running on a 1 GB RAM VPS.',
+    summary: 'Resolved 23.7–24.1s dashboard load times and Discord voice/music race conditions for Life of Study (368 active members, 3,054+ voice hours) running on a 1 GB RAM VPS.',
     architecture: {
       problem: 'The initial dashboard issued ~35 sequential Supabase reads; each round-trip from the VPS to the eu-west-1 Session Pooler took ~0.7s, totaling 23.7–24.1s. Token refreshes also triggered overlapping requests that canceled each other.',
       decision: 'Consolidated all 4 KPI periods, charts, and personal summaries into a single repeatable-read PostgreSQL snapshot, reducing dashboard API reads to 3 queries total. Added request sequence + AbortController on the client and moved voice idle_cleanup checks inside per-member locks.',
